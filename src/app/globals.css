@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: oklch(0.985 0.002 247);
+  --foreground: oklch(0.145 0.03 256);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0.03 256);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0.03 256);
+  --primary: oklch(0.465 0.1 175);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.965 0.002 247);
+  --secondary-foreground: oklch(0.305 0.03 256);
+  --muted: oklch(0.965 0.002 247);
+  --muted-foreground: oklch(0.535 0.02 256);
+  --accent: oklch(0.68 0.16 65);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.8 0.006 247);
+  --input: oklch(0.8 0.006 247);
+  --ring: oklch(0.465 0.1 175);
+  --radius: 0.625rem;
+
+  /* Brand tokens */
+  --emerald-bay: oklch(0.465 0.1 175);
+  --midnight-karst: oklch(0.34 0.06 176);
+  --golden-hour: oklch(0.68 0.16 65);
+  --jade-mist: oklch(0.88 0.1 170);
+  --warm-sand: oklch(0.95 0.04 85);
+  --parchment: oklch(0.97 0.012 85);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand colors */
+  --color-emerald-bay: var(--emerald-bay);
+  --color-midnight-karst: var(--midnight-karst);
+  --color-golden-hour: var(--golden-hour);
+  --color-jade-mist: var(--jade-mist);
+  --color-warm-sand: var(--warm-sand);
+  --color-parchment: var(--parchment);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-shortlist-heart-pop: shortlist-heart-pop 0.32s cubic-bezier(0.34, 1.4, 0.6, 1);
+  --animate-shortlist-badge-bump: shortlist-badge-bump 0.3s cubic-bezier(0.34, 1.4, 0.6, 1);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes shortlist-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shortlist-badge-bump {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
+body {
+  font-feature-settings:
+    "rlig" 1,
+    "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* CJK font fallback — Plus Jakarta Sans doesn't cover zh/ko/ja characters */
+:lang(zh),
+:lang(ko),
+:lang(ja) {
+  font-family:
+    "Plus Jakarta Sans", "Noto Sans SC", "Noto Sans KR", "Noto Sans JP", "Hiragino Sans",
+    "Microsoft YaHei", "Malgun Gothic", sans-serif;
+}
+
+/* Korean: prevent mid-syllable line breaks */
+:lang(ko) {
+  word-break: keep-all;
+}
+
+/* iOS safe-area inset support for sticky bottom bars */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Landscape mobile: constrain hero height so it doesn't require scrolling */
+@media (orientation: landscape) and (max-height: 500px) {
+  .min-h-screen {
+    min-height: max(100vh, 400px);
+  }
+}
+
+/* Use svh (small viewport height) where supported for more predictable mobile heights */
+@supports (min-height: 100svh) {
+  .min-h-screen {
+    min-height: 100svh;
+  }
+}

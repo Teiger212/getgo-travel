@@ -1,0 +1,87 @@
+name: Post-Deploy Smoke
+
+# Runs after Vercel reports a successful production deployment.
+# Preview deploys are covered by the E2E job in ci.yml; this workflow guards
+# the prod-only surface (env vars that only exist in prod, CDN/DNS glue, etc.).
+#
+# All Vercel-supplied values flow through `env:` (never interpolated inline in
+# run: scripts) to avoid shell injection via the deployment_status payload.
+
+on:
+  deployment_status:
+
+concurrency:
+  group: post-deploy-smoke-${{ github.event.deployment.environment }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Smoke test production
+    if: |
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ github.event.deployment_status.environment_url }}
+    steps:
+      - name: Let CDN / ISR settle
+        run: sleep 15
+
+      - name: Verify key pages return 200
+        run: |
+          set -euo pipefail
+
+          check() {
+            local path="$1"
+            local url="${SITE_URL}${path}"
+            local code
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$url")
+            if [ "$code" = "200" ]; then
+              echo "ok  $path -> $code"
+            else
+              echo "bad $path -> $code" >&2
+              return 1
+            fi
+          }
+
+          # Landing pages
+          check "/"
+          check "/tours"
+          check "/cruises"
+          check "/guides"
+          check "/faq"
+          check "/about"
+          check "/contact"
+          check "/explore"
+          check "/blog"
+
+          # Legal + infra surfaces
+          check "/privacy"
+          check "/terms"
+          check "/sitemap.xml"
+          check "/robots.txt"
+          check "/manifest.webmanifest"
+
+      - name: Verify homepage has brand text
+        run: |
+          set -euo pipefail
+          html=$(curl -sL --max-time 20 "${SITE_URL}/")
+          # Use a here-string, not `echo "$html" | grep -q`. With `pipefail`,
+          # `grep -q` exits 0 on the first match; echo then gets SIGPIPE
+          # trying to finish writing the ~200KB page and exits 141, which
+          # pipefail propagates as a false "no match" failure.
+          if grep -q "GetGo Travel" <<< "$html"; then
+            echo "ok  homepage contains brand text"
+          else
+            echo "bad homepage missing 'GetGo Travel' — possible content regression" >&2
+            exit 1
+          fi
+
+      # Note: the OG-image and cruise-detail checks were removed after a few
+      # rounds of fighting with `curl | grep -m1` SIGPIPE interactions under
+      # `set -o pipefail`. The page-200 + brand-text checks above are the
+      # cheap 80% of the value; OG and PNG rendering are adequately covered
+      # by Sentry + manual Facebook/LinkedIn debugger passes after big
+      # deploys. If we want those assertions back, rewrite in Node (see
+      # `scripts/smoke.mjs` style) rather than another bash round.

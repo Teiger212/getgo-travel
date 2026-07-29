@@ -1,0 +1,117 @@
+name: CI
+
+# PR is the gate; the same code re-run on `push: main` after merge would just
+# burn another ~3 min of Actions minutes for no new signal. Branch protection
+# requires the PR check, not a main re-run.
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - ".planning/**"
+      - ".claude/**"
+      - "docs/**"
+      - ".gitignore"
+      - "LICENSE"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
+  NEXT_PUBLIC_SITE_URL: "https://www.getgotravel.com.vn"
+
+jobs:
+  # Lint + typecheck + test collapsed into one job. Three separate jobs each
+  # paid ~30-45s of fixed overhead (VM startup, checkout, node setup, install
+  # materializing node_modules from the pnpm store cache) — that's ~1.5 min/run
+  # of pure overhead. Wall time is ~13s slower than parallel; billed minutes
+  # are ~40% lower.
+  checks:
+    name: Lint, Typecheck, Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm run test
+
+  e2e:
+    name: E2E
+    needs: [checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Check if Vercel will deploy
+        id: vercel-check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # Keep path list in sync with scripts/vercel-ignore-build.sh — both
+        # gates must agree on what counts as a build-relevant change.
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- \
+              src/ public/ messages/ \
+              package.json pnpm-lock.yaml \
+              next.config.ts postcss.config.mjs tsconfig.json \
+              sanity.config.ts sanity.cli.ts \
+              instrumentation.ts instrumentation-client.ts \
+              sentry.edge.config.ts sentry.server.config.ts \
+              vercel.json scripts/vercel-ignore-build.sh; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "No deployable files changed — skipping E2E"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: pnpm/action-setup@v6
+        if: steps.vercel-check.outputs.deploy == 'true'
+      - uses: actions/setup-node@v6
+        if: steps.vercel-check.outputs.deploy == 'true'
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+        if: steps.vercel-check.outputs.deploy == 'true'
+
+      - name: Wait for Vercel preview
+        if: steps.vercel-check.outputs.deploy == 'true'
+        uses: patrickedqvist/wait-for-vercel-preview@v1.3.3
+        id: vercel
+        with:
+          token: ${{ secrets.VERCEL_DEPLOY_PAT }}
+          max_timeout: 300
+
+      - name: Install Playwright browsers
+        if: steps.vercel-check.outputs.deploy == 'true'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        if: steps.vercel-check.outputs.deploy == 'true'
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ steps.vercel.outputs.url }}
+        run: pnpm exec playwright test
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

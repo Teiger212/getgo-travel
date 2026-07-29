@@ -1,0 +1,311 @@
+import { Calendar, Clock, User } from "lucide-react"
+import type { Metadata } from "next"
+import Image from "next/image"
+import { notFound } from "next/navigation"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
+import { FadeIn } from "@/components/animations/fade-in"
+import { BlogEditorialCta } from "@/components/blog/blog-editorial-cta"
+import { ReadingProgress } from "@/components/blog/reading-progress"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { PortableText } from "@/components/shared/portable-text"
+import { Badge } from "@/components/ui/badge"
+import { Separator } from "@/components/ui/separator"
+import { BASE_URL, BRAND_NAME, toBcp47 } from "@/lib/constants"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
+import { formatLongDate } from "@/lib/utils"
+import { isSanityConfigured } from "@/sanity/lib/client"
+import { getCachedBlogPostMetaStatic, getCachedBlogPostStatic } from "@/sanity/lib/fetch"
+import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
+import { BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
+import type { SanityBlogPost } from "@/sanity/types"
+
+export async function generateStaticParams() {
+  // Direct client.fetch here — generateStaticParams can't call draftMode().
+  const { client, isSanityConfigured: configured } = await import("@/sanity/lib/client")
+  if (!configured || !client) return []
+  const posts = await client
+    .withConfig({ useCdn: false })
+    .fetch<{ slug: string }[]>(BLOG_SLUGS_QUERY)
+  const uniqueSlugs = [...new Set((posts ?? []).map((p) => p.slug))]
+  // Pre-render English only at build time; other locales build on-demand via ISR
+  return uniqueSlugs.map((slug) => ({ locale: "en", slug }))
+}
+
+export const revalidate = 86400 // 24 hours
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>
+}): Promise<Metadata> {
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
+  const post = await getCachedBlogPostMetaStatic(slug, locale)
+
+  const path = `/blog/${slug}`
+  const canonical = buildCanonicalUrl(path, locale)
+
+  const ogImage = buildOgImageUrl(post?.featuredImage, `${BASE_URL}/images/og-blog.jpg`)
+
+  const brandName = BRAND_NAME
+  const title = post?.seo?.metaTitle || (post ? post.title : `Travel Journal — ${brandName}`)
+  const description = post?.seo?.metaDescription || post?.excerpt || ""
+
+  return {
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages(path),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: brandName,
+      locale: toBcp47(locale),
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  }
+}
+
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>
+}) {
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
+  const [t, tc, nt, te, post] = await Promise.all([
+    getTranslations("blogDetail"),
+    getTranslations("common"),
+    getTranslations("nav"),
+    getTranslations("explore"),
+    getCachedBlogPostStatic(slug, locale),
+  ])
+  const brandName = BRAND_NAME
+
+  if (!post) notFound()
+
+  const typedPost = post as SanityBlogPost
+  const author = typedPost.author ?? null
+
+  type PortableTextBlock = { _type: string; children?: { text?: string }[] }
+  const wordCount = typedPost.body
+    ? (typedPost.body as PortableTextBlock[])
+        .filter((block) => block._type === "block")
+        .flatMap((block) => block.children ?? [])
+        .reduce((sum, child) => {
+          return sum + (child.text ?? "").split(/\s+/).filter(Boolean).length
+        }, 0)
+    : undefined
+
+  const title = typedPost.title
+  const category = typedPost.category
+  const categoryLabel = category
+    ? (() => {
+        const catKey = `categories.${category}` as Parameters<typeof t>[0]
+        return t.has(catKey)
+          ? t(catKey)
+          : category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+      })()
+    : null
+
+  const date = typedPost.publishedAt ? formatLongDate(typedPost.publishedAt, locale) : null
+  const readTime = typedPost.readTime ?? null
+  const computedReadMinutes = wordCount ? Math.max(1, Math.round(wordCount / 200)) : null
+  const displayReadTime =
+    readTime ?? (computedReadMinutes ? `${computedReadMinutes} min read` : null)
+
+  const imageUrl =
+    isSanityConfigured && typedPost.featuredImage
+      ? urlFor(typedPost.featuredImage).width(1200).height(630).url()
+      : null
+
+  return (
+    <main className="py-16 sm:py-24">
+      <ReadingProgress articleSelector="article" />
+      {post && (
+        <JsonLdScript
+          data={buildJsonLdGraph(
+            generateArticleJsonLd({
+              title: typedPost.title,
+              description: typedPost.excerpt ?? undefined,
+              url: buildCanonicalUrl(`/blog/${typedPost.slug}`, locale),
+              locale,
+              datePublished: typedPost.publishedAt ?? undefined,
+              dateModified: typedPost._updatedAt,
+              authorName: author?.name,
+              brandName,
+              imageUrl: imageUrl ?? undefined,
+              articleSection: typedPost.category ?? undefined,
+              authorSameAs: (author?.sameAs?.filter(Boolean) as string[]) ?? undefined,
+              wordCount: wordCount ?? undefined,
+            }),
+          )}
+          scriptKey="graph"
+        />
+      )}
+      <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: nt("blog"), href: "/blog" },
+            { label: title },
+          ]}
+          locale={locale}
+        />
+
+        <FadeIn direction="up">
+          {typedPost.featuredImage ? (
+            <div className="aspect-[21/9] sm:aspect-video relative sm:rounded-xl overflow-hidden -mx-4 sm:mx-0">
+              <Image
+                src={urlFor(typedPost.featuredImage).width(1200).height(630).url()}
+                alt={typedPost.featuredImage?.alt || title}
+                fill
+                className="object-cover"
+                sizes="100vw"
+                priority
+                {...(typedPost.featuredImageLqip
+                  ? {
+                      placeholder: "blur" as const,
+                      blurDataURL: typedPost.featuredImageLqip as string,
+                    }
+                  : {})}
+              />
+            </div>
+          ) : (
+            <div className="aspect-[21/9] sm:aspect-video sm:rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400 -mx-4 sm:mx-0">
+              {t("featuredArticleImage")}
+            </div>
+          )}
+
+          <header className="mt-6">
+            {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {title}
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              {author?.name && (
+                <span className="flex items-center gap-2">
+                  {author.photo ? (
+                    <span className="size-6 rounded-full overflow-hidden relative flex-shrink-0 inline-block">
+                      <Image
+                        src={urlFor(author.photo).width(48).height(48).url()}
+                        alt={author.name}
+                        fill
+                        className="object-cover"
+                        sizes="24px"
+                        {...(author.photoLqip
+                          ? {
+                              placeholder: "blur" as const,
+                              blurDataURL: author.photoLqip as string,
+                            }
+                          : {})}
+                      />
+                    </span>
+                  ) : (
+                    <User className="size-4" />
+                  )}
+                  {author.name}
+                </span>
+              )}
+              {date && (
+                <span className="flex items-center gap-1">
+                  <Calendar className="size-4" />
+                  {date}
+                </span>
+              )}
+              {displayReadTime && (
+                <span className="flex items-center gap-1">
+                  <Clock className="size-4" />
+                  {displayReadTime}
+                </span>
+              )}
+            </div>
+          </header>
+        </FadeIn>
+
+        <FadeIn delay={0.2}>
+          {typedPost.body ? (
+            <div className="mt-10">
+              <PortableText value={typedPost.body} />
+            </div>
+          ) : (
+            <p className="mt-10 text-muted-foreground">{t("noContent")}</p>
+          )}
+        </FadeIn>
+
+        <Separator className="my-10" />
+
+        {author && (
+          <div className="flex items-start gap-4">
+            {author.photo ? (
+              <div className="size-12 shrink-0 rounded-full overflow-hidden relative">
+                <Image
+                  src={urlFor(author.photo).width(96).height(96).url()}
+                  alt={author.name}
+                  fill
+                  className="object-cover"
+                  sizes="48px"
+                  {...(author.photoLqip
+                    ? { placeholder: "blur" as const, blurDataURL: author.photoLqip as string }
+                    : {})}
+                />
+              </div>
+            ) : (
+              <div className="size-12 shrink-0 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
+                {tc("photo")}
+              </div>
+            )}
+            <div>
+              <p className="font-bold text-foreground">{author.name}</p>
+              {author.bio && <p className="text-sm text-muted-foreground">{author.bio}</p>}
+              {author.credentials && author.credentials.length > 0 && (
+                <ul className="mt-1 flex flex-wrap gap-1">
+                  {author.credentials.map((cred) => (
+                    <li
+                      key={cred}
+                      className="text-xs text-muted-foreground bg-muted rounded px-2 py-0.5"
+                    >
+                      {cred}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        )}
+
+        <BlogEditorialCta
+          category={typedPost.category}
+          regions={typedPost.regions}
+          regionNames={typedPost.regions
+            ?.map((r) => {
+              const regionKey = `region_${r}` as Parameters<typeof te>[0]
+              return te.has(regionKey) ? te(regionKey) : null
+            })
+            .filter((n): n is string => Boolean(n))}
+          labels={{
+            ctaCruise: t("ctaCruise"),
+            ctaTours: t("ctaTours"),
+            ctaFallback: t("ctaFallback"),
+            browseCruisesLink: t("browseCruisesLink"),
+            browseToursLink: t("browseToursLink"),
+            getInTouchLink: t("getInTouchLink"),
+          }}
+        />
+      </article>
+    </main>
+  )
+}

@@ -1,0 +1,55 @@
+import type { Metadata } from "next"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { ContentPageLayout } from "@/components/shared/content-page-layout"
+import { routing } from "@/i18n/routing"
+import { BRAND_EMAIL, BRAND_NAME } from "@/lib/constants"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
+
+export const revalidate = false // fully static — no data fetching
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  return buildPageMetadata({
+    path: "/privacy",
+    locale,
+    titleKey: "privacyTitle",
+    descriptionKey: "privacyDescription",
+    brandName: BRAND_NAME,
+  })
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
+
+export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const [t, nt] = await Promise.all([getTranslations("legal"), getTranslations("nav")])
+  const email = BRAND_EMAIL
+
+  return (
+    <ContentPageLayout
+      title={t("privacyTitle")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("privacyTitle") }]}
+      locale={locale}
+    >
+      <div className="mt-12 prose prose-lg max-w-none">
+        <div className="text-muted-foreground whitespace-pre-line">
+          {t.rich("privacyBody", {
+            email: () => (
+              <a href={`mailto:${email}`} className="text-primary hover:underline">
+                {email}
+              </a>
+            ),
+          })}
+        </div>
+      </div>
+    </ContentPageLayout>
+  )
+}
