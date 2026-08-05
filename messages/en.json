@@ -10,7 +10,16 @@
     "talkToUs": "Talk to Us",
     "tours": "Tours",
     "explore": "Explore",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "planMyTrip": "Plan My Trip"
+  },
+  "trust": {
+    "ariaLabel": "Why travelers trust us",
+    "travelersLabel": "Happy travelers",
+    "ratingLabel": "Average rating",
+    "vettedLabel": "Tours vetted",
+    "supportValue": "Local Support",
+    "supportLabel": "in Hanoi"
   },
   "home": {
     "heroImageAlt": "Scenic view of Ha Long Bay, Vietnam",
@@ -29,11 +38,15 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "Talk to Our Team",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "Our Track Record"
+    "statsHeading": "Our Track Record",
+    "destinationsTitle": "Explore Vietnam's Most Loved Destinations",
+    "destinationsDescription": "Discover the landscapes, culture and unforgettable journeys travelers love across Vietnam."
   },
   "hero": {
-    "tagline": "Vietnam, curated by your team in Hanoi.",
-    "subCopy": "Cruises, guided tours, and curated journeys — picked by locals who know every route firsthand.",
+    "tagline": "Discover Vietnam Your Way",
+    "subCopy": "Handpicked tours, trusted cruises, and tailor-made journeys — planned by our local team in Hanoi.",
+    "primaryCta": "Explore Our Tours",
+    "secondaryCta": "Plan My Vietnam Trip",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
@@ -406,7 +419,9 @@
     "faq": "FAQ",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
-    "vnatLicense": "VNAT License: XX-XXXX"
+    "vnatLicense": "VNAT License: XX-XXXX",
+    "localSupport": "Local Support in Hanoi",
+    "tagline": "A local team in Hanoi, planning the Vietnam trips we'd take ourselves."
   },
   "metadata": {
     "homeTitle": "Cruises, Tours & Experiences",

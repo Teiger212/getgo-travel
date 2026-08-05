@@ -134,7 +134,7 @@ export function ProductCard({
                 <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
               </div>
             ) : (
-              <span className="text-sm font-semibold text-emerald-bay group-hover:underline">
+              <span className="text-sm font-semibold text-primary group-hover:underline">
                 Inquire for pricing →
               </span>
             )}

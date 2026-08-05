@@ -1,5 +1,6 @@
 import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/react-simple-icons"
-import { Mail, MapPin, Phone } from "lucide-react"
+import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import Image from "next/image"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { BRAND_EMAIL, BRAND_NAME } from "@/lib/constants"
@@ -59,90 +60,104 @@ export async function Footer() {
   const linkCls = "block py-1 text-sm text-white/60 transition-colors hover:text-white/90"
   const contactCls =
     "flex items-center gap-2 py-1 text-sm text-white/60 transition-colors hover:text-white/90"
-  const headingCls = "mb-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-jade-mist/80"
+  const headingCls = "mb-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/45"
 
   return (
-    <footer className="bg-midnight-karst text-white" role="contentinfo">
+    <footer className="bg-ink text-white" role="contentinfo">
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
         {/*
-          Flat 4-col CSS grid.
-          Mobile (grid-cols-2): Discover fills cols 1-2, then Company section below.
-          Desktop (lg:grid-cols-4): Discover cols 1-2, Company cols 3-4 — same row band.
-          Headers explicit at row-start-1; content at row-start-2/3.
+          Semantic columns: brand block spans 2, then three link/contact columns.
+          Mobile stacks to 2 cols; the brand block spans both.
         */}
-        <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-4 lg:gap-x-10">
-          <h3 className={`col-span-2 ${headingCls}`}>{t("discover")}</h3>
-
-          <Link href="/cruises" className={linkCls}>
-            {t("allCruises")}
-          </Link>
-          <Link href="/guides" className={linkCls}>
-            {t("guides")}
-          </Link>
-          <Link href="/tours" className={linkCls}>
-            {t("allTours")}
-          </Link>
-          <Link href="/blog" className={linkCls}>
-            {t("blog")}
-          </Link>
-          <Link href="/explore" className={linkCls}>
-            {t("explore")}
-          </Link>
-          <Link href="/faq" className={linkCls}>
-            {t("faq")}
-          </Link>
-
-          <h3
-            className={`col-span-2 mt-5 ${headingCls} lg:col-span-2 lg:col-start-3 lg:row-start-1 lg:mt-0`}
-          >
-            {t("company")}
-          </h3>
-
-          <Link
-            href="/about"
-            className={`col-span-2 ${linkCls} lg:col-span-1 lg:col-start-3 lg:row-start-2`}
-          >
-            {t("about")}
-          </Link>
-          <Link
-            href="/about#team"
-            className={`col-span-2 ${linkCls} lg:col-span-1 lg:col-start-3 lg:row-start-3`}
-          >
-            {t("team")}
-          </Link>
-
-          <div className="col-span-2 mt-2 flex items-center gap-4 lg:col-span-1 lg:col-start-3 lg:row-start-4 lg:mt-1">
-            {socialLinks.map((social, index) => {
-              const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
-              return (
-                <a
-                  key={social.platform ?? social.url ?? String(index)}
-                  href={social.url ?? ""}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.platform ?? undefined}
-                  className="text-white/40 transition-colors hover:text-white/80"
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                </a>
-              )
-            })}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-5 lg:gap-x-10">
+          <div className="col-span-2 lg:col-span-2">
+            <Link href="/" className="flex items-center gap-2" aria-label={`${brandName} — home`}>
+              <Image
+                src="/images/logo.svg"
+                alt=""
+                width={40}
+                height={40}
+                className="h-9 w-auto object-contain"
+              />
+              <span className="font-serif text-base font-bold tracking-wide text-white">
+                {brandName}
+              </span>
+            </Link>
+            <p className="mt-3 max-w-xs text-sm text-white/50">{t("tagline")}</p>
+            <a href={`mailto:${contactEmail}`} className={`mt-3 ${contactCls}`}>
+              <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{contactEmail}</span>
+            </a>
+            <div className="mt-3 flex items-center gap-4">
+              {socialLinks.map((social, index) => {
+                const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
+                return (
+                  <a
+                    key={social.platform ?? social.url ?? String(index)}
+                    href={social.url ?? ""}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.platform ?? undefined}
+                    className="text-white/40 transition-colors hover:text-white/80"
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                  </a>
+                )
+              })}
+            </div>
           </div>
 
-          <a
-            href={`mailto:${contactEmail}`}
-            className={`col-span-2 mt-5 ${contactCls} lg:col-span-1 lg:col-start-4 lg:row-start-2 lg:mt-0`}
-          >
-            <Mail className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">{contactEmail}</span>
-          </a>
-          <a
-            href={`tel:${contactPhone.replace(/\s/g, "")}`}
-            className={`col-span-2 ${contactCls} lg:col-span-1 lg:col-start-4 lg:row-start-3`}
-          >
-            <Phone className="size-3.5 shrink-0" aria-hidden="true" />
-            {contactPhone}
-          </a>
+          <div>
+            <h3 className={headingCls}>{t("discover")}</h3>
+            <Link href="/cruises" className={linkCls}>
+              {t("allCruises")}
+            </Link>
+            <Link href="/tours" className={linkCls}>
+              {t("allTours")}
+            </Link>
+            <Link href="/explore" className={linkCls}>
+              {t("explore")}
+            </Link>
+            <Link href="/guides" className={linkCls}>
+              {t("guides")}
+            </Link>
+          </div>
+
+          <div>
+            <h3 className={headingCls}>{t("company")}</h3>
+            <Link href="/about" className={linkCls}>
+              {t("about")}
+            </Link>
+            <Link href="/about#team" className={linkCls}>
+              {t("team")}
+            </Link>
+            <Link href="/blog" className={linkCls}>
+              {t("blog")}
+            </Link>
+            <Link href="/faq" className={linkCls}>
+              {t("faq")}
+            </Link>
+          </div>
+
+          <div>
+            <h3 className={headingCls}>{t("localSupport")}</h3>
+            <a href={`tel:${contactPhone.replace(/\s/g, "")}`} className={contactCls}>
+              <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+              {contactPhone}
+            </a>
+            {settings?.officeAddress && (
+              <p className="flex items-start gap-2 py-1 text-sm text-white/60">
+                <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                <span className="whitespace-pre-line">{settings.officeAddress}</span>
+              </p>
+            )}
+            {settings?.operatingHours && (
+              <p className="flex items-start gap-2 py-1 text-sm text-white/60">
+                <Clock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                <span className="whitespace-pre-line">{settings.operatingHours}</span>
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="mt-4 border-t border-white/[0.07] pt-3">

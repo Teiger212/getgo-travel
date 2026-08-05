@@ -172,7 +172,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           primaryHref="/contact"
           secondaryLabel={t("browseCruises")}
           secondaryHref="/cruises"
-          className="rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
+          className="rounded-2xl bg-primary/5 p-8 sm:p-12"
         />
       </div>
     </ContentPageLayout>

@@ -5,6 +5,7 @@ import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { RegionCarousel } from "@/components/explore/region-carousel-lazy"
 import { VietnamMap } from "@/components/explore/vietnam-map"
+import { HeroGuidedSelector } from "@/components/hero/hero-guided-selector"
 import { CtaSection } from "@/components/shared/cta-section"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
@@ -111,7 +112,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
                 />
                 <Link
                   href="/cruises"
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:text-primary/80"
                 >
                   {t("viewAll")}
                 </Link>
@@ -132,7 +133,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
                   <Link
                     key={area.slug}
                     href={`/cruises/area/${area.slug}`}
-                    className="inline-flex items-center rounded-full border border-emerald-bay/20 bg-white px-4 py-2 text-sm font-medium text-emerald-bay transition-colors hover:bg-emerald-bay/5"
+                    className="inline-flex items-center rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/5"
                   >
                     {ta(`${area.i18nKey}.heading` as Parameters<typeof ta>[0])}
                   </Link>
@@ -152,7 +153,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
                 />
                 <Link
                   href="/tours"
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:text-primary/80"
                 >
                   {t("viewAll")}
                 </Link>
@@ -180,7 +181,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         primaryHref="/cruises"
         secondaryLabel={t("ctaTours")}
         secondaryHref="/tours"
-        className="mt-24 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
+        className="mt-24 rounded-2xl bg-primary/5 p-8 sm:p-12"
       />
     </ListingPageLayout>
   )

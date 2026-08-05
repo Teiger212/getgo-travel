@@ -4,13 +4,22 @@
     "cruises": "Du thuyền",
     "tours": "Tour",
     "explore": "Khám phá",
-    "about": "Về chúng tôi",
+    "about": "Giới thiệu",
     "blog": "Blog",
     "guides": "Hướng dẫn",
-    "faq": "Câu hỏi thường gặp",
+    "faq": "Hỏi đáp",
     "contact": "Liên hệ",
     "talkToUs": "Trò chuyện cùng chúng tôi",
-    "openMenu": "Mở menu"
+    "openMenu": "Mở menu",
+    "planMyTrip": "Lên kế hoạch"
+  },
+  "trust": {
+    "ariaLabel": "Vì sao du khách tin chúng tôi",
+    "travelersLabel": "Du khách hài lòng",
+    "ratingLabel": "Đánh giá trung bình",
+    "vettedLabel": "Tour đã thẩm định",
+    "supportValue": "Hỗ trợ tại chỗ",
+    "supportLabel": "tại Hà Nội"
   },
   "home": {
     "heroImageAlt": "Cảnh đẹp Vịnh Hạ Long, Việt Nam",
@@ -29,11 +38,15 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "Trò chuyện cùng đội ngũ",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "Thành tích của chúng tôi"
+    "statsHeading": "Thành tích của chúng tôi",
+    "destinationsTitle": "Khám Phá Những Điểm Đến Được Yêu Thích Nhất Việt Nam",
+    "destinationsDescription": "Khám phá cảnh quan, văn hóa và những hành trình khó quên mà du khách yêu thích khắp Việt Nam."
   },
   "hero": {
-    "tagline": "Việt Nam, được tuyển chọn bởi đội ngũ của bạn tại Hà Nội.",
-    "subCopy": "Du thuyền, tour có hướng dẫn và những hành trình được tuyển chọn — lựa chọn bởi những người bản địa am hiểu từng tuyến đường.",
+    "tagline": "Khám phá Việt Nam theo cách của bạn",
+    "subCopy": "Tour chọn lọc, du thuyền đáng tin cậy và hành trình thiết kế riêng — do đội ngũ địa phương của chúng tôi tại Hà Nội lên kế hoạch.",
+    "primaryCta": "Khám phá tour của chúng tôi",
+    "secondaryCta": "Lên kế hoạch chuyến đi Việt Nam",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Bạn muốn đi đâu?",
     "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
@@ -406,7 +419,9 @@
     "faq": "Câu hỏi thường gặp",
     "privacyPolicy": "Chính sách quyền riêng tư",
     "termsOfService": "Điều khoản dịch vụ",
-    "vnatLicense": "Giấy phép VNAT: XX-XXXX"
+    "vnatLicense": "Giấy phép VNAT: XX-XXXX",
+    "localSupport": "Hỗ trợ tại Hà Nội",
+    "tagline": "Đội ngũ địa phương tại Hà Nội, thiết kế những hành trình Việt Nam mà chính chúng tôi cũng muốn đi."
   },
   "metadata": {
     "homeTitle": "Du Thuyền, Tour & Trải Nghiệm",

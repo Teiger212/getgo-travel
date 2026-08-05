@@ -30,7 +30,7 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
             <StaggerItem>
               <Card className="relative bg-warm-sand/50 border-0 shadow-none overflow-hidden">
                 <span
-                  className="pointer-events-none absolute -top-4 -left-2 select-none font-serif text-[10rem] leading-none text-emerald-bay/[0.06]"
+                  className="pointer-events-none absolute -top-4 -left-2 select-none font-serif text-[10rem] leading-none text-primary/[0.06]"
                   aria-hidden="true"
                 >
                   &ldquo;

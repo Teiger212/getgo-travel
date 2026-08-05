@@ -31,7 +31,7 @@ function buildComponents(idByKey?: Record<string, string>): PortableTextComponen
         <p className="text-base sm:text-lg leading-[1.8] text-foreground mb-6">{children}</p>
       ),
       blockquote: ({ children }) => (
-        <blockquote className="border-l-2 border-emerald-bay pl-6 py-1 italic text-lg text-muted-foreground my-8 leading-relaxed">
+        <blockquote className="border-l-2 border-primary pl-6 py-1 italic text-lg text-muted-foreground my-8 leading-relaxed">
           {children}
         </blockquote>
       ),
@@ -56,7 +56,7 @@ function buildComponents(idByKey?: Record<string, string>): PortableTextComponen
       link: ({ children, value }) => (
         <a
           href={value?.href}
-          className="text-emerald-bay underline hover:text-emerald-bay/80 transition-colors"
+          className="text-primary underline hover:text-primary/80 transition-colors"
           target={value?.href?.startsWith("http") ? "_blank" : undefined}
           rel={value?.href?.startsWith("http") ? "noopener noreferrer" : undefined}
         >

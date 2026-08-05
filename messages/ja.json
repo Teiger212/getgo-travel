@@ -10,7 +10,16 @@
     "faq": "よくある質問",
     "contact": "お問い合わせ",
     "talkToUs": "お問い合わせ",
-    "openMenu": "メニューを開く"
+    "openMenu": "メニューを開く",
+    "planMyTrip": "旅行を計画する"
+  },
+  "trust": {
+    "ariaLabel": "旅行者に選ばれる理由",
+    "travelersLabel": "満足された旅行者",
+    "ratingLabel": "平均評価",
+    "vettedLabel": "厳選ツアー",
+    "supportValue": "現地サポート",
+    "supportLabel": "ハノイ拠点"
   },
   "home": {
     "heroImageAlt": "ベトナム・ハロン湾の景色",
@@ -29,11 +38,15 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "スタッフに相談する",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "私たちの実績"
+    "statsHeading": "私たちの実績",
+    "destinationsTitle": "ベトナムで愛される旅先を巡る",
+    "destinationsDescription": "旅行者に愛されるベトナム各地の風景、文化、忘れられない旅をご紹介します。"
   },
   "hero": {
-    "tagline": "ベトナム、ハノイのあなたのチームが厳選した旅。",
-    "subCopy": "クルーズ、ガイド付きツアー、厳選された旅 — すべてのルートを熟知した地元スタッフが選びました。",
+    "tagline": "あなたらしいベトナムを見つけよう",
+    "subCopy": "厳選したツアー、信頼できるクルーズ、オーダーメイドの旅 — ハノイの現地チームが計画します。",
+    "primaryCta": "ツアーを見る",
+    "secondaryCta": "ベトナム旅行を計画する",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "どこに行きたいですか？",
     "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
@@ -406,7 +419,9 @@
     "faq": "よくある質問",
     "privacyPolicy": "プライバシーポリシー",
     "termsOfService": "利用規約",
-    "vnatLicense": "VNATライセンス: XX-XXXX"
+    "vnatLicense": "VNATライセンス: XX-XXXX",
+    "localSupport": "ハノイ現地サポート",
+    "tagline": "ハノイを拠点とする現地チームが、私たち自身も旅したくなるベトナムの旅をつくります。"
   },
   "metadata": {
     "homeTitle": "クルーズ、ツアー＆体験",

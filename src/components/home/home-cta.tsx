@@ -23,9 +23,9 @@ export function HomeCta() {
             <Link
               key={href}
               href={href}
-              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
+              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
             >
-              <Icon className="size-5 text-emerald-bay" />
+              <Icon className="size-5 text-primary" />
               {label}
               <span className="transition-transform group-hover:translate-x-0.5">&rarr;</span>
             </Link>

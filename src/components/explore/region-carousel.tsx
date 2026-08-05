@@ -100,7 +100,7 @@ export function RegionCarousel() {
                 className={cn(
                   "block rounded-full transition-all duration-200",
                   index === selectedIndex
-                    ? "size-3 bg-emerald-bay"
+                    ? "size-3 bg-primary"
                     : "size-2 bg-neutral-300 hover:bg-neutral-400",
                 )}
               />

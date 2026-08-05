@@ -56,13 +56,13 @@ export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionPro
             return (
               <StaggerItem
                 key={usp.title}
-                className="group flex items-center cursor-default gap-5 rounded-xl p-3 -m-3 transition-colors duration-300 hover:bg-emerald-bay/[0.03]"
+                className="group flex items-center cursor-default gap-5 rounded-xl p-3 -m-3 transition-colors duration-300 hover:bg-primary/[0.03]"
               >
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-bay/10 transition-all duration-300 group-hover:bg-emerald-bay/20 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-emerald-bay/15">
-                  <Icon className="size-6 text-emerald-bay" />
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/15">
+                  <Icon className="size-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-emerald-bay">
+                  <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">
                     {usp.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -74,12 +74,12 @@ export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionPro
           })}
         </StaggerChildren>
 
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-x-16 gap-y-4 border-t border-emerald-bay/10 pt-10">
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-x-16 gap-y-4 border-t border-primary/10 pt-10">
           {stats.map((stat, i) => {
             const parsed = parseStatValue(stat.value ?? "")
             return (
               <div key={stat.label} className="flex flex-col items-center text-center">
-                <span className="text-2xl font-extrabold tracking-tight text-emerald-bay sm:text-3xl">
+                <span className="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
                   {parsed ? (
                     <Counter
                       target={parsed.number}
@@ -96,10 +96,10 @@ export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionPro
               </div>
             )
           })}
-          <span className="hidden h-10 w-px bg-emerald-bay/20 sm:block" aria-hidden="true" />
+          <span className="hidden h-10 w-px bg-primary/20 sm:block" aria-hidden="true" />
           <Link
             href="/contact"
-            className="group flex items-center gap-2.5 text-base font-medium text-emerald-bay transition-colors hover:text-emerald-bay/80"
+            className="group flex items-center gap-2.5 text-base font-medium text-primary transition-colors hover:text-primary/80"
             onClick={() =>
               trackContactCtaClick({
                 attribution: readAttributionState(),

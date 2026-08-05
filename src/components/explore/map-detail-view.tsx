@@ -96,7 +96,7 @@ export function DetailView({
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 inline-flex min-h-11 cursor-pointer items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+        className="mb-6 inline-flex min-h-11 cursor-pointer items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -339,8 +339,8 @@ function RegionCard({
     <div
       className={`group flex flex-col items-start gap-4 rounded-xl border p-4 transition-all duration-200 sm:flex-row sm:gap-5 sm:p-5 ${
         isHighlighted
-          ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md scale-[1.03]"
-          : "border-neutral-200 bg-background hover:border-emerald-bay/20 hover:bg-emerald-bay/5 hover:shadow-sm"
+          ? "border-primary/30 bg-primary/5 shadow-md scale-[1.03]"
+          : "border-neutral-200 bg-background hover:border-primary/20 hover:bg-primary/5 hover:shadow-sm"
       }`}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
@@ -368,7 +368,7 @@ function RegionCard({
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
           <Link
             href={region.href}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-bay"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
             onClick={() => trackRegionClick("tours")}
           >
             {t("seeTours")}
@@ -376,7 +376,7 @@ function RegionCard({
           </Link>
           <Link
             href={`/blog?region=${region.id}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-bay"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
             onClick={() => trackRegionClick("blog")}
           >
             {t("seeBlogPosts")}

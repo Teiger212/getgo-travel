@@ -10,7 +10,16 @@
     "faq": "常见问题",
     "contact": "联系我们",
     "talkToUs": "联系我们",
-    "openMenu": "打开菜单"
+    "openMenu": "打开菜单",
+    "planMyTrip": "定制我的行程"
+  },
+  "trust": {
+    "ariaLabel": "旅客信赖我们的理由",
+    "travelersLabel": "满意旅客",
+    "ratingLabel": "平均评分",
+    "vettedLabel": "已甄选行程",
+    "supportValue": "本地支持",
+    "supportLabel": "河内团队"
   },
   "home": {
     "heroImageAlt": "越南下龙湾风景",
@@ -29,11 +38,15 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "联系我们的团队",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "我们的业绩"
+    "statsHeading": "我们的业绩",
+    "destinationsTitle": "探索越南最受喜爱的目的地",
+    "destinationsDescription": "探索旅行者钟爱的越南各地风光、文化与难忘旅程。"
   },
   "hero": {
-    "tagline": "越南，由您在河内的团队精心策划。",
-    "subCopy": "邮轮、导游陪同旅游和精选行程 — 由熟知每条路线的本地人精心挑选。",
+    "tagline": "以你的方式发现越南",
+    "subCopy": "精选路线、可靠邮轮与量身定制的行程 — 由我们河内的本地团队为您规划。",
+    "primaryCta": "浏览我们的路线",
+    "secondaryCta": "定制越南之旅",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "你想去哪里？",
     "searchHint": "试试'家庭游轮'或'沙坝徒步'",
@@ -406,7 +419,9 @@
     "faq": "常见问题",
     "privacyPolicy": "隐私政策",
     "termsOfService": "服务条款",
-    "vnatLicense": "VNAT 许可证：XX-XXXX"
+    "vnatLicense": "VNAT 许可证：XX-XXXX",
+    "localSupport": "河内本地支持",
+    "tagline": "扎根河内的本地团队，为您规划我们自己也想去的越南旅程。"
   },
   "metadata": {
     "homeTitle": "游轮、旅游和体验",

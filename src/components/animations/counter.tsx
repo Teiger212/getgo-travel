@@ -13,6 +13,8 @@ interface CounterProps {
   duration?: number
   /** Seconds. */
   delay?: number
+  /** Fraction digits to keep, e.g. 1 for a "5.0" rating. */
+  decimals?: number
   className?: string
 }
 
@@ -22,6 +24,7 @@ export function Counter({
   prefix = "",
   duration = 2,
   delay = 0,
+  decimals = 0,
   className,
 }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -52,7 +55,8 @@ export function Counter({
         const elapsed = (currentTime - startTime) / 1000
         const progress = Math.min(elapsed / duration, 1)
         const eased = 1 - (1 - progress) ** 3
-        setCount(Math.round(eased * target))
+        const factor = 10 ** decimals
+        setCount(Math.round(eased * target * factor) / factor)
 
         if (progress < 1) {
           rafId = requestAnimationFrame(update)
@@ -66,7 +70,7 @@ export function Counter({
       clearTimeout(timeout)
       cancelAnimationFrame(rafId)
     }
-  }, [isInView, target, duration, delay])
+  }, [isInView, target, duration, delay, decimals])
 
   return (
     <motion.span
@@ -78,7 +82,10 @@ export function Counter({
       suppressHydrationWarning
     >
       {prefix}
-      {(mounted ? count : target).toLocaleString()}
+      {(mounted ? count : target).toLocaleString(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })}
       {suffix}
     </motion.span>
   )

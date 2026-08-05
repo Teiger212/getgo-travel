@@ -24,7 +24,7 @@ export function SectionHeader({
       {(label || icon) && (
         <div
           className={cn(
-            "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-bay",
+            "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary",
             centered && "justify-center",
           )}
         >

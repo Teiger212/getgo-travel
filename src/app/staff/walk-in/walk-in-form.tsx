@@ -237,7 +237,7 @@ export function WalkInForm() {
           <Label htmlFor="interest">Interest</Label>
           <select
             id="interest"
-            className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-bay"
+            className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             {...register("interest")}
           >
             <option value="cruise">Cruise</option>

@@ -2,9 +2,11 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
-import { HeroSection } from "@/components/hero/hero-section"
+import { DestinationsSection } from "@/components/home/destinations-section"
+import { HeroSection } from "@/components/home/hero-section"
 import { HomeCta } from "@/components/home/home-cta"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
+import { TrustStripe } from "@/components/home/trust-stripe"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { Skeleton } from "@/components/ui/skeleton"
 import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
@@ -77,7 +79,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const brandName = BRAND_NAME
 
   return (
-    <main className="-mt-16">
+    <main>
       <JsonLdScript
         data={buildJsonLdGraph(
           generateOrganizationJsonLd({
@@ -98,24 +100,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <Suspense
         fallback={
-          <section className="relative flex min-h-screen items-center justify-center bg-parchment -mt-16">
-            <div className="text-center">
-              <Skeleton className="mx-auto h-12 w-48" />
-              <Skeleton className="mx-auto mt-4 h-6 w-64" />
+          <section className="relative flex h-[62svh] min-h-[420px] max-h-[640px] items-center bg-muted">
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+              <Skeleton className="h-12 w-80 max-w-full" />
+              <Skeleton className="mt-4 h-6 w-96 max-w-full" />
             </div>
           </section>
         }
       >
-        <HeroSection />
+        <HeroSection heroImage={siteSettings?.heroImage} lqip={siteSettings?.heroLqip} />
       </Suspense>
-
-      <div
-        className="relative z-10 h-16 bg-gradient-to-b from-parchment to-background md:h-24"
-        aria-hidden="true"
-      />
-
       <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
+        <TrustStripe stats={stats} />
+        <DestinationsSection />
+
+
         <WhyChooseSection usps={usps} stats={stats} brandName={brandName} />
+
         <TestimonialsSection reviews={reviews} />
         <HomeCta />
       </div>

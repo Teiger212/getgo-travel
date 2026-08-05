@@ -6,13 +6,14 @@ import { useState } from "react"
 import { flagIcons } from "@/components/layout/flag-icons"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
 const languages = [
   { code: "en", label: "English" },
   { code: "vi", label: "Tiếng Việt" },
 ] as const
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ className }: { className?: string }) {
   const locale = useLocale()
   const pathname = usePathname()
   const router = useRouter()
@@ -31,7 +32,10 @@ export function LanguageSwitcher() {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium text-foreground"
+          className={cn(
+            "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium text-foreground",
+            className,
+          )}
         >
           <Globe className="size-4" />
           {FlagComponent && (

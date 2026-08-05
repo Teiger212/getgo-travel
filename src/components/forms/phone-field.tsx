@@ -66,7 +66,7 @@ export function PhoneField({ id, value, onChange, onBlur, hasError }: PhoneField
             aria-haspopup="listbox"
             onBlur={onBlur}
             className={cn(
-              "flex h-10 items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-bay",
+              "flex h-10 items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary",
               hasError && "border-destructive",
             )}
           >

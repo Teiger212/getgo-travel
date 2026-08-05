@@ -36,9 +36,9 @@ export function ShortlistBadge({ className }: ShortlistBadgeProps) {
         aria-label={t("aria", { count })}
         className={cn(
           "relative inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full",
-          "transition-colors duration-200 ease-out hover:bg-secondary hover:text-emerald-bay",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay",
-          hydrated && count > 0 ? "text-emerald-bay" : "text-foreground",
+          "transition-colors duration-200 ease-out hover:bg-secondary hover:text-primary",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+          hydrated && count > 0 ? "text-primary" : "text-foreground",
           className,
         )}
       >
@@ -52,7 +52,7 @@ export function ShortlistBadge({ className }: ShortlistBadgeProps) {
             key={bumpKey}
             aria-hidden="true"
             className={cn(
-              "absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-bay px-1 text-[10px] font-bold leading-none text-white tabular-nums",
+              "absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-white tabular-nums",
               "ring-2 ring-background",
               bumpKey === 0
                 ? "motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-50 motion-safe:duration-200"

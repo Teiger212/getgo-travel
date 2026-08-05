@@ -62,8 +62,8 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
           "bg-white text-foreground shadow-sm ring-1 ring-black/5",
           "transition-all duration-200 ease-out",
           "hover:scale-105 hover:shadow-md active:scale-95",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay",
-          saved && "bg-emerald-bay text-white ring-emerald-bay/30 hover:bg-emerald-bay/95",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+          saved && "bg-primary text-white ring-primary/30 hover:bg-primary/95",
           className,
         )}
       >
@@ -86,9 +86,9 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
       className={cn(
         "inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium md:px-3 md:py-2 md:text-xs",
         "transition-all duration-200 ease-out active:scale-[0.98]",
-        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-emerald-bay/40",
-        "border-emerald-bay text-emerald-bay hover:bg-emerald-bay/5",
-        saved && "border-emerald-bay bg-emerald-bay text-white hover:bg-emerald-bay/90",
+        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/40",
+        "border-primary text-primary hover:bg-primary/5",
+        saved && "border-primary bg-primary text-white hover:bg-primary/90",
         className,
       )}
     >
