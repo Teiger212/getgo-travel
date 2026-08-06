@@ -27,11 +27,11 @@ const LLM_ENABLED = !!anthropic
 const REGIONS = [
   { value: "halong", label: "Ha Long Bay" },
   { value: "hanoi", label: "Hanoi" },
-  { value: "sapa", label: "Sapa & Northwest" },
+  { value: "sapa", label: "Sapa" },
   { value: "northeast", label: "Cao Bang & the Northeast" },
   { value: "ninhbinh", label: "Ninh Binh" },
   { value: "hue", label: "Hue & Central" },
-  { value: "hoian", label: "Hoi An & Da Nang" },
+  { value: "hoian", label: "Da Nang" },
   { value: "centralHighlands", label: "Central Highlands" },
   { value: "southCoast", label: "Nha Trang & the South Coast" },
   { value: "hochiminh", label: "Ho Chi Minh City" },

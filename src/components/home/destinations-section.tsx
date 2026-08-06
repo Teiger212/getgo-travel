@@ -6,15 +6,26 @@ import { tourismRegions } from "@/data/regions"
 import { Link } from "@/i18n/navigation"
 
 /**
- * 8-item bento grid: 3-3-2 rows so the last row's two cards read as
- * "featured" without a separate layout variant. Same region data and
+ * Bento grid, two rows of three on desktop. Each row runs wide-narrow-narrow
+ * with the wide card alternating sides (2-1-1, then 1-2-1), so the block reads
+ * as an edited spread instead of a uniform tile grid. Same region data and
  * images as the explore-page carousel (src/components/explore/region-carousel.tsx).
  */
+/** Column spans on a 4-column grid, cycling every 6 cards. */
+const DESKTOP_SPANS = [
+  "lg:col-span-2",
+  "lg:col-span-1",
+  "lg:col-span-1",
+  "lg:col-span-1",
+  "lg:col-span-2",
+  "lg:col-span-1",
+]
+
 export async function DestinationsSection() {
   const t = await getTranslations("explore")
   const tHome = await getTranslations("home")
 
-  const regions = tourismRegions.filter((region) => regionSquareImages[region.id]).slice(0, 8)
+  const regions = tourismRegions.filter((region) => regionSquareImages[region.id]).slice(0, 6)
 
   if (regions.length === 0) return <></>
 
@@ -27,18 +38,16 @@ export async function DestinationsSection() {
           centered
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:auto-rows-[22rem] lg:grid-cols-4">
           {regions.map((region, index) => {
             const thumb = regionSquareImages[region.id]
-            const isLastRow = index >= 6
+            const span = DESKTOP_SPANS[index % DESKTOP_SPANS.length]
 
             return (
               <Link
                 key={region.id}
                 href={region.href}
-                className={`group relative aspect-square overflow-hidden rounded-xl ${
-                  isLastRow ? "lg:col-span-3" : "lg:col-span-2"
-                }`}
+                className={`group relative aspect-square overflow-hidden rounded-xl lg:aspect-auto lg:h-full ${span}`}
               >
                 <Image
                   src={thumb.src}
@@ -47,11 +56,12 @@ export async function DestinationsSection() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   placeholder="blur"
                   blurDataURL={thumb.lqip}
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/10" />
                 <div className="absolute inset-0 flex items-center justify-center p-4">
-                  <h3 className="text-center text-lg font-bold uppercase tracking-wide text-white drop-shadow-sm sm:text-xl">
+                  {/* Raised shadow stack, not a heavier scrim — photo stays readable. */}
+                  <h3 className="text-raised text-center text-xl font-bold uppercase tracking-wide text-white transition-transform duration-500 group-hover:scale-[1.03] sm:text-2xl lg:text-4xl">
                     {t(`region_${region.id}`)}
                   </h3>
                 </div>
