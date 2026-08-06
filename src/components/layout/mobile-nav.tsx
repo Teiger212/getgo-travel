@@ -67,7 +67,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                 height={56}
                 className="h-14 w-auto object-contain"
               />
-              <span className="font-serif text-xl font-bold tracking-wide text-emerald-bay transition-colors duration-200 ease-out group-hover:text-midnight-karst">
+              <span className="font-serif text-xl font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong">
                 {brandName}
               </span>
             </Link>
@@ -92,8 +92,8 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                     className={cn(
                       "block rounded-md px-3 py-3 text-base font-medium transition-colors",
                       isActive
-                        ? "bg-emerald-bay/10 text-emerald-bay"
-                        : "text-foreground hover:bg-secondary hover:text-emerald-bay",
+                        ? "bg-primary/10 text-primary"
+                        : "text-foreground hover:bg-secondary hover:text-primary",
                     )}
                     aria-current={isActive ? "page" : undefined}
                   >
@@ -114,7 +114,6 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               buttonProps={{
                 className: "w-full",
                 size: "lg",
-                variant: "golden-hour",
               }}
             />
           </SheetClose>

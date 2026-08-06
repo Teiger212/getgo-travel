@@ -53,7 +53,7 @@ export function FeaturedHeroCard({
 
         <div className="flex flex-col justify-between p-5 md:p-6 lg:p-8">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-bay">
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
               {editorPickLabel}
             </span>
             <h3 className="mt-2 text-xl font-bold text-foreground md:text-2xl">{item.name}</h3>
@@ -74,7 +74,7 @@ export function FeaturedHeroCard({
             )}
             <Link
               href={`${href}/${item.slug}`}
-              className="text-sm font-semibold text-emerald-bay hover:underline"
+              className="text-sm font-semibold text-primary hover:underline"
             >
               {viewLabel} &rarr;
             </Link>

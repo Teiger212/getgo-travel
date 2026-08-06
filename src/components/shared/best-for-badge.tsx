@@ -8,7 +8,7 @@ export function BestForBadge({ label }: BestForBadgeProps) {
   return (
     <Badge
       variant="outline"
-      className="border-jade-mist bg-jade-mist/20 text-emerald-bay hover:bg-jade-mist/20"
+      className="border-primary/20 bg-primary/[0.07] text-primary-strong hover:bg-primary/[0.07]"
     >
       {label}
     </Badge>

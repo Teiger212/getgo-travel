@@ -89,7 +89,7 @@ export function ShortlistEmailForm({ onSuccess, replyToEmail }: ShortlistEmailFo
     return (
       <div
         role="status"
-        className="mt-6 flex items-start gap-3 rounded-lg border border-emerald-bay/20 bg-emerald-bay/5 p-4 text-sm text-emerald-bay motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+        className="mt-6 flex items-start gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm text-primary motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
       >
         <CheckCircle2
           className="mt-0.5 h-5 w-5 flex-none motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500"
@@ -98,7 +98,7 @@ export function ShortlistEmailForm({ onSuccess, replyToEmail }: ShortlistEmailFo
         />
         <div className="space-y-1.5">
           <p className="leading-relaxed">{t("success")}</p>
-          <p className="text-xs text-emerald-bay/75">{t("successHint")}</p>
+          <p className="text-xs text-primary/75">{t("successHint")}</p>
         </div>
       </div>
     )
@@ -147,14 +147,14 @@ export function ShortlistEmailForm({ onSuccess, replyToEmail }: ShortlistEmailFo
       <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-foreground">
         <input
           type="checkbox"
-          className="mt-0.5 h-4 w-4 flex-none cursor-pointer rounded border border-input text-emerald-bay accent-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+          className="mt-0.5 h-4 w-4 flex-none cursor-pointer rounded border border-input text-primary accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           {...register("consent")}
         />
         <span>
           {t("consent")}{" "}
           <Link
             href="/privacy"
-            className="underline underline-offset-2 transition-colors hover:text-emerald-bay"
+            className="underline underline-offset-2 transition-colors hover:text-primary"
           >
             {t("privacyLink")}
           </Link>

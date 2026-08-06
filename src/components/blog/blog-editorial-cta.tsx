@@ -20,7 +20,7 @@ type BlogEditorialCtaProps = {
 }
 
 const linkClass =
-  "font-medium text-emerald-bay underline underline-offset-2 hover:text-emerald-bay/80 transition-colors"
+  "font-medium text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
 
 export function BlogEditorialCta({
   category,
@@ -54,7 +54,7 @@ export function BlogEditorialCta({
   const copy = isCruise ? labels.ctaCruise : regions?.length ? labels.ctaTours : labels.ctaFallback
 
   return (
-    <div className="mt-16 border-t border-emerald-bay/10 pt-10">
+    <div className="mt-16 border-t border-primary/10 pt-10">
       <p className="text-base leading-relaxed text-muted-foreground">
         {copy}{" "}
         <Link

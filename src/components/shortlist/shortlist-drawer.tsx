@@ -99,14 +99,14 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
               <Link
                 href="/cruises"
                 onClick={() => onOpenChange(false)}
-                className="inline-flex min-h-11 items-center rounded-full border border-emerald-bay/30 bg-white px-4 py-2 text-sm font-medium text-emerald-bay transition-colors hover:bg-emerald-bay/5"
+                className="inline-flex min-h-11 items-center rounded-full border border-primary/30 bg-white px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/5"
               >
                 {t("browseCruises")}
               </Link>
               <Link
                 href="/tours"
                 onClick={() => onOpenChange(false)}
-                className="inline-flex min-h-11 items-center rounded-full border border-emerald-bay/30 bg-white px-4 py-2 text-sm font-medium text-emerald-bay transition-colors hover:bg-emerald-bay/5"
+                className="inline-flex min-h-11 items-center rounded-full border border-primary/30 bg-white px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/5"
               >
                 {t("browseTours")}
               </Link>
@@ -129,7 +129,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                 <AlertDialogTrigger asChild>
                   <button
                     type="button"
-                    className="cursor-pointer rounded transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+                    className="cursor-pointer rounded transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {t("clearAll")}
                   </button>
@@ -209,7 +209,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                             <Link
                               href={detailHref}
                               onClick={() => onOpenChange(false)}
-                              className="block truncate font-medium text-foreground transition-colors hover:text-emerald-bay focus-visible:outline-none focus-visible:text-emerald-bay focus-visible:underline"
+                              className="block truncate font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:text-primary focus-visible:underline"
                             >
                               {r.name}
                             </Link>
@@ -221,7 +221,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                             <button
                               type="button"
                               onClick={() => remove(r._id)}
-                              className="mt-1.5 inline-flex cursor-pointer items-center gap-1 rounded text-xs text-muted-foreground transition-colors hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+                              className="mt-1.5 inline-flex cursor-pointer items-center gap-1 rounded text-xs text-muted-foreground transition-colors hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             >
                               <X className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
                               {t("removeLabel")}

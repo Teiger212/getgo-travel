@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
+import { TopBar } from "@/components/layout/top-bar"
 import { ShortlistLandingTracker } from "@/components/shortlist/shortlist-landing-tracker"
 
 export default function SiteLayout({
@@ -10,8 +11,9 @@ export default function SiteLayout({
 }>) {
   return (
     <>
-      <Header />
-      <div className="pt-16">{children}</div>
+      <Header topBar={<TopBar />} />
+      {/* Offset = nav (64px) + contact strip (36px, sm and up only). */}
+      <div className="pt-16 sm:pt-25">{children}</div>
       <Footer />
       {/* Fires `shortlist_email_click` when landing URL carries utm_source=shortlist. */}
       <Suspense fallback={null}>

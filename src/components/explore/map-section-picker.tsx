@@ -36,7 +36,7 @@ export function MasterView({
             key={id}
             type="button"
             onClick={() => onSelect(id)}
-            className="group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+            className="group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {segment ? (
               <Image

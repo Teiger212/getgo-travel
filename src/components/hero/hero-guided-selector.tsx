@@ -103,7 +103,10 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn("rounded-2xl bg-white/90 p-5 shadow-lg backdrop-blur-sm", className)}>
+    <div
+      data-testid="guided-selector"
+      className={cn("rounded-2xl border border-border bg-card p-5 shadow-lg", className)}
+    >
       <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
         {t("step", { current: step + 1, total: 3 })}
       </p>
@@ -127,7 +130,7 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
             animate={{ opacity: 1 }}
             className="flex flex-col items-center gap-3 py-6"
           >
-            <div className="size-6 animate-spin rounded-full border-2 border-emerald-bay border-t-transparent" />
+            <div className="size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
             <p className="text-sm text-muted-foreground">{t("findingTrips")}</p>
           </motion.div>
         ) : (
@@ -148,7 +151,7 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
               <button
                 key={opt}
                 type="button"
-                className="w-full min-h-11 rounded-xl border border-border bg-white/80 px-5 py-3.5 text-left text-sm font-medium text-foreground transition-colors hover:border-emerald-bay hover:bg-emerald-bay/5"
+                className="w-full min-h-11 rounded-xl border border-border bg-white/80 px-5 py-3.5 text-left text-sm font-medium text-foreground transition-colors hover:border-primary hover:bg-primary/5"
                 onClick={() => handleSelect(opt)}
               >
                 {t(`${question.key}.${opt}`)}

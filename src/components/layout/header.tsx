@@ -19,7 +19,7 @@ import { Link, usePathname } from "@/i18n/navigation"
 import { BRAND_NAME } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
-export function Header() {
+export function Header({ topBar }: { topBar?: React.ReactNode }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const t = useTranslations("nav")
@@ -32,21 +32,30 @@ export function Header() {
     setMobileNavOpen(open)
   }, [])
 
+  // Contact strip only shows at the very top of the page; it collapses away as
+  // soon as the traveler starts scrolling so the nav stays compact.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 right-0 left-0 z-50 h-16 transition-[background-color,box-shadow] duration-300 ease-out",
-        scrolled ? "bg-background/90 shadow-md backdrop-blur-md" : "bg-background shadow-sm",
+    <header className="fixed top-0 right-0 left-0 z-50 bg-background shadow-sm">
+      {topBar && (
+        <div
+          inert={scrolled}
+          className={cn(
+            "hidden overflow-hidden bg-primary transition-[height,opacity] duration-300 ease-out motion-reduce:transition-none sm:block",
+            scrolled ? "h-0 opacity-0" : "h-9 opacity-100",
+          )}
+        >
+          {topBar}
+        </div>
       )}
-    >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label={`${brandName} — home`}
@@ -60,12 +69,12 @@ export function Header() {
             priority
             className="h-14 w-auto object-contain"
           />
-          <span className="font-serif text-lg font-bold tracking-wide text-emerald-bay transition-colors duration-200 ease-out group-hover:text-midnight-karst sm:text-xl">
+          <span className="whitespace-nowrap font-serif text-lg font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong sm:text-xl">
             {brandName}
           </span>
         </Link>
 
-        <NavigationMenu className="hidden md:flex" viewport={false}>
+        <NavigationMenu className="hidden lg:flex" viewport={false}>
           <NavigationMenuList className="gap-1">
             {links.map((link) => {
               const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
@@ -75,10 +84,10 @@ export function Header() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "inline-flex h-9 items-center justify-center rounded-md px-3 py-2 text-sm font-medium duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                      "inline-flex h-9 items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                       isActive
-                        ? "bg-emerald-bay text-white transition-colors hover:bg-emerald-bay/90"
-                        : "text-foreground transition-[color,background-color,transform] hover:-translate-y-px hover:bg-secondary hover:text-emerald-bay motion-reduce:hover:translate-y-0",
+                        ? "bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
+                        : "text-foreground transition-[color,background-color,transform] hover:-translate-y-px hover:bg-secondary hover:text-primary motion-reduce:hover:translate-y-0",
                     )}
                     aria-current={isActive ? "page" : undefined}
                   >
@@ -96,19 +105,18 @@ export function Header() {
 
           <ContactCtaButton
             href="/contact"
-            label={t("contact")}
+            label={t("planMyTrip")}
             surface="header_contact"
             buttonProps={{
-              className: "hidden h-9 md:inline-flex",
+              className: "hidden h-9 whitespace-nowrap rounded-full px-5 lg:inline-flex",
               size: "sm",
-              variant: "golden-hour",
             }}
           />
 
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden size-11 text-foreground hover:bg-secondary"
+            className="lg:hidden size-11 text-foreground"
             onClick={() => setMobileNavOpen(true)}
             aria-label={t("openMenu")}
           >
