@@ -34,6 +34,12 @@
   --warm-sand: oklch(0.955 0.028 70);
 }
 
+@theme {
+  /* Site-wide content width. Every section uses `max-w-7xl`, so widening this
+     token widens the whole layout in one place. Tailwind default is 80rem. */
+  --container-7xl: 88rem;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

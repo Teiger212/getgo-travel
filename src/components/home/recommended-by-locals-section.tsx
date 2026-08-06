@@ -74,8 +74,11 @@ export function RecommendedByLocalsSection({
     <section>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {imageUrl ? (
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <FadeIn direction="right" className="relative aspect-[4/3] overflow-hidden rounded-xl">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-16">
+            <FadeIn
+              direction="right"
+              className="relative aspect-[4/3] overflow-hidden rounded-xl lg:aspect-auto lg:h-full lg:min-h-[28rem]"
+            >
               <Image
                 src={imageUrl}
                 alt={imageAlt || t("teamPhotoAlt")}

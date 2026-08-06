@@ -30,6 +30,12 @@
     "testimonialsTitle": "旅行者的真实评价",
     "testimonialsDescription": "与我们一起探索越南的真实旅行者的真实故事。",
     "verifiedReview": "已验证评论",
+    "testimonialsCarouselLabel": "旅行者评价",
+    "testimonialsSlideLabel": "第 {number} 条评价，共 {total} 条",
+    "testimonialsReadOn": "阅读 {name} 的完整评价（在新标签页中打开）",
+    "testimonialsPrevious": "上一组评价",
+    "testimonialsNext": "下一组评价",
+    "testimonialsGoToSlide": "跳转到第 {number} 条评价",
     "ctaTitle": "准备好探索越南了吗？",
     "ctaDescription": "告诉我们您的出行日期、团队人数和预算，我们的旅行顾问将为您量身定制完美行程——无需预付，没有任何压力。",
     "findYourCruise": "Start planning your trip",
@@ -57,7 +63,9 @@
     "howItWorksStep2Description": "我们为你量身设计方案。",
     "howItWorksStep3Title": "安心出发",
     "howItWorksStep3Description": "细节交给我们，你只管享受旅程。",
-    "createMyTrip": "定制我的行程"
+    "createMyTrip": "定制我的行程",
+    "ctaPlanTrip": "规划我的行程",
+    "ctaWhatsApp": "通过 WhatsApp 联系"
   },
   "hero": {
     "tagline": "以你的方式发现越南",
@@ -429,8 +437,8 @@
     "team": "团队",
     "allCruises": "所有邮轮",
     "blog": "博客",
-    "explore": "探索越南",
-    "tours": "旅游线路",
+    "explore": "探索",
+    "tours": "行程",
     "allTours": "所有线路",
     "guides": "旅行指南",
     "faq": "常见问题",
@@ -438,7 +446,17 @@
     "termsOfService": "服务条款",
     "vnatLicense": "VNAT 许可证：XX-XXXX",
     "localSupport": "河内本地支持",
-    "tagline": "扎根河内的本地团队，为您规划我们自己也想去的越南旅程。"
+    "tagline": "扎根河内的本地团队，为您规划我们自己也想去的越南旅程。",
+    "destinations": "目的地",
+    "haLongCruises": "下龙湾游船",
+    "aboutUs": "关于我们",
+    "ourTeam": "我们的团队",
+    "contactUs": "联系我们",
+    "support": "支持",
+    "faqs": "常见问题",
+    "termsConditions": "条款与条件",
+    "supportBlurb": "我们随时为您规划完美的越南之旅提供帮助。",
+    "servingWithHeart": "用心服务，源于我们对越南的热爱 ❤️"
   },
   "metadata": {
     "homeTitle": "游轮、旅游和体验",

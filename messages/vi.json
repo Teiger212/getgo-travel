@@ -30,6 +30,12 @@
     "testimonialsTitle": "Du khách nói gì về chúng tôi",
     "testimonialsDescription": "Câu chuyện thật từ du khách thật đã khám phá Việt Nam cùng chúng tôi.",
     "verifiedReview": "Đánh giá đã xác minh",
+    "testimonialsCarouselLabel": "Đánh giá của du khách",
+    "testimonialsSlideLabel": "Đánh giá {number} trên {total}",
+    "testimonialsReadOn": "Đọc đánh giá đầy đủ của {name} (mở tab mới)",
+    "testimonialsPrevious": "Đánh giá trước",
+    "testimonialsNext": "Đánh giá tiếp theo",
+    "testimonialsGoToSlide": "Tới đánh giá {number}",
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
     "findYourCruise": "Start planning your trip",
@@ -57,7 +63,9 @@
     "howItWorksStep2Description": "Chúng tôi thiết kế kế hoạch riêng cho bạn.",
     "howItWorksStep3Title": "Lên đường với sự an tâm",
     "howItWorksStep3Description": "Chúng tôi lo mọi chi tiết để bạn tận hưởng hành trình.",
-    "createMyTrip": "Tạo Chuyến Đi Của Tôi"
+    "createMyTrip": "Tạo Chuyến Đi Của Tôi",
+    "ctaPlanTrip": "Lên kế hoạch chuyến đi",
+    "ctaWhatsApp": "Chat qua WhatsApp"
   },
   "hero": {
     "tagline": "Khám phá Việt Nam theo cách của bạn",
@@ -429,7 +437,7 @@
     "team": "Đội ngũ",
     "allCruises": "Tất cả du thuyền",
     "blog": "Blog",
-    "explore": "Khám phá Việt Nam",
+    "explore": "Khám phá",
     "tours": "Tour",
     "allTours": "Tất cả tour",
     "guides": "Cẩm nang du lịch",
@@ -438,7 +446,17 @@
     "termsOfService": "Điều khoản dịch vụ",
     "vnatLicense": "Giấy phép VNAT: XX-XXXX",
     "localSupport": "Hỗ trợ tại Hà Nội",
-    "tagline": "Đội ngũ địa phương tại Hà Nội, thiết kế những hành trình Việt Nam mà chính chúng tôi cũng muốn đi."
+    "tagline": "Đội ngũ địa phương tại Hà Nội, thiết kế những hành trình Việt Nam mà chính chúng tôi cũng muốn đi.",
+    "destinations": "Điểm đến",
+    "haLongCruises": "Du thuyền Hạ Long",
+    "aboutUs": "Về chúng tôi",
+    "ourTeam": "Đội ngũ",
+    "contactUs": "Liên hệ",
+    "support": "Hỗ trợ",
+    "faqs": "Câu hỏi thường gặp",
+    "termsConditions": "Điều khoản & Điều kiện",
+    "supportBlurb": "Chúng tôi luôn sẵn sàng giúp bạn lên kế hoạch cho chuyến đi Việt Nam trọn vẹn.",
+    "servingWithHeart": "Phục vụ bằng cả trái tim, từ tình yêu dành cho Việt Nam ❤️"
   },
   "metadata": {
     "homeTitle": "Du Thuyền, Tour & Trải Nghiệm",

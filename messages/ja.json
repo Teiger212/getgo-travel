@@ -30,7 +30,13 @@
     "testimonialsTitle": "お客様の声",
     "testimonialsDescription": "私たちと一緒にベトナムを探検した旅行者の本当の物語。",
     "verifiedReview": "認証済みレビュー",
-    "ctaTitle": "ベトナムを探検する準備はできましたか？",
+    "testimonialsCarouselLabel": "旅行者のレビュー",
+    "testimonialsSlideLabel": "レビュー {number} / {total}",
+    "testimonialsReadOn": "{name} さんのレビュー全文を読む（新しいタブで開きます）",
+    "testimonialsPrevious": "前のレビュー",
+    "testimonialsNext": "次のレビュー",
+    "testimonialsGoToSlide": "{number} 番目のレビューへ移動",
+    "ctaTitle": "ベトナムを旅する準備はできましたか？",
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
     "findYourCruise": "Start planning your trip",
     "exploreTheMap": "Browse destinations",
@@ -57,7 +63,9 @@
     "howItWorksStep2Description": "あなただけのプランを設計します。",
     "howItWorksStep3Title": "安心してご出発",
     "howItWorksStep3Description": "細かな手配は私たちにお任せください。",
-    "createMyTrip": "旅をつくる"
+    "createMyTrip": "旅をつくる",
+    "ctaPlanTrip": "旅行を計画する",
+    "ctaWhatsApp": "WhatsAppで相談"
   },
   "hero": {
     "tagline": "あなたらしいベトナムを見つけよう",
@@ -429,7 +437,7 @@
     "team": "チーム",
     "allCruises": "すべてのクルーズ",
     "blog": "ブログ",
-    "explore": "ベトナムを探索",
+    "explore": "探す",
     "tours": "ツアー",
     "allTours": "すべてのツアー",
     "guides": "旅行ガイド",
@@ -438,7 +446,17 @@
     "termsOfService": "利用規約",
     "vnatLicense": "VNATライセンス: XX-XXXX",
     "localSupport": "ハノイ現地サポート",
-    "tagline": "ハノイを拠点とする現地チームが、私たち自身も旅したくなるベトナムの旅をつくります。"
+    "tagline": "ハノイを拠点とする現地チームが、私たち自身も旅したくなるベトナムの旅をつくります。",
+    "destinations": "目的地",
+    "haLongCruises": "ハロン湾クルーズ",
+    "aboutUs": "私たちについて",
+    "ourTeam": "チーム紹介",
+    "contactUs": "お問い合わせ",
+    "support": "サポート",
+    "faqs": "よくある質問",
+    "termsConditions": "利用規約",
+    "supportBlurb": "ベトナム旅行のプランづくりをお手伝いします。",
+    "servingWithHeart": "ベトナムへの愛を込めて、心を尽くします ❤️"
   },
   "metadata": {
     "homeTitle": "クルーズ、ツアー＆体験",

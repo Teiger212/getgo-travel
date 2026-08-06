@@ -85,6 +85,23 @@ export default defineType({
       ],
     }),
     defineField({
+      name: "reviewsBackgroundImage",
+      title: "Reviews Section Background Image",
+      type: "image",
+      description:
+        "Ảnh nền cho khối đánh giá ở trang chủ. Đề xuất: 2400×1000 trở lên, landscape, cảnh rộng ít chi tiết ở giữa vì thẻ đánh giá sẽ đè lên. Để trống sẽ dùng nền màu. · Background image behind the homepage reviews carousel. Recommended: 2400×1000 or larger, landscape, an open scene without busy detail in the middle since the review cards sit on top. Leave empty to fall back to a plain background.",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          type: "string",
+          title: "Alternative Text",
+          description:
+            "Mô tả ảnh cho SEO và trình đọc màn hình. · Image description for SEO and screen readers.",
+        }),
+      ],
+    }),
+    defineField({
       name: "cruisePlaceholderImage",
       title: "Cruise Placeholder Image",
       type: "image",

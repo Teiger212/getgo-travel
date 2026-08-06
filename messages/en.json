@@ -30,7 +30,13 @@
     "testimonialsTitle": "What Our Travelers Say",
     "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
     "verifiedReview": "Verified review",
-    "ctaTitle": "Ready to Explore Vietnam?",
+    "testimonialsCarouselLabel": "Traveler reviews",
+    "testimonialsSlideLabel": "Review {number} of {total}",
+    "testimonialsReadOn": "Read {name}'s full review (opens in a new tab)",
+    "testimonialsPrevious": "Previous reviews",
+    "testimonialsNext": "Next reviews",
+    "testimonialsGoToSlide": "Go to review {number}",
+    "ctaTitle": "Ready to Discover Vietnam?",
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
     "findYourCruise": "Start planning your trip",
     "exploreTheMap": "Browse destinations",
@@ -57,7 +63,9 @@
     "howItWorksStep2Description": "We design a custom plan just for you.",
     "howItWorksStep3Title": "Travel with confidence",
     "howItWorksStep3Description": "We handle the details so you can enjoy the journey.",
-    "createMyTrip": "Create My Trip"
+    "createMyTrip": "Create My Trip",
+    "ctaPlanTrip": "Plan My Trip",
+    "ctaWhatsApp": "Chat on WhatsApp"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",
@@ -429,7 +437,7 @@
     "team": "Team",
     "allCruises": "All Cruises",
     "blog": "Blog",
-    "explore": "Explore Vietnam",
+    "explore": "Explore",
     "tours": "Tours",
     "allTours": "All Tours",
     "guides": "Travel Guides",
@@ -438,7 +446,17 @@
     "termsOfService": "Terms of Service",
     "vnatLicense": "VNAT License: XX-XXXX",
     "localSupport": "Local Support in Hanoi",
-    "tagline": "A local team in Hanoi, planning the Vietnam trips we'd take ourselves."
+    "tagline": "A local team in Hanoi, planning the Vietnam trips we'd take ourselves.",
+    "destinations": "Destinations",
+    "haLongCruises": "Ha Long Cruises",
+    "aboutUs": "About Us",
+    "ourTeam": "Our Team",
+    "contactUs": "Contact Us",
+    "support": "Support",
+    "faqs": "FAQs",
+    "termsConditions": "Terms & Conditions",
+    "supportBlurb": "We're here to help you plan the perfect Vietnam trip.",
+    "servingWithHeart": "Serving with heart, inspired by our love for Vietnam ❤️"
   },
   "metadata": {
     "homeTitle": "Cruises, Tours & Experiences",

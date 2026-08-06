@@ -358,6 +358,14 @@ export type SiteSettings = {
     alt?: string;
     _type: "image";
   };
+  reviewsBackgroundImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
   cruisePlaceholderImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -2546,7 +2554,7 @@ export type RELATED_TOURS_QUERY_RESULT = Array<
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: coalesce(  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],  *[_type == "siteSettings" && _id == "siteSettings-en"][0],  *[_type == "siteSettings" && _id == "siteSettings"][0]) {  heroImage, "heroLqip": heroImage.asset->metadata.lqip,  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,  stats, usps,  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating}
+// Query: coalesce(  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],  *[_type == "siteSettings" && _id == "siteSettings-en"][0],  *[_type == "siteSettings" && _id == "siteSettings"][0]) {  heroImage, "heroLqip": heroImage.asset->metadata.lqip,  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,  reviewsBackgroundImage, "reviewsBackgroundLqip": reviewsBackgroundImage.asset->metadata.lqip,  stats, usps,  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating}
 export type SITE_SETTINGS_QUERY_RESULT = {
   heroImage: {
     asset?: SanityImageAssetReference;
@@ -2583,6 +2591,15 @@ export type SITE_SETTINGS_QUERY_RESULT = {
     _type: "image";
   } | null;
   cruisePlaceholderLqip: string | null;
+  reviewsBackgroundImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+  reviewsBackgroundLqip: string | null;
   stats: Array<{
     value?: string;
     label?: string;
@@ -2636,6 +2653,6 @@ declare module "@sanity/client" {
     '*[_type == "tour"] { "slug": slug.current, _updatedAt }': TOUR_SLUGS_QUERY_RESULT;
     '*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': RELATED_CRUISES_QUERY_RESULT;
     '*[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(isFeatured desc, durationDays asc, internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': RELATED_TOURS_QUERY_RESULT;
-    'coalesce(\n  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],\n  *[_type == "siteSettings" && _id == "siteSettings-en"][0],\n  *[_type == "siteSettings" && _id == "siteSettings"][0]\n) {\n  heroImage, "heroLqip": heroImage.asset->metadata.lqip,\n  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,\n  stats, usps,\n  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating\n}': SITE_SETTINGS_QUERY_RESULT;
+    'coalesce(\n  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],\n  *[_type == "siteSettings" && _id == "siteSettings-en"][0],\n  *[_type == "siteSettings" && _id == "siteSettings"][0]\n) {\n  heroImage, "heroLqip": heroImage.asset->metadata.lqip,\n  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,\n  reviewsBackgroundImage, "reviewsBackgroundLqip": reviewsBackgroundImage.asset->metadata.lqip,\n  stats, usps,\n  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating\n}': SITE_SETTINGS_QUERY_RESULT;
   }
 }

@@ -30,7 +30,13 @@
     "testimonialsTitle": "여행자 후기",
     "testimonialsDescription": "우리와 함께 베트남을 탐험한 실제 여행자들의 진솔한 이야기.",
     "verifiedReview": "인증된 리뷰",
-    "ctaTitle": "베트남을 탐험할 준비가 되셨나요?",
+    "testimonialsCarouselLabel": "여행자 리뷰",
+    "testimonialsSlideLabel": "리뷰 {number} / {total}",
+    "testimonialsReadOn": "{name}님의 전체 리뷰 읽기 (새 탭에서 열림)",
+    "testimonialsPrevious": "이전 리뷰",
+    "testimonialsNext": "다음 리뷰",
+    "testimonialsGoToSlide": "{number}번째 리뷰로 이동",
+    "ctaTitle": "베트남을 만날 준비되셨나요?",
     "ctaDescription": "여행 일정, 인원, 예산을 알려주세요. 저희 여행 전문가가 최적의 일정을 설계해 드립니다 — 부담 없이, 편하게 문의하세요.",
     "findYourCruise": "Start planning your trip",
     "exploreTheMap": "Browse destinations",
@@ -57,7 +63,9 @@
     "howItWorksStep2Description": "여러분만을 위한 일정을 설계합니다.",
     "howItWorksStep3Title": "안심하고 떠나세요",
     "howItWorksStep3Description": "세부 사항은 저희가 챙깁니다.",
-    "createMyTrip": "내 여행 만들기"
+    "createMyTrip": "내 여행 만들기",
+    "ctaPlanTrip": "여행 계획하기",
+    "ctaWhatsApp": "WhatsApp으로 문의"
   },
   "hero": {
     "tagline": "당신만의 방식으로 베트남을 발견하세요",
@@ -429,7 +437,7 @@
     "team": "팀",
     "allCruises": "전체 크루즈",
     "blog": "블로그",
-    "explore": "베트남 탐험",
+    "explore": "둘러보기",
     "tours": "투어",
     "allTours": "전체 투어",
     "guides": "여행 가이드",
@@ -438,7 +446,17 @@
     "termsOfService": "이용약관",
     "vnatLicense": "VNAT 면허: XX-XXXX",
     "localSupport": "하노이 현지 지원",
-    "tagline": "하노이의 현지 팀이 저희도 직접 떠나고 싶은 베트남 여행을 만듭니다."
+    "tagline": "하노이의 현지 팀이 저희도 직접 떠나고 싶은 베트남 여행을 만듭니다.",
+    "destinations": "여행지",
+    "haLongCruises": "하롱베이 크루즈",
+    "aboutUs": "회사 소개",
+    "ourTeam": "우리 팀",
+    "contactUs": "문의하기",
+    "support": "지원",
+    "faqs": "자주 묻는 질문",
+    "termsConditions": "이용약관",
+    "supportBlurb": "완벽한 베트남 여행 계획을 도와드립니다.",
+    "servingWithHeart": "베트남을 향한 사랑으로, 마음을 담아 ❤️"
   },
   "metadata": {
     "homeTitle": "크루즈, 투어 & 체험",

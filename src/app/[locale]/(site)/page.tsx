@@ -85,6 +85,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     isSanityConfigured && siteSettings?.aboutImage
       ? urlFor(siteSettings.aboutImage).width(960).height(720).auto("format").quality(80).url()
       : null
+  const reviewsBackgroundUrl =
+    isSanityConfigured && siteSettings?.reviewsBackgroundImage
+      ? urlFor(siteSettings.reviewsBackgroundImage)
+        .width(2000)
+        .height(900)
+        .auto("format")
+        .quality(75)
+        .url()
+      : null
 
   return (
     <main>
@@ -118,7 +127,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       >
         <HeroSection heroImage={siteSettings?.heroImage} lqip={siteSettings?.heroLqip} />
       </Suspense>
-      <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
+      <div className="relative z-10 space-y-12 bg-background">
         <TrustStripe stats={stats} />
         <DestinationsSection />
 
@@ -146,8 +155,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <HowItWorksSection />
 
-        <TestimonialsSection reviews={reviews} />
-        <HomeCta />
+        <TestimonialsSection
+          reviews={reviews}
+          backgroundImageUrl={reviewsBackgroundUrl}
+          backgroundLqip={siteSettings?.reviewsBackgroundLqip as string | undefined}
+          backgroundAlt={siteSettings?.reviewsBackgroundImage?.alt}
+        />
+        <HomeCta whatsappPhone={siteSettings?.contactPhone} />
       </div>
     </main>
   )
