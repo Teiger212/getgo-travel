@@ -55,7 +55,6 @@ export function TrustStripe({ stats }: TrustStripeProps) {
   ]
 
   const items = (stats?.length ? stats : fallback).slice(0, 4)
-  console.log("items", items)
 
   return (
     <section className="border-b border-border/60 bg-background" aria-label={t("ariaLabel")}>
