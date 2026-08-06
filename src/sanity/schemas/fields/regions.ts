@@ -6,10 +6,10 @@ import { defineArrayMember, defineField } from "sanity"
 export const REGION_OPTIONS: Array<{ title: string; value: string }> = [
   { title: "Ha Long Bay", value: "halong" },
   { title: "Hanoi", value: "hanoi" },
-  { title: "Sapa & Northwest", value: "sapa" },
+  { title: "Sapa", value: "sapa" },
   { title: "Ninh Binh", value: "ninhbinh" },
   { title: "Hue & Central", value: "hue" },
-  { title: "Hoi An & Da Nang", value: "hoian" },
+  { title: "Da Nang", value: "hoian" },
   { title: "Central Highlands", value: "centralHighlands" },
   { title: "Nha Trang & the South Coast", value: "southCoast" },
   { title: "Ho Chi Minh City", value: "hochiminh" },

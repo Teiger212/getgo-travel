@@ -162,6 +162,19 @@ body {
   word-break: keep-all;
 }
 
+/*
+  Raised label over photography. Three stacked shadows: a tight contact edge
+  that reads as thickness, a near shadow that lifts the glyphs off the image,
+  and a wide soft halo that darkens the photo just behind the text so it keeps
+  contrast on bright frames. Cheaper and cleaner than a scrim over the photo.
+*/
+.text-raised {
+  text-shadow:
+    0 1px 1px rgb(0 0 0 / 0.55),
+    0 2px 6px rgb(0 0 0 / 0.45),
+    0 10px 30px rgb(0 0 0 / 0.4);
+}
+
 /* iOS safe-area inset support for sticky bottom bars */
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
