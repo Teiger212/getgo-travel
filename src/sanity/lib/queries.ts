@@ -209,6 +209,37 @@ export const FEATURED_TOURS_QUERY =
   )
 }`)
 
+// Homepage "favorite experiences" tabs. Grouped by `tourType` in
+// `groupToursByType` (src/lib/tour-types.ts), which takes the first N of each
+// bucket — so the sort order here IS the per-tab ranking: editorial picks
+// first, then rating. The [0...40] cap bounds the homepage payload (6 types x
+// 4 cards = 24 needed).
+export const HOME_FEATURED_TOURS_QUERY =
+  defineQuery(`*[_type == "tour" && defined(tourType)] | order(isFeatured desc, rating desc, internalName asc) [0...40] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  durationDays, durationNights, price, rating, reviewCount, regions, countries, tourType, badge, bestFor,
+  ...coalesce(
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    { "name": internalName }
+  )
+}`)
+
+// Cruise tab of the homepage "favorite experiences" section. Same ranking rule
+// as HOME_FEATURED_TOURS_QUERY (editorial picks first, then rating), but cruises
+// have no `tourType` so they form a single fixed tab — hence the [0...4] cap
+// straight in the query instead of bucketing client-side.
+export const HOME_FEATURED_CRUISES_QUERY =
+  defineQuery(`*[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...4] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,
+  ...coalesce(
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    { "name": internalName }
+  )
+}`)
+
 export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
   durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,

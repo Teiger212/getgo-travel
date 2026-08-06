@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { TeamSection } from "@/components/about/team-section"
 import { FadeIn } from "@/components/animations/fade-in"
-import { WhyChooseSection } from "@/components/home/why-choose-section"
+import { RecommendedByLocalsSection } from "@/components/home/recommended-by-locals-section"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
@@ -59,7 +59,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   ])
 
   const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
-  const stats = settings?.stats ?? []
   const usps = settings?.usps?.length ? settings.usps : null
 
   return (
@@ -154,7 +153,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
         </section>
 
-        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={BRAND_NAME} />
+        <RecommendedByLocalsSection usps={usps ?? []} showCta={false} />
 
         {team && (
           <TeamSection

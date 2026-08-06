@@ -174,3 +174,15 @@ body {
     min-height: 100svh;
   }
 }
+
+/* Horizontal scroll strips (tab rows, chip rows) scroll but show no scrollbar —
+   the fade/overflow itself is the affordance. Used by the tab row on the
+   homepage and the filter chip rows in blog-grid / duration-quick-links. */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

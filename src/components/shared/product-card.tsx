@@ -61,6 +61,15 @@ export function ProductCard({
       ? `${href}/${item.slug}`
       : `/contact?product=${encodeURIComponent(item.name)}&type=${item.productType}`
 
+  const ratingNode =
+    item.rating != null && item.rating > 0 ? (
+      <span className="flex items-center gap-1">
+        <Star className="size-3.5 fill-golden-hour text-golden-hour" />
+        {item.rating}
+        {item.reviewCount != null && ` (${item.reviewCount})`}
+      </span>
+    ) : null
+
   return (
     <Link href={cardHref} data-testid="product-card" className="group block h-full">
       <Card className="flex h-full flex-col overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
@@ -93,13 +102,7 @@ export function ProductCard({
           <CardTitle className="text-lg">{item.name}</CardTitle>
           <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
             <ProductCardDuration days={item.durationDays} nights={item.durationNights} />
-            {item.rating != null && item.rating > 0 && (
-              <span className="flex items-center gap-1">
-                <Star className="size-3.5 fill-golden-hour text-golden-hour" />
-                {item.rating}
-                {item.reviewCount != null && ` (${item.reviewCount})`}
-              </span>
-            )}
+            {ratingNode}
             {item.cruiseArea ? (
               <span className="flex items-center gap-1">
                 <MapPin className="size-3.5" />

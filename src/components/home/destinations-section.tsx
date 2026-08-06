@@ -36,8 +36,9 @@ export async function DestinationsSection() {
               <Link
                 key={region.id}
                 href={region.href}
-                className={`group relative aspect-square overflow-hidden rounded-xl ${isLastRow ? "lg:col-span-3" : "lg:col-span-2"
-                  }`}
+                className={`group relative aspect-square overflow-hidden rounded-xl ${
+                  isLastRow ? "lg:col-span-3" : "lg:col-span-2"
+                }`}
               >
                 <Image
                   src={thumb.src}

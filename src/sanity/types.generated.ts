@@ -2002,6 +2002,196 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
 >;
 
 // Source: src/sanity/lib/queries.ts
+// Variable: HOME_FEATURED_TOURS_QUERY
+// Query: *[_type == "tour" && defined(tourType)] | order(isFeatured desc, rating desc, internalName asc) [0...40] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  durationDays, durationNights, price, rating, reviewCount, regions, countries, tourType, badge, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
+export type HOME_FEATURED_TOURS_QUERY_RESULT = Array<
+  | {
+      _id: string;
+      slug: string;
+      mainImage: MainImage | null;
+      lqip: string | null;
+      durationDays: number;
+      durationNights: number | null;
+      price: number | null;
+      rating: number | null;
+      reviewCount: number | null;
+      regions: Array<
+        | "centralHighlands"
+        | "halong"
+        | "hanoi"
+        | "hochiminh"
+        | "hoian"
+        | "hue"
+        | "mekong"
+        | "ninhbinh"
+        | "northeast"
+        | "sapa"
+        | "southCoast"
+      > | null;
+      countries: Array<string> | null;
+      tourType:
+        | "adventure"
+        | "cultural"
+        | "family"
+        | "group"
+        | "luxury"
+        | "private";
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null;
+      bestFor: Array<string> | null;
+      name: string;
+      description: string | null;
+      groupSize: string | null;
+      highlights: Array<string> | null;
+    }
+  | {
+      _id: string;
+      slug: string;
+      mainImage: MainImage | null;
+      lqip: string | null;
+      durationDays: number;
+      durationNights: number | null;
+      price: number | null;
+      rating: number | null;
+      reviewCount: number | null;
+      regions: Array<
+        | "centralHighlands"
+        | "halong"
+        | "hanoi"
+        | "hochiminh"
+        | "hoian"
+        | "hue"
+        | "mekong"
+        | "ninhbinh"
+        | "northeast"
+        | "sapa"
+        | "southCoast"
+      > | null;
+      countries: Array<string> | null;
+      tourType:
+        | "adventure"
+        | "cultural"
+        | "family"
+        | "group"
+        | "luxury"
+        | "private";
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null;
+      bestFor: Array<string> | null;
+      name: string;
+    }
+>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: HOME_FEATURED_CRUISES_QUERY
+// Query: *[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...4] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
+export type HOME_FEATURED_CRUISES_QUERY_RESULT = Array<
+  | {
+      _id: string;
+      slug: string;
+      mainImage: MainImage | null;
+      lqip: string | null;
+      cruiseArea:
+        | "Bai Tu Long Bay"
+        | "Ha Long Bay"
+        | "Lan Ha Bay"
+        | "Mekong Delta"
+        | null;
+      regions: Array<
+        | "centralHighlands"
+        | "halong"
+        | "hanoi"
+        | "hochiminh"
+        | "hoian"
+        | "hue"
+        | "mekong"
+        | "ninhbinh"
+        | "northeast"
+        | "sapa"
+        | "southCoast"
+      > | null;
+      durationDays: number;
+      durationNights: number | null;
+      price: number | null;
+      rating: number | null;
+      reviewCount: number | null;
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null;
+      bestFor: Array<string> | null;
+      name: string;
+      description: string | null;
+      groupSize: string | null;
+      highlights: Array<string> | null;
+    }
+  | {
+      _id: string;
+      slug: string;
+      mainImage: MainImage | null;
+      lqip: string | null;
+      cruiseArea:
+        | "Bai Tu Long Bay"
+        | "Ha Long Bay"
+        | "Lan Ha Bay"
+        | "Mekong Delta"
+        | null;
+      regions: Array<
+        | "centralHighlands"
+        | "halong"
+        | "hanoi"
+        | "hochiminh"
+        | "hoian"
+        | "hue"
+        | "mekong"
+        | "ninhbinh"
+        | "northeast"
+        | "sapa"
+        | "southCoast"
+      > | null;
+      durationDays: number;
+      durationNights: number | null;
+      price: number | null;
+      rating: number | null;
+      reviewCount: number | null;
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null;
+      bestFor: Array<string> | null;
+      name: string;
+    }
+>;
+
+// Source: src/sanity/lib/queries.ts
 // Variable: TOUR_BY_SLUG_QUERY
 // Query: *[_type == "tour" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,  relatedGuides[]->{ _id, "slug": slug.current,    ...coalesce(      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title },      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title },      { "title": internalName }    )  },  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },    { "name": internalName }  )}
 export type TOUR_BY_SLUG_QUERY_RESULT =
@@ -2440,6 +2630,8 @@ declare module "@sanity/client" {
     '*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {\n  _id, platform, reviewerName, rating, text, reviewDate, platformUrl\n}': FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT;
     '*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': TOURS_QUERY_RESULT;
     '*[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': FEATURED_TOURS_QUERY_RESULT;
+    '*[_type == "tour" && defined(tourType)] | order(isFeatured desc, rating desc, internalName asc) [0...40] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, regions, countries, tourType, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': HOME_FEATURED_TOURS_QUERY_RESULT;
+    '*[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...4] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': HOME_FEATURED_CRUISES_QUERY_RESULT;
     '*[_type == "tour" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  relatedGuides[]->{ _id, "slug": slug.current,\n    ...coalesce(\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title },\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title },\n      { "title": internalName }\n    )\n  },\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    { "name": internalName }\n  )\n}': TOUR_BY_SLUG_QUERY_RESULT;
     '*[_type == "tour"] { "slug": slug.current, _updatedAt }': TOUR_SLUGS_QUERY_RESULT;
     '*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': RELATED_CRUISES_QUERY_RESULT;
