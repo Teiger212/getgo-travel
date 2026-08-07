@@ -175,6 +175,17 @@ body {
     0 10px 30px rgb(0 0 0 / 0.4);
 }
 
+/*
+  Poster variant for large labels on full-bleed photography: flat white glyphs
+  with one soft dark drop shadow below. No rim outline — the letterforms stay
+  clean and the shadow alone separates them from the frame.
+*/
+.text-raised-strong {
+  text-shadow:
+    0 2px 4px rgb(0 0 0 / 0.5),
+    0 6px 18px rgb(0 0 0 / 0.45);
+}
+
 /* iOS safe-area inset support for sticky bottom bars */
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
