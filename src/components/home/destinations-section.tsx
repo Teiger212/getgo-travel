@@ -58,10 +58,10 @@ export async function DestinationsSection() {
                   blurDataURL={thumb.lqip}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/15" />
                 <div className="absolute inset-0 flex items-center justify-center p-4">
                   {/* Raised shadow stack, not a heavier scrim — photo stays readable. */}
-                  <h3 className="text-raised text-center text-xl font-bold uppercase tracking-wide text-white transition-transform duration-500 group-hover:scale-[1.03] sm:text-2xl lg:text-4xl">
+                  <h3 className="text-raised-strong text-center text-xl font-extrabold uppercase tracking-tight text-white transition-transform duration-500 group-hover:scale-[1.03] sm:text-2xl lg:text-4xl">
                     {t(`region_${region.id}`)}
                   </h3>
                 </div>
