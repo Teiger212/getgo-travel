@@ -1,5 +1,6 @@
 "use client"
 
+import { Map, Send, Sparkles } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Button } from "@/components/ui/button"
@@ -18,30 +19,42 @@ export function HowItWorksSection() {
   const pathname = usePathname()
 
   const steps = [
-    { title: t("howItWorksStep1Title"), description: t("howItWorksStep1Description") },
-    { title: t("howItWorksStep2Title"), description: t("howItWorksStep2Description") },
-    { title: t("howItWorksStep3Title"), description: t("howItWorksStep3Description") },
+    {
+      icon: Sparkles,
+      title: t("howItWorksStep1Title"),
+      description: t("howItWorksStep1Description"),
+    },
+    {
+      icon: Map,
+      title: t("howItWorksStep2Title"),
+      description: t("howItWorksStep2Description"),
+    },
+    {
+      icon: Send,
+      title: t("howItWorksStep3Title"),
+      description: t("howItWorksStep3Description"),
+    },
   ]
 
   return (
-    <section className="bg-primary py-14 text-primary-foreground">
+    <section className="bg-primary py-16 text-primary-foreground sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-center font-serif text-2xl font-semibold sm:text-3xl">
+        <h2 className="text-center font-serif text-2xl font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl">
           {t("howItWorksTitle")}
         </h2>
 
         <StaggerChildren
           staggerDelay={0.15}
-          className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10 lg:gap-12"
+          className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-8 lg:gap-12"
         >
-          {steps.map((step, index) => (
-            <StaggerItem key={step.title} className="flex gap-4">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-primary-foreground/60 text-sm font-semibold">
-                {index + 1}
+          {steps.map((step) => (
+            <StaggerItem key={step.title} className="flex items-start gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-primary-foreground/50">
+                <step.icon className="size-5.5" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <div>
-                <h3 className="text-base font-semibold">{step.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-primary-foreground/80">
+              <div className="pt-1.5">
+                <h3 className="text-base font-semibold sm:text-lg">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">
                   {step.description}
                 </p>
               </div>
@@ -49,7 +62,7 @@ export function HowItWorksSection() {
           ))}
         </StaggerChildren>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-14 flex justify-center">
           <Button
             asChild
             size="lg"
