@@ -63,8 +63,15 @@ export default async function LocaleLayout({
   )
 
   return (
-    <html lang={locale} className={`${plusJakartaSans.variable} ${lora.variable}`}>
-      <body className="min-h-screen bg-background font-sans antialiased">
+    // Browser extensions and Chrome's auto-translate mutate <html>/<body> class
+    // and attributes before React hydrates, which React reports as a mismatch.
+    // Suppression is one level deep only — children still hydrate strictly.
+    <html
+      lang={locale}
+      className={`${plusJakartaSans.variable} ${lora.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-background font-sans antialiased" suppressHydrationWarning>
         <GoogleAnalytics />
         <NextIntlClientProvider messages={messages}>
           <Suspense fallback={null}>
