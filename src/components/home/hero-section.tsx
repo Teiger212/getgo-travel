@@ -23,7 +23,7 @@ interface HeroSectionProps {
  * load-bearing for legibility, not decoration:
  *
  *   - a flat black/25 base, so white nav text clears 4.5:1 even over a blown-out sky
- *   - a left-anchored gradient (black/60 -> transparent) behind the copy column
+ *   - a bottom-anchored gradient (black/60 -> transparent) behind the centered copy
  *   - a top band under the header
  *
  * Combined alpha in the text zone is ~0.70 => ~8.5:1 against white.
@@ -42,7 +42,7 @@ export async function HeroSection({ heroImage, lqip }: HeroSectionProps) {
 
       <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"
         aria-hidden="true"
       />
       <div
@@ -51,15 +51,15 @@ export async function HeroSection({ heroImage, lqip }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="max-w-xl">
+        <div className="mx-auto max-w-2xl text-center">
           <h1 className="font-serif text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
             {t("tagline")}
           </h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
             {t("subCopy")}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
             <Button asChild size="lg" className="rounded-full px-7">
               <Link href="/tours" data-testid="hero-primary-cta">
                 {t("primaryCta")}

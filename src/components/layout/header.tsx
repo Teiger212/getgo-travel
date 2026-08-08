@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/navigation-menu"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
-import { BRAND_NAME } from "@/lib/constants"
+import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 export function Header({ topBar }: { topBar?: React.ReactNode }) {
@@ -69,8 +69,13 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
             priority
             className="h-14 w-auto object-contain"
           />
-          <span className="whitespace-nowrap font-serif text-lg font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong sm:text-xl">
-            {brandName}
+          <span className="flex flex-col leading-tight">
+            <span className="whitespace-nowrap font-serif text-lg font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong sm:text-xl">
+              {brandName}
+            </span>
+            <span className="hidden whitespace-nowrap font-serif text-xs font-semibold text-primary sm:block">
+              {BRAND_TAGLINE}
+            </span>
           </span>
         </Link>
 
