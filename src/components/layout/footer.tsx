@@ -1,5 +1,5 @@
 import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/react-simple-icons"
-import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react"
 import Image from "next/image"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
@@ -88,6 +88,10 @@ export async function Footer() {
               <Mail className="size-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{contactEmail}</span>
             </a>
+            <p className="flex items-start gap-2 py-1.5 text-sm text-white/65">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <span>{t("registeredCompany")}</span>
+            </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {socialLinks.map((social, index) => {
                 const Icon = (social.platform && socialIconMap[social.platform]) || MapPin

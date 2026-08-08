@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sheet"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
-import { BRAND_NAME } from "@/lib/constants"
+import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 interface MobileNavProps {
@@ -67,8 +67,13 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                 height={56}
                 className="h-14 w-auto object-contain"
               />
-              <span className="font-serif text-xl font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong">
-                {brandName}
+              <span className="flex flex-col leading-tight">
+                <span className="font-serif text-xl font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong">
+                  {brandName}
+                </span>
+                <span className="font-serif text-xs font-semibold text-primary">
+                  {BRAND_TAGLINE}
+                </span>
               </span>
             </Link>
           </SheetTitle>
