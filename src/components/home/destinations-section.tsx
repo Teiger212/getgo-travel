@@ -38,7 +38,7 @@ export async function DestinationsSection() {
           centered
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:auto-rows-[22rem] lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:auto-rows-[22rem] lg:grid-cols-4">
           {regions.map((region, index) => {
             const thumb = regionSquareImages[region.id]
             const span = DESKTOP_SPANS[index % DESKTOP_SPANS.length]

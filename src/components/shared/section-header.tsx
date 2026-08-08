@@ -34,12 +34,7 @@ export function SectionHeader({
       )}
       <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title}</h2>
       {subtitle && (
-        <p
-          className={cn(
-            "mt-5 text-lg leading-relaxed text-muted-foreground",
-            centered && "mx-auto max-w-2xl",
-          )}
-        >
+        <p className="mt-5 text-sm italic leading-relaxed text-muted-foreground sm:text-base">
           {subtitle}
         </p>
       )}

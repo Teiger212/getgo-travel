@@ -93,7 +93,7 @@ export function TestimonialsSection({
 
       <FadeIn delay={0.1}>
         {/* Full-bleed photo band — the carousel itself stays centred inside max-w-7xl. */}
-        <div className="relative mt-10 overflow-hidden bg-muted sm:mt-14">
+        <div className="relative mt-10 overflow-hidden bg-muted sm:mt-8">
           <Image
             src={backgroundSrc}
             alt={backgroundAlt ?? ""}
