@@ -51,11 +51,11 @@ export async function HeroSection({ heroImage, lqip }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto text-center">
           <h1 className="font-serif text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
             {t("tagline")}
           </h1>
-          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mx-auto mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
             {t("subCopy")}
           </p>
 

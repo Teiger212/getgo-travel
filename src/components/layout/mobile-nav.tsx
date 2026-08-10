@@ -13,6 +13,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { navLinks } from "@/data/navigation"
+import { useHomeLink } from "@/hooks/use-home-link"
 import { Link, usePathname } from "@/i18n/navigation"
 import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/constants"
 import { cn } from "@/lib/utils"
@@ -40,6 +41,7 @@ const reducedItemVariants = {
 export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const t = useTranslations("nav")
   const pathname = usePathname()
+  const onHomeClick = useHomeLink()
   const brandName = BRAND_NAME
   const prefersReducedMotion = useReducedMotion()
 
@@ -56,7 +58,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
           <SheetTitle>
             <Link
               href="/"
-              onClick={() => onOpenChange(false)}
+              onClick={(event) => {
+                onOpenChange(false)
+                onHomeClick(event)
+              }}
               aria-label={`${brandName} — home`}
               className="group flex items-center gap-2.5 transition-[gap] duration-200 ease-out hover:gap-2"
             >
@@ -94,6 +99,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                 <SheetClose asChild>
                   <Link
                     href={link.href}
+                    onClick={link.href === "/" ? onHomeClick : undefined}
                     className={cn(
                       "block rounded-md px-3 py-3 text-base font-medium transition-colors",
                       isActive

@@ -15,6 +15,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { navLinks } from "@/data/navigation"
+import { useHomeLink } from "@/hooks/use-home-link"
 import { Link, usePathname } from "@/i18n/navigation"
 import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/constants"
 import { cn } from "@/lib/utils"
@@ -24,6 +25,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false)
   const t = useTranslations("nav")
   const pathname = usePathname()
+  const onHomeClick = useHomeLink()
   const brandName = BRAND_NAME
 
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
@@ -58,6 +60,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
+          onClick={onHomeClick}
           aria-label={`${brandName} — home`}
           className="group flex shrink-0 items-center gap-2.5 transition-[gap] duration-200 ease-out hover:gap-2"
         >
@@ -88,6 +91,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
                 <NavigationMenuItem key={link.href}>
                   <Link
                     href={link.href}
+                    onClick={link.href === "/" ? onHomeClick : undefined}
                     className={cn(
                       "inline-flex h-9 items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                       isActive
