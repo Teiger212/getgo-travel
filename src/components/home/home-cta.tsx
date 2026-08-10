@@ -12,7 +12,7 @@ interface HomeCtaProps {
 }
 
 const FALLBACK_PHONE = "+84 862 522 029"
-const BACKGROUND = "/images/ready-background.jpg"
+const BACKGROUND = "/images/cta-hanoi-sunset.jpg"
 
 /**
  * Closing invitation. Full-bleed sunset photograph with two ways to reach the

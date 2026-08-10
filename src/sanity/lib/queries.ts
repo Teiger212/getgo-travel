@@ -128,6 +128,18 @@ export const GUIDES_QUERY =
   )
 }`)
 
+// Homepage guide band. Same ordering as GUIDES_QUERY (editorial picks first,
+// then most recently reviewed) capped at the nine cards the three-row grid shows.
+export const HOME_GUIDES_QUERY =
+  defineQuery(`*[_type == "guide"] | order(isFeatured desc, lastReviewed desc) [0...9] {
+  _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,
+  ...coalesce(
+    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { ${GUIDE_LIST_TRANSLATION_FIELDS} },
+    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { ${GUIDE_LIST_TRANSLATION_FIELDS} },
+    { "title": internalName, "excerpt": null }
+  )
+}`)
+
 export const GUIDE_BY_SLUG_QUERY = defineQuery(`*[_type == "guide" && slug.current == $slug][0] {
   _id, _updatedAt, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,
   regions, isFeatured, lastReviewed,

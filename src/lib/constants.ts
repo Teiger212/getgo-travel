@@ -3,6 +3,8 @@ export const TOURS_PAGE_SIZE = 24
 export const BRAND_NAME = "GetGo Travel"
 export const BRAND_EMAIL = "hello@getgotravel.com.vn"
 export const BRAND_TAGLINE = "Go wherever you dream, we'll make it happen"
+/** Header lockup variant — sized to sit flush under the wordmark. */
+export const BRAND_TAGLINE_SHORT = "Go wherever you dream"
 
 export const LOCALE_TO_BCP47: Record<string, string> = {
   en: "en-US",

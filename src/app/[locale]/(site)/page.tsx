@@ -9,6 +9,7 @@ import { HomeCta } from "@/components/home/home-cta"
 import { HowItWorksSection } from "@/components/home/how-it-works-section"
 import { RecommendedByLocalsSection } from "@/components/home/recommended-by-locals-section"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
+import { TravelGuidesSection } from "@/components/home/travel-guides-section"
 import { TrustStripe } from "@/components/home/trust-stripe"
 import { Skeleton } from "@/components/ui/skeleton"
 import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
@@ -88,11 +89,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const reviewsBackgroundUrl =
     isSanityConfigured && siteSettings?.reviewsBackgroundImage
       ? urlFor(siteSettings.reviewsBackgroundImage)
-        .width(2000)
-        .height(900)
-        .auto("format")
-        .quality(75)
-        .url()
+          .width(2000)
+          .height(900)
+          .auto("format")
+          .quality(75)
+          .url()
       : null
 
   return (
@@ -161,6 +162,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           backgroundLqip={siteSettings?.reviewsBackgroundLqip as string | undefined}
           backgroundAlt={siteSettings?.reviewsBackgroundImage?.alt}
         />
+        <Suspense
+          fallback={
+            <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+              <Skeleton className="mx-auto h-9 w-96 max-w-full" />
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((key) => (
+                  <Skeleton key={key} className="h-64 w-full" />
+                ))}
+              </div>
+            </section>
+          }
+        >
+          <TravelGuidesSection locale={locale} />
+        </Suspense>
+
         <HomeCta whatsappPhone={siteSettings?.contactPhone} />
       </div>
     </main>
