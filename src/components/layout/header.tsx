@@ -59,7 +59,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
         <Link
           href="/"
           aria-label={`${brandName} — home`}
-          className="group flex items-center gap-2.5 transition-[gap] duration-200 ease-out hover:gap-2"
+          className="group flex shrink-0 items-center gap-2.5 transition-[gap] duration-200 ease-out hover:gap-2"
         >
           <Image
             src="/images/logo.svg"
@@ -69,17 +69,17 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
             priority
             className="h-14 w-auto object-contain"
           />
-          <span className="flex flex-col leading-tight">
+          <span className="flex flex-col items-start leading-none">
             <span className="whitespace-nowrap font-serif text-lg font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong sm:text-xl">
               {brandName}
             </span>
-            <span className="hidden whitespace-nowrap font-serif text-xs font-semibold text-primary sm:block">
+            <span className="hidden whitespace-nowrap font-serif text-xs font-semibold text-primary -mt-0.5 sm:block">
               {BRAND_TAGLINE}
             </span>
           </span>
         </Link>
 
-        <NavigationMenu className="hidden lg:flex" viewport={false}>
+        <NavigationMenu className="hidden min-w-0 xl:flex" viewport={false}>
           <NavigationMenuList className="gap-1">
             {links.map((link) => {
               const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
@@ -113,7 +113,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
             label={t("planMyTrip")}
             surface="header_contact"
             buttonProps={{
-              className: "hidden h-9 whitespace-nowrap rounded-full px-5 lg:inline-flex",
+              className: "hidden h-9 whitespace-nowrap rounded-full px-5 xl:inline-flex",
               size: "sm",
             }}
           />
@@ -121,7 +121,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden size-11 text-foreground"
+            className="size-11 text-foreground xl:hidden"
             onClick={() => setMobileNavOpen(true)}
             aria-label={t("openMenu")}
           >

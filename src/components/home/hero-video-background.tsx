@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-const YOUTUBE_ID = "2bXIQtr7Brg"
+const YOUTUBE_ID = "faIBDKjZQqY"
 
 const EMBED_SRC =
   `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}` +
