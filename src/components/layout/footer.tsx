@@ -71,17 +71,23 @@ export async function Footer() {
         */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-5 lg:gap-x-10">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5" aria-label={`${brandName} — home`}>
+            <Link
+              href="/"
+              className="flex w-fit items-center transition-opacity duration-200 ease-out hover:opacity-80"
+              aria-label={`${brandName} — home`}
+            >
+              {/*
+                Same lockup as the header. The artwork is dark ink on transparency,
+                so it needs brightness-0 invert to read as white on bg-ink.
+              */}
               <Image
-                src="/images/logo.svg"
+                src="/images/logo-full.png"
                 alt=""
-                width={40}
-                height={40}
-                className="h-9 w-auto object-contain"
+                width={2061}
+                height={479}
+                sizes="(min-width: 640px) 189px, 172px"
+                className="h-10 w-auto object-contain brightness-0 invert sm:h-11"
               />
-              <span className="font-serif text-lg font-bold uppercase tracking-wide text-white">
-                {brandName}
-              </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">{t("tagline")}</p>
             <a href={`mailto:${contactEmail}`} className={`mt-4 ${contactCls}`}>
