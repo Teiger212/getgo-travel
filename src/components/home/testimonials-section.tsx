@@ -121,7 +121,7 @@ export function TestimonialsSection({
 
           <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <FadeIn className="text-center">
-              <h2 className="font-bold text-4xl uppercase leading-none tracking-tight text-testimonial-accent sm:text-5xl lg:text-6xl">
+              <h2 className="font-bold text-4xl uppercase leading-none tracking-tight text-primary sm:text-5xl lg:text-6xl">
                 {t("testimonialsTitle")}
               </h2>
 
