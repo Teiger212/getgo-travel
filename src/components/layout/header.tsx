@@ -17,7 +17,7 @@ import {
 import { navLinks } from "@/data/navigation"
 import { useHomeLink } from "@/hooks/use-home-link"
 import { Link, usePathname } from "@/i18n/navigation"
-import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/constants"
+import { BRAND_NAME } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 export function Header({ topBar }: { topBar?: React.ReactNode }) {
@@ -62,24 +62,17 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
           href="/"
           onClick={onHomeClick}
           aria-label={`${brandName} — home`}
-          className="group flex shrink-0 items-center gap-2.5 transition-[gap] duration-200 ease-out hover:gap-2"
+          className="flex shrink-0 items-center transition-opacity duration-200 ease-out hover:opacity-80"
         >
           <Image
-            src="/images/logo.svg"
+            src="/images/logo-full.png"
             alt=""
-            width={56}
-            height={56}
+            width={2061}
+            height={479}
             priority
-            className="h-14 w-auto object-contain"
+            sizes="(min-width: 1024px) 189px, (min-width: 640px) 172px, 155px"
+            className="h-9 w-auto object-contain sm:h-10 lg:h-11"
           />
-          <span className="flex flex-col items-start leading-none">
-            <span className="whitespace-nowrap font-serif text-lg font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong sm:text-xl">
-              {brandName}
-            </span>
-            <span className="hidden whitespace-nowrap font-serif text-xs font-semibold text-primary -mt-0.5 sm:block">
-              {BRAND_TAGLINE}
-            </span>
-          </span>
         </Link>
 
         <NavigationMenu className="hidden min-w-0 xl:flex" viewport={false}>

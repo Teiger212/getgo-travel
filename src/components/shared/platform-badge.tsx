@@ -1,6 +1,19 @@
 import { cn } from "@/lib/utils"
 
-function GoogleBadge({ className }: { className?: string }) {
+/** `lg` is used for the standalone trust chips above the review carousel. */
+type BadgeSize = "sm" | "lg"
+
+const ICON_SIZE: Record<BadgeSize, string> = {
+  sm: "h-4 w-4",
+  lg: "h-6 w-6",
+}
+
+const LABEL_SIZE: Record<BadgeSize, string> = {
+  sm: "text-xs font-medium text-muted-foreground",
+  lg: "text-sm font-semibold text-foreground",
+}
+
+function GoogleBadge({ className, size }: { className?: string; size: BadgeSize }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
       <svg
@@ -10,7 +23,7 @@ function GoogleBadge({ className }: { className?: string }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="h-4 w-4 shrink-0"
+        className={cn("shrink-0", ICON_SIZE[size])}
       >
         <path
           d="M15.68 8.18c0-.57-.05-1.12-.15-1.64H8v3.1h4.3a3.68 3.68 0 0 1-1.6 2.41v2h2.58c1.51-1.4 2.4-3.45 2.4-5.87Z"
@@ -29,12 +42,12 @@ function GoogleBadge({ className }: { className?: string }) {
           fill="#EA4335"
         />
       </svg>
-      <span className="text-xs font-medium text-muted-foreground">Google</span>
+      <span className={LABEL_SIZE[size]}>Google</span>
     </span>
   )
 }
 
-function TripAdvisorBadge({ className }: { className?: string }) {
+function TripAdvisorBadge({ className, size }: { className?: string; size: BadgeSize }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
       <svg
@@ -44,7 +57,7 @@ function TripAdvisorBadge({ className }: { className?: string }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="h-4 w-4 shrink-0"
+        className={cn("shrink-0", ICON_SIZE[size])}
       >
         <circle cx="5" cy="9" r="3.5" stroke="#00AF87" strokeWidth="1.2" fill="none" />
         <circle cx="5" cy="9" r="1.2" fill="#00AF87" />
@@ -54,13 +67,21 @@ function TripAdvisorBadge({ className }: { className?: string }) {
         <path d="M1.5 5.5C2.5 4 3.5 3.5 5 3.5" stroke="#00AF87" strokeWidth="1.2" fill="none" />
         <path d="M14.5 5.5C13.5 4 12.5 3.5 11 3.5" stroke="#00AF87" strokeWidth="1.2" fill="none" />
       </svg>
-      <span className="text-xs font-medium text-muted-foreground">TripAdvisor</span>
+      <span className={LABEL_SIZE[size]}>TripAdvisor</span>
     </span>
   )
 }
 
-export function PlatformBadge({ platform, className }: { platform: string; className?: string }) {
-  if (platform === "google") return <GoogleBadge className={className} />
-  if (platform === "tripadvisor") return <TripAdvisorBadge className={className} />
+export function PlatformBadge({
+  platform,
+  className,
+  size = "sm",
+}: {
+  platform: string
+  className?: string
+  size?: BadgeSize
+}) {
+  if (platform === "google") return <GoogleBadge className={className} size={size} />
+  if (platform === "tripadvisor") return <TripAdvisorBadge className={className} size={size} />
   return null
 }

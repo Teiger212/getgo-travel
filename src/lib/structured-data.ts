@@ -1,4 +1,12 @@
-import { BASE_URL, BRAND_EMAIL, BRAND_NAME, DEFAULT_BRAND, LOCALE_TO_BCP47 } from "@/lib/constants"
+import {
+  BASE_URL,
+  BRAND_EMAIL,
+  BRAND_NAME,
+  DEFAULT_BRAND,
+  GOOGLE_MAPS_URL,
+  LOCALE_TO_BCP47,
+  TRIPADVISOR_URL,
+} from "@/lib/constants"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
 const ORGANIZATION = {
@@ -13,10 +21,6 @@ const ORGANIZATION = {
     addressCountry: "VN",
   },
 }
-
-const TRIPADVISOR_URL =
-  "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html"
-const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/ES6caTEvjisWK26WA"
 
 // Individual entities in the graph must NOT include their own @context.
 export function buildJsonLdGraph(...entities: Record<string, unknown>[]) {
@@ -297,7 +301,7 @@ export function generateArticleJsonLd(options: {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,
       name: brandName ?? DEFAULT_BRAND,
-      logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo.png` },
+      logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo-512-mark.png` },
     },
     isPartOf: { "@id": `${BASE_URL}/#website` },
     ...(wordCount ? { wordCount } : {}),
