@@ -281,6 +281,22 @@ export default defineType({
               description:
                 "Bật nếu cabin có ban công riêng. · Toggle on if the cabin has a private balcony.",
             }),
+            defineField({
+              name: "maxOccupancy",
+              title: "Max Occupancy",
+              type: "number",
+              description:
+                "Số khách tối đa mỗi cabin. Ví dụ: 2. Để trống sẽ ẩn dòng này. · Maximum guests per cabin. Example: 2. Leave empty to hide this row.",
+              validation: (Rule) => Rule.min(1).max(10),
+            }),
+            defineField({
+              name: "isPopular",
+              title: "Most Popular",
+              type: "boolean",
+              description:
+                'Bật để gắn nhãn "Most Popular" cho cabin này. Chỉ bật cho 1 cabin. · Toggle on to badge this cabin as "Most Popular". Only enable on one cabin.',
+              initialValue: false,
+            }),
           ],
           preview: {
             select: { title: "name", subtitle: "subtitle" },

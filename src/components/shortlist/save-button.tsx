@@ -17,9 +17,11 @@ interface SaveButtonProps {
   }
   surface: "card" | "detail"
   className?: string
+  /** Square heart-only button — used by the v2 booking rail beside the CTA. */
+  iconOnly?: boolean
 }
 
-export function SaveButton({ product, surface, className }: SaveButtonProps) {
+export function SaveButton({ product, surface, className, iconOnly }: SaveButtonProps) {
   const t = useTranslations("shortlist.saveButton")
   const locale = useLocale()
   const pagePath = usePathname()
@@ -70,6 +72,32 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
         <Heart
           key={popKey}
           className="h-5 w-5 transition-transform duration-200 motion-safe:animate-shortlist-heart-pop md:h-4 md:w-4"
+          fill={saved ? "currentColor" : "none"}
+          strokeWidth={2}
+        />
+      </button>
+    )
+  }
+
+  if (iconOnly) {
+    return (
+      <button
+        type="button"
+        aria-label={label}
+        aria-pressed={saved}
+        onClick={onClick}
+        className={cn(
+          "inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg border",
+          "transition-all duration-200 ease-out active:scale-[0.98]",
+          "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/40",
+          "border-primary text-primary hover:bg-primary/5",
+          saved && "border-primary bg-primary text-white hover:bg-primary/90",
+          className,
+        )}
+      >
+        <Heart
+          key={popKey}
+          className="size-5 motion-safe:animate-shortlist-heart-pop"
           fill={saved ? "currentColor" : "none"}
           strokeWidth={2}
         />

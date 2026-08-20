@@ -634,6 +634,8 @@ export type CruiseTranslation = {
     bedType?: string;
     viewType?: string;
     hasBalcony?: boolean;
+    maxOccupancy?: number;
+    isPopular?: boolean;
     _type: "cabin";
     _key: string;
   }>;
@@ -1135,6 +1137,8 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         bedType: string | null;
         viewType: string | null;
         hasBalcony: boolean | null;
+        maxOccupancy?: number;
+        isPopular?: boolean;
         _type: "cabin";
         _key: string;
         imageLqip: string | null;
@@ -1526,6 +1530,42 @@ export type GUIDES_QUERY_RESULT = Array<
       > | null;
       isFeatured: boolean | null;
       lastReviewed: string;
+      title: string;
+      excerpt: string | null;
+    }
+>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: HOME_GUIDES_QUERY
+// Query: *[_type == "guide"] | order(isFeatured desc, lastReviewed desc) [0...9] {  _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,  ...coalesce(    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt },    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt },    { "title": internalName, "excerpt": null }  )}
+export type HOME_GUIDES_QUERY_RESULT = Array<
+  | {
+      _id: string;
+      slug: string;
+      mainImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        _type: "image";
+      } | null;
+      mainImageLqip: string | null;
+      title: string;
+      excerpt: null;
+    }
+  | {
+      _id: string;
+      slug: string;
+      mainImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        _type: "image";
+      } | null;
+      mainImageLqip: string | null;
       title: string;
       excerpt: string | null;
     }
@@ -2640,6 +2680,7 @@ declare module "@sanity/client" {
     '*[_type == "blogPost" && slug.current == $slug][0] {\n  _id, _updatedAt, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,\n  publishedAt, category, featured, regions,\n  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },\n      { "name": internalName }\n    )\n  },\n  "author": author->{\n    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,\n    bio, credentials,\n    "sameAs": socialLinks[].url\n  },\n  ...coalesce(\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, body, readTime, seo },\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, body, readTime, seo },\n    { "title": internalName }\n  )\n}': BLOG_POST_BY_SLUG_QUERY_RESULT;
     '*[_type == "blogPost"] { "slug": slug.current, _updatedAt }': BLOG_SLUGS_QUERY_RESULT;
     '*[_type == "guide"] | order(isFeatured desc, lastReviewed desc) {\n  _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,\n  regions, isFeatured, lastReviewed,\n  ...coalesce(\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt },\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt },\n    { "title": internalName, "excerpt": null }\n  )\n}': GUIDES_QUERY_RESULT;
+    '*[_type == "guide"] | order(isFeatured desc, lastReviewed desc) [0...9] {\n  _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt },\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt },\n    { "title": internalName, "excerpt": null }\n  )\n}': HOME_GUIDES_QUERY_RESULT;
     '*[_type == "guide" && slug.current == $slug][0] {\n  _id, _updatedAt, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,\n  regions, isFeatured, lastReviewed,\n  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },\n      { "name": internalName }\n    )\n  },\n  relatedGuides[]->{ _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt },\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt },\n      { "title": internalName, "excerpt": null }\n    )\n  },\n  ...coalesce(\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt, body, tableOfContents, seo },\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt, body, tableOfContents, seo },\n    { "title": internalName, "body": null, "excerpt": null, "tableOfContents": null, "seo": null }\n  )\n}': GUIDE_BY_SLUG_QUERY_RESULT;
     '*[_type == "guide"] { "slug": slug.current, _updatedAt }': GUIDE_SLUGS_QUERY_RESULT;
     '*[_type == "faqEntry"] | order(category asc, order asc, internalName asc) {\n  _id,\n  category,\n  order,\n  isFeatured,\n  ...coalesce(\n    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == $language][0] { question, answer },\n    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == "en"][0] { question, answer },\n    { "question": internalName, "answer": null }\n  )\n}': FAQ_ENTRIES_QUERY_RESULT;
