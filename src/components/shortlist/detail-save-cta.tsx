@@ -8,10 +8,24 @@ interface DetailSaveCtaProps {
   productType: "cruise" | "tour"
   name: string
   className?: string
+  /** Square heart-only rendering, for the v2 booking rail CTA row. */
+  iconOnly?: boolean
 }
 
-export function DetailSaveCta({ id, slug, productType, name, className }: DetailSaveCtaProps) {
+export function DetailSaveCta({
+  id,
+  slug,
+  productType,
+  name,
+  className,
+  iconOnly,
+}: DetailSaveCtaProps) {
   return (
-    <SaveButton product={{ id, slug, productType, name }} surface="detail" className={className} />
+    <SaveButton
+      product={{ id, slug, productType, name }}
+      surface="detail"
+      className={className}
+      iconOnly={iconOnly}
+    />
   )
 }

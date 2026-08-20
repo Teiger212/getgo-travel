@@ -42,17 +42,25 @@ export function ProductDetailHeader({
       </h1>
       <div
         className={cn(
-          "flex flex-wrap items-center gap-4 text-sm text-muted-foreground",
+          "flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground",
           wrapInFadeIn ? "mt-4" : "mt-3",
         )}
       >
         {meta.map((item, i) => {
           const Icon = item.icon
           return (
-            <span key={i} className={cn("flex items-center", metaGapClass)}>
-              <Icon className={cn("size-4", item.iconClassName)} />
-              {item.label}
-            </span>
+            // biome-ignore lint/suspicious/noArrayIndexKey: meta order is stable
+            <div key={i} className="flex items-center gap-x-4">
+              {i > 0 && (
+                <span aria-hidden="true" className="text-border">
+                  &middot;
+                </span>
+              )}
+              <span className={cn("flex items-center", metaGapClass)}>
+                <Icon className={cn("size-4", item.iconClassName)} />
+                {item.label}
+              </span>
+            </div>
           )
         })}
       </div>

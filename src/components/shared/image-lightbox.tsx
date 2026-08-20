@@ -1,6 +1,6 @@
 "use client"
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import Image from "next/image"
 import { VisuallyHidden } from "radix-ui"
@@ -63,12 +63,12 @@ export function ImageLightbox({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        className="max-w-[95vw] border-none bg-black/95 p-0 sm:max-w-[90vw] [&>button]:hidden"
+        className="top-0 left-0 h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-none bg-black/95 p-0 sm:max-w-none [&>button]:hidden"
       >
         <VisuallyHidden.Root>
           <DialogTitle>{labels.viewFullGallery}</DialogTitle>
         </VisuallyHidden.Root>
-        <div className="relative flex h-[90vh] flex-col items-center justify-center">
+        <div className="relative flex h-full w-full flex-col items-center justify-center">
           <Button
             variant="ghost"
             size="icon"
@@ -87,7 +87,7 @@ export function ImageLightbox({
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer text-white hover:bg-white/20 sm:left-4"
+              className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer rounded-full bg-black/40 text-white hover:bg-white/20 sm:left-4"
               onClick={goPrev}
               aria-label={labels.previousImage}
             >
@@ -95,54 +95,66 @@ export function ImageLightbox({
             </Button>
           )}
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeIndex}
-              initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: prefersReducedMotion ? 1 : 0 }}
-              transition={{ duration: 0.15 }}
-              className="relative h-full w-full"
-              onTouchStart={(e) => {
-                touchStartX.current = e.touches[0].clientX
-                touchStartY.current = e.touches[0].clientY
-              }}
-              onTouchEnd={(e) => {
-                if (touchStartX.current === null || touchStartY.current === null) return
-                const deltaX = e.changedTouches[0].clientX - touchStartX.current
-                const deltaY = e.changedTouches[0].clientY - touchStartY.current
-                // Ignore primarily-vertical swipes so scroll gestures don't trigger image navigation.
-                if (Math.abs(deltaY) > Math.abs(deltaX)) {
-                  touchStartX.current = null
-                  touchStartY.current = null
-                  return
-                }
-                if (Math.abs(deltaX) > 50) {
-                  if (deltaX < 0) goNext()
-                  else goPrev()
-                }
+          {/* Every slide stays mounted in one horizontal track: the browser
+              fetches all sizes on first open, so stepping through the gallery
+              is an instant transform — never a fresh image request. */}
+          <div
+            className={cn(
+              "relative h-full w-full overflow-hidden",
+              // Keep the contained image clear of the thumbnail strip.
+              images.length > 1 && "pb-24 sm:pb-28",
+            )}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX
+              touchStartY.current = e.touches[0].clientY
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null || touchStartY.current === null) return
+              const deltaX = e.changedTouches[0].clientX - touchStartX.current
+              const deltaY = e.changedTouches[0].clientY - touchStartY.current
+              // Ignore primarily-vertical swipes so scroll gestures don't trigger image navigation.
+              if (Math.abs(deltaY) > Math.abs(deltaX)) {
                 touchStartX.current = null
                 touchStartY.current = null
-              }}
+                return
+              }
+              if (Math.abs(deltaX) > 50) {
+                if (deltaX < 0) goNext()
+                else goPrev()
+              }
+              touchStartX.current = null
+              touchStartY.current = null
+            }}
+          >
+            <div
+              className={cn(
+                "flex h-full w-full",
+                !prefersReducedMotion && "transition-transform duration-300 ease-out",
+              )}
+              style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
             >
-              <Image
-                src={images[activeIndex].url}
-                alt={images[activeIndex].alt}
-                fill
-                className="object-contain"
-                sizes="90vw"
-                {...(images[activeIndex].lqip
-                  ? { placeholder: "blur" as const, blurDataURL: images[activeIndex].lqip }
-                  : {})}
-              />
-            </motion.div>
-          </AnimatePresence>
+              {images.map((img, i) => (
+                <div key={img.url} className="relative h-full w-full flex-shrink-0">
+                  <Image
+                    src={img.url}
+                    alt={img.alt}
+                    fill
+                    className="object-contain"
+                    sizes="100vw"
+                    loading="eager"
+                    priority={i === 0}
+                    {...(img.lqip ? { placeholder: "blur" as const, blurDataURL: img.lqip } : {})}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
 
           {images.length > 1 && (
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer text-white hover:bg-white/20 sm:right-4"
+              className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer rounded-full bg-black/40 text-white hover:bg-white/20 sm:right-4"
               onClick={goNext}
               aria-label={labels.nextImage}
             >
