@@ -5,7 +5,6 @@ export const CLIENT_NAMESPACES = [
   "common",
   "contact",
   "cruises",
-  "cruiseV2",
   "durationFormat",
   "error",
   "explore",

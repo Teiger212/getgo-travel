@@ -12,7 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { usePathname, useRouter } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-export type RailCabinOption = {
+export type RailOption = {
   name: string
   price?: number | null
 }
@@ -20,7 +20,8 @@ export type RailCabinOption = {
 export type BookingRailLabels = {
   from: string
   perGuest: string
-  cabinHeading: string
+  /** Variant picker legend — only needed when `cabins` is non-empty. */
+  cabinHeading?: string
   datesHeading: string
   selectDate: string
   guestsHeading: string
@@ -37,12 +38,18 @@ export type BookingRailLabels = {
 
 type BookingRailProps = {
   price: number
-  cabins: RailCabinOption[]
+  /** Priced variants (cruise cabins). Tours have none — the picker is skipped. */
+  cabins?: RailOption[]
   ctaHref: string
   product: string
   labels: BookingRailLabels
   /** Square wishlist button rendered beside the CTA (spec §5.11 step 5). */
   wishlist?: ReactNode
+  /** Analytics attribution — the rail serves both cruises and tours. */
+  inquiryType?: "cruise" | "tour"
+  surface?: string
+  /** Row title above the stepper when there is no variant picker. */
+  unitLabel?: string
 }
 
 const MAX_GUESTS = 20
@@ -55,15 +62,18 @@ const MAX_GUESTS = 20
  */
 export function BookingRail({
   price,
-  cabins,
+  cabins = [],
   ctaHref,
   product,
   labels,
   wishlist,
+  inquiryType = "cruise",
+  surface = "cruise_v2_rail",
+  unitLabel,
 }: BookingRailProps) {
   // Plural-sensitive and state-driven, so it is read here rather than passed
   // down as a pre-rendered label like the rest of the copy.
-  const tv = useTranslations("cruiseV2")
+  const tv = useTranslations("common")
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
@@ -178,14 +188,14 @@ export function BookingRail({
           <div className="flex items-center justify-between gap-3">
             <p className={eyebrow}>{labels.guestsHeading}</p>
             <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-foreground tabular-nums">
-              {tv("railGuestCount", { count: guests })}
+              {tv("guestCount", { count: guests })}
             </span>
           </div>
 
           <div className="mt-2.5 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-[13px] font-semibold text-foreground">
-                {selectedCabin?.name ?? labels.guestsHeading}
+                {selectedCabin?.name ?? unitLabel ?? labels.guestsHeading}
               </p>
               {unitPrice > 0 && (
                 <p className="mt-0.5 text-xs text-muted-foreground">
@@ -251,8 +261,8 @@ export function BookingRail({
             <ContactCtaButton
               href={ctaQuery ? `${ctaHref}${ctaSep}${ctaQuery}` : ctaHref}
               label={labels.ctaLabel}
-              surface="cruise_v2_rail"
-              inquiryType="cruise"
+              surface={surface}
+              inquiryType={inquiryType}
               product={product}
               cabin={cabinParam || undefined}
               guests={guestsParam ?? undefined}

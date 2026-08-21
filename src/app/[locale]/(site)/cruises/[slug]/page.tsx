@@ -5,18 +5,18 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { BookingRail } from "@/components/cruise/v2/booking-rail"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { BookingRail } from "@/components/product/v2/booking-rail"
 import {
   DetailsAccordion,
   type DetailsCabin,
   type DetailsThumb,
-} from "@/components/cruise/v2/details-accordion"
-import { type FaqQuestion, FaqSection } from "@/components/cruise/v2/faq-section"
-import { GalleryMosaic } from "@/components/cruise/v2/gallery-mosaic"
-import { type PlaceChip, PlaceChips } from "@/components/cruise/v2/place-chips"
-import { ReviewCarousel } from "@/components/cruise/v2/review-carousel"
-import { TrustBar } from "@/components/cruise/v2/trust-bar"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+} from "@/components/product/v2/details-accordion"
+import { type FaqQuestion, FaqSection } from "@/components/product/v2/faq-section"
+import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
+import { type PlaceChip, PlaceChips } from "@/components/product/v2/place-chips"
+import { ReviewCarousel } from "@/components/product/v2/review-carousel"
+import { TrustBar } from "@/components/product/v2/trust-bar"
 import { BestForBadge } from "@/components/shared/best-for-badge"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
@@ -583,6 +583,7 @@ export default async function CruiseDetailPage({
             heading={tc("youMightAlsoLike")}
             fromLabel={tc("from")}
             perGuestLabel={tc("perGuest")}
+            viewLabel={tc("view")}
           />
         </Suspense>
 

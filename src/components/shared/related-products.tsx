@@ -12,6 +12,7 @@ interface RelatedProductsProps {
   heading: string
   fromLabel: string
   perGuestLabel: string
+  viewLabel?: string
 }
 
 export async function RelatedProducts({
@@ -22,6 +23,7 @@ export async function RelatedProducts({
   heading,
   fromLabel,
   perGuestLabel,
+  viewLabel,
 }: RelatedProductsProps) {
   let products: ProductCardData[] = []
 
@@ -56,6 +58,7 @@ export async function RelatedProducts({
             href={type === "cruise" ? "/cruises" : "/tours"}
             fromLabel={fromLabel}
             perGuestLabel={perGuestLabel}
+            viewLabel={viewLabel}
           />
         ))}
       </div>

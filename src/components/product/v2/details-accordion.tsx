@@ -78,11 +78,12 @@ export type DetailsLabels = {
   dayLabel: string
   whatYoullDo: string
   highlight: string
-  cabinDetails: string
-  from: string
-  perGuest: string
-  mostPopular: string
-  select: string
+  /** Cabin-only labels — omitted on pages without priced variants (tours). */
+  cabinDetails?: string
+  from?: string
+  perGuest?: string
+  mostPopular?: string
+  select?: string
   /** "+{count} photos" style overlay on the last thumbnail. */
   morePhotos: string
 }

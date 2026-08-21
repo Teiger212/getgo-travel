@@ -87,6 +87,7 @@ export async function TourGrid({
                   href="/tours"
                   fromLabel={tc("from")}
                   perGuestLabel={tc("perGuest")}
+                  viewLabel={tc("view")}
                   bestForLabels={bestForLabels}
                   priority={index < 3}
                 />
