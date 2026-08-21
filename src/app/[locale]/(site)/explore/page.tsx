@@ -125,6 +125,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
                     href="/cruises"
                     fromLabel={tc("from")}
                     perGuestLabel={tc("perGuest")}
+                    viewLabel={tc("view")}
                   />
                 ))}
               </div>
@@ -166,6 +167,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
                     href="/tours"
                     fromLabel={tc("from")}
                     perGuestLabel={tc("perGuest")}
+                    viewLabel={tc("view")}
                   />
                 ))}
               </div>

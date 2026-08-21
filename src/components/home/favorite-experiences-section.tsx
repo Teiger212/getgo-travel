@@ -1,16 +1,12 @@
 import { ArrowRight } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import type { ReactNode } from "react"
-import {
-  type ExperienceTab,
-  FavoriteExperiencesTabs,
-} from "@/components/home/favorite-experiences-tabs"
+import { ExperienceCarousel } from "@/components/home/experience-carousel"
 import { ProductCard } from "@/components/shared/product-card"
 import { SectionHeader } from "@/components/shared/section-header"
-import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { Link } from "@/i18n/navigation"
+import { groupToursByMacroRegion } from "@/lib/macro-regions"
 import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
-import { groupToursByType } from "@/lib/tour-types"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { HOME_FEATURED_CRUISES_QUERY, HOME_FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
@@ -19,8 +15,16 @@ interface FavoriteExperiencesSectionProps {
   locale: string
 }
 
+interface ExperienceRow {
+  key: string
+  title: string
+  href: "/tours" | "/cruises"
+  viewAllLabel: string
+  slides: Array<{ key: string; node: ReactNode }>
+}
+
 export async function FavoriteExperiencesSection({ locale }: FavoriteExperiencesSectionProps) {
-  const [tours, cruises, tHome, tNav, tTypes, tc] = await Promise.all([
+  const [tours, cruises, tHome, tNav, tc] = await Promise.all([
     sanityFetch<SanityTour[]>({
       query: HOME_FEATURED_TOURS_QUERY,
       params: { language: locale },
@@ -33,76 +37,88 @@ export async function FavoriteExperiencesSection({ locale }: FavoriteExperiences
     }),
     getTranslations("home"),
     getTranslations("nav"),
-    getTranslations("tourTypes"),
     getTranslations("common"),
   ])
 
-  const groups = groupToursByType(tours ?? [])
   const cruiseList = cruises ?? []
-  if (groups.length === 0 && cruiseList.length === 0) return null
+  const regionGroups = groupToursByMacroRegion(tours ?? [])
+  if (cruiseList.length === 0 && regionGroups.length === 0) return null
 
-  const grid = (cards: ReactNode) => (
-    <StaggerGrid className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{cards}</StaggerGrid>
-  )
+  const cardLabels = {
+    fromLabel: tc("from"),
+    perGuestLabel: tc("perGuest"),
+    viewLabel: tc("view"),
+  }
 
-  const tabs: ExperienceTab[] = []
+  const rows: ExperienceRow[] = []
 
-  // Cruises lead — they're the flagship product and have no `tourType`, so they
-  // sit outside the tour buckets as one fixed tab.
+  // Cruises lead — flagship product, and they carry no `tourType`/region band,
+  // so they get their own rail above the geography ones.
   if (cruiseList.length > 0) {
-    tabs.push({
-      value: "cruises",
-      label: tNav("cruises"),
-      content: grid(
-        cruiseList.map((cruise) => (
-          <StaggerGridItem key={cruise._id}>
-            <ProductCard
-              item={mapCruiseToCard(cruise, { imageWidth: 640, imageHeight: 400 })}
-              href="/cruises"
-              fromLabel={tc("from")}
-              perGuestLabel={tc("perGuest")}
-            />
-          </StaggerGridItem>
-        )),
-      ),
+    rows.push({
+      key: "cruises",
+      title: tNav("cruises"),
+      href: "/cruises",
+      viewAllLabel: tHome("viewAllCruises"),
+      slides: cruiseList.map((cruise) => ({
+        key: cruise._id,
+        node: (
+          <ProductCard
+            item={mapCruiseToCard(cruise, { imageWidth: 640, imageHeight: 400 })}
+            href="/cruises"
+            {...cardLabels}
+          />
+        ),
+      })),
     })
   }
 
-  for (const { type, tours: groupTours } of groups) {
-    tabs.push({
-      value: type.value,
-      label: tTypes(type.i18nKey),
-      content: grid(
-        groupTours.map((tour) => (
-          <StaggerGridItem key={tour._id}>
-            <ProductCard
-              item={mapTourToCard(tour, { imageWidth: 640, imageHeight: 400 })}
-              href="/tours"
-              fromLabel={tc("from")}
-              perGuestLabel={tc("perGuest")}
-            />
-          </StaggerGridItem>
-        )),
-      ),
+  for (const { region, tours: groupTours } of regionGroups) {
+    rows.push({
+      key: region.id,
+      title: tHome(region.i18nKey),
+      href: "/tours",
+      viewAllLabel: tHome("viewAllTours"),
+      slides: groupTours.map((tour) => ({
+        key: tour._id,
+        node: (
+          <ProductCard
+            item={mapTourToCard(tour, { imageWidth: 640, imageHeight: 400 })}
+            href="/tours"
+            {...cardLabels}
+          />
+        ),
+      })),
     })
   }
 
   return (
     <section>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
         <SectionHeader title={tHome("favoriteExperiencesTitle")} centered />
 
-        <FavoriteExperiencesTabs tabs={tabs} />
+        {rows.map((row) => (
+          <div key={row.key}>
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+              <h3 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {row.title}
+              </h3>
+              <Link
+                href={row.href}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                {row.viewAllLabel}
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
 
-        <div className="mt-10 text-center">
-          <Link
-            href="/tours"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-          >
-            {tHome("viewAllTours")}
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
+            <ExperienceCarousel
+              slides={row.slides}
+              previousLabel={tHome("experiencesPrevious", { section: row.title })}
+              nextLabel={tHome("experiencesNext", { section: row.title })}
+            />
+          </div>
+        ))}
       </div>
     </section>
   )

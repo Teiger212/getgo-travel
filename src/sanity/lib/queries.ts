@@ -221,13 +221,13 @@ export const FEATURED_TOURS_QUERY =
   )
 }`)
 
-// Homepage "favorite experiences" tabs. Grouped by `tourType` in
-// `groupToursByType` (src/lib/tour-types.ts), which takes the first N of each
-// bucket — so the sort order here IS the per-tab ranking: editorial picks
-// first, then rating. The [0...40] cap bounds the homepage payload (6 types x
-// 4 cards = 24 needed).
+// Homepage "favorite experiences" rails. Grouped into north/central/south by
+// `groupToursByMacroRegion` (src/lib/macro-regions.ts), which takes the first N
+// of each band — so the sort order here IS the per-rail ranking: editorial
+// picks first, then rating. The [0...60] cap bounds the homepage payload
+// (3 bands x 12 cards, with overlap between bands).
 export const HOME_FEATURED_TOURS_QUERY =
-  defineQuery(`*[_type == "tour" && defined(tourType)] | order(isFeatured desc, rating desc, internalName asc) [0...40] {
+  defineQuery(`*[_type == "tour"] | order(isFeatured desc, rating desc, internalName asc) [0...60] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   durationDays, durationNights, price, rating, reviewCount, regions, countries, tourType, badge, bestFor,
   ...coalesce(
@@ -237,12 +237,12 @@ export const HOME_FEATURED_TOURS_QUERY =
   )
 }`)
 
-// Cruise tab of the homepage "favorite experiences" section. Same ranking rule
+// Cruise rail of the homepage "favorite experiences" section. Same ranking rule
 // as HOME_FEATURED_TOURS_QUERY (editorial picks first, then rating), but cruises
-// have no `tourType` so they form a single fixed tab — hence the [0...4] cap
+// sit outside the region bands as one fixed rail — hence the [0...8] cap
 // straight in the query instead of bucketing client-side.
 export const HOME_FEATURED_CRUISES_QUERY =
-  defineQuery(`*[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...4] {
+  defineQuery(`*[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...8] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,
   ...coalesce(

@@ -1,14 +1,13 @@
-import { MapPin, Star } from "lucide-react"
+import { ArrowRight, CalendarDays, MapPin, Star } from "lucide-react"
 import Image from "next/image"
 import type { ReactNode } from "react"
-import { BestForBadge } from "@/components/shared/best-for-badge"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductCardCruiseAreaLabel } from "@/components/shared/product-card-cruise-area-label"
 import { ProductCardDuration } from "@/components/shared/product-card-duration"
 import { ProductCardLocationLabel } from "@/components/shared/product-card-location-label"
 import { SaveButton } from "@/components/shortlist/save-button"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 
 export interface ProductCardData {
@@ -42,10 +41,14 @@ interface ProductCardProps {
   meta?: ReactNode
   fromLabel: string
   perGuestLabel: string
+  viewLabel?: string
   bestForLabels?: Record<string, string>
   /** Mark the image as LCP priority. Set on the first row (typically first 3) of a catalogue grid. */
   priority?: boolean
 }
+
+const chipClass =
+  "inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 text-xs font-medium text-muted-foreground"
 
 export function ProductCard({
   item,
@@ -53,6 +56,7 @@ export function ProductCard({
   meta,
   fromLabel,
   perGuestLabel,
+  viewLabel,
   bestForLabels,
   priority,
 }: ProductCardProps) {
@@ -61,18 +65,15 @@ export function ProductCard({
       ? `${href}/${item.slug}`
       : `/contact?product=${encodeURIComponent(item.name)}&type=${item.productType}`
 
-  const ratingNode =
-    item.rating != null && item.rating > 0 ? (
-      <span className="flex items-center gap-1">
-        <Star className="size-3.5 fill-golden-hour text-golden-hour" />
-        {item.rating}
-        {item.reviewCount != null && ` (${item.reviewCount})`}
-      </span>
-    ) : null
+  const locationNode = item.cruiseArea ? (
+    <ProductCardCruiseAreaLabel cruiseArea={item.cruiseArea} />
+  ) : item.regionId ? (
+    <ProductCardLocationLabel regionId={item.regionId} />
+  ) : null
 
   return (
     <Link href={cardHref} data-testid="product-card" className="group block h-full">
-      <Card className="flex h-full flex-col overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
+      <Card className="flex h-full flex-col gap-0 overflow-hidden py-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
             src={item.imageUrl}
@@ -98,42 +99,53 @@ export function ProductCard({
             </Badge>
           )}
         </div>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-lg">{item.name}</CardTitle>
-          <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
-            <ProductCardDuration days={item.durationDays} nights={item.durationNights} />
-            {ratingNode}
-            {item.cruiseArea ? (
-              <span className="flex items-center gap-1">
+
+        <div className="flex flex-1 flex-col gap-2.5 p-4">
+          <div className="flex flex-wrap gap-1.5">
+            <span className={chipClass}>
+              <CalendarDays className="size-3.5" />
+              <ProductCardDuration days={item.durationDays} nights={item.durationNights} />
+            </span>
+            {locationNode && (
+              <span className={chipClass}>
                 <MapPin className="size-3.5" />
-                <ProductCardCruiseAreaLabel cruiseArea={item.cruiseArea} />
+                {locationNode}
               </span>
-            ) : item.regionId ? (
-              <span className="flex items-center gap-1">
-                <MapPin className="size-3.5" />
-                <ProductCardLocationLabel regionId={item.regionId} />
+            )}
+            {item.rating != null && item.rating > 0 && (
+              <span className={chipClass}>
+                <Star className="size-3.5 fill-golden-hour text-golden-hour" />
+                {item.rating}
+                {item.reviewCount != null && ` (${item.reviewCount})`}
               </span>
-            ) : null}
+            )}
             {meta}
           </div>
-        </CardHeader>
-        <CardContent className="flex flex-1 flex-col">
-          {item.highlights && item.highlights.length > 0 ? (
-            <ul className="space-y-1">
-              {item.highlights.slice(0, 3).map((highlight) => (
-                <li key={highlight} className="text-sm font-normal text-muted-foreground">
-                  • {highlight}
-                </li>
+
+          {item.bestFor && item.bestFor.length > 0 && bestForLabels && (
+            <div className="flex flex-wrap gap-1.5">
+              {item.bestFor.slice(0, 2).map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center rounded-full border border-primary/20 bg-primary/[0.07] px-2.5 py-1 text-xs font-medium text-primary-strong"
+                >
+                  {bestForLabels[tag] ?? tag}
+                </span>
               ))}
-            </ul>
-          ) : (
-            <p className="line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
+            </div>
           )}
-          <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
+
+          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground">
+            {item.name}
+          </h3>
+
+          <div className="mt-auto flex items-end justify-between gap-3 pt-3">
             {item.price > 0 ? (
-              <div>
-                <span className="text-xs text-muted-foreground">{fromLabel} </span>
-                <span className="text-xl font-bold text-foreground">${item.price}</span>
+              <div className="min-w-0">
+                <span className="block text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  {fromLabel}
+                </span>
+                <span className="text-lg font-bold text-primary-strong">${item.price}</span>
                 <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
               </div>
             ) : (
@@ -141,15 +153,14 @@ export function ProductCard({
                 Inquire for pricing →
               </span>
             )}
+            {viewLabel && item.price > 0 && (
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/40 px-3.5 py-1.5 text-sm font-semibold text-primary-strong transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                {viewLabel}
+                <ArrowRight className="size-3.5" />
+              </span>
+            )}
           </div>
-          {item.bestFor && item.bestFor.length > 0 && bestForLabels && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {item.bestFor.slice(0, 3).map((tag) => (
-                <BestForBadge key={tag} label={bestForLabels[tag] ?? tag} />
-              ))}
-            </div>
-          )}
-        </CardContent>
+        </div>
       </Card>
     </Link>
   )
