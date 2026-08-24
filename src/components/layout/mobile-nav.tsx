@@ -15,7 +15,7 @@ import {
 import { navLinks } from "@/data/navigation"
 import { useHomeLink } from "@/hooks/use-home-link"
 import { Link, usePathname } from "@/i18n/navigation"
-import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/constants"
+import { BRAND_NAME } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 interface MobileNavProps {
@@ -63,23 +63,16 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                 onHomeClick(event)
               }}
               aria-label={`${brandName} — home`}
-              className="group flex items-center gap-2.5 transition-[gap] duration-200 ease-out hover:gap-2"
+              className="flex items-center transition-opacity duration-200 ease-out hover:opacity-80"
             >
               <Image
-                src="/images/logo.svg"
+                src="/images/logo-full.png"
                 alt=""
-                width={56}
-                height={56}
-                className="h-14 w-auto object-contain"
+                width={2061}
+                height={479}
+                sizes="155px"
+                className="h-9 w-auto object-contain"
               />
-              <span className="flex flex-col leading-tight">
-                <span className="font-serif text-xl font-bold tracking-wide text-primary transition-colors duration-200 ease-out group-hover:text-primary-strong">
-                  {brandName}
-                </span>
-                <span className="font-serif text-xs font-semibold text-primary">
-                  {BRAND_TAGLINE}
-                </span>
-              </span>
             </Link>
           </SheetTitle>
         </SheetHeader>

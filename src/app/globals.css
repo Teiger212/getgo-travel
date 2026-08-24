@@ -39,9 +39,18 @@
 }
 
 @theme {
-  /* Site-wide content width. Every section uses `max-w-7xl`, so widening this
-     token widens the whole layout in one place. Tailwind default is 80rem. */
-  --container-7xl: 88rem;
+  /* Site-wide content width. Every section uses `max-w-7xl`, so changing this
+     token resizes the whole layout in one place. Tailwind default is 80rem.
+     Laptop (< 1536px) stays at 68rem; wide desktops get the override below. */
+  --container-7xl: 68rem;
+}
+
+/* Large desktops get a slightly wider shell so the layout does not look
+   stranded in the middle of the viewport. Laptops keep 68rem. */
+@media (min-width: 1536px) {
+  :root {
+    --container-7xl: 84rem;
+  }
 }
 
 @theme inline {

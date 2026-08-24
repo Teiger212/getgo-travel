@@ -68,9 +68,12 @@ export async function TravelGuidesSection({ locale }: TravelGuidesSectionProps) 
           centered
         />
 
-        <StaggerGrid className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="-mx-4 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {cards.map((card) => (
-            <StaggerGridItem key={card._id} className="h-full">
+            <StaggerGridItem
+              key={card._id}
+              className="h-full w-[82%] shrink-0 snap-start sm:w-auto sm:shrink"
+            >
               <Link
                 href={`/guides/${card.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -82,7 +85,7 @@ export async function TravelGuidesSection({ locale }: TravelGuidesSectionProps) 
                       alt={card.imageAlt || card.title || ""}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                      sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 380px"
                       {...(card.imageLqip
                         ? { placeholder: "blur" as const, blurDataURL: card.imageLqip }
                         : {})}

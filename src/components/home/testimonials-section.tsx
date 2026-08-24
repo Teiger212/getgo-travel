@@ -2,7 +2,6 @@
 
 import useEmblaCarousel from "embla-carousel-react"
 import { ChevronLeft, ChevronRight, Star } from "lucide-react"
-import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
 import { AnimatedStars } from "@/components/animations/animated-stars"
@@ -11,11 +10,6 @@ import { PlatformBadge } from "@/components/shared/platform-badge"
 import { GOOGLE_MAPS_URL, TRIPADVISOR_URL } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import type { SanityExternalReview } from "@/sanity/types"
-
-/** Used until an editor uploads `reviewsBackgroundImage` in Sanity. */
-const FALLBACK_BACKGROUND = "/images/review-background.jpg"
-/** Last resort if the local file above hasn't been added yet. */
-const LAST_RESORT_BACKGROUND = "/images/hero-fallback.jpg"
 
 /**
  * Chip order above the carousel, independent of the order reviews arrive in.
@@ -26,25 +20,16 @@ const PLATFORM_CHIPS = [
   { platform: "google", label: "Google", url: GOOGLE_MAPS_URL },
 ] as const
 
+/** Stars rendered beside the headline average, regardless of the value. */
+const HEADLINE_STARS = [1, 2, 3, 4, 5]
+
 interface TestimonialsSectionProps {
   reviews: SanityExternalReview[]
-  backgroundImageUrl?: string | null
-  backgroundLqip?: string | null
-  backgroundAlt?: string | null
 }
 
-export function TestimonialsSection({
-  reviews,
-  backgroundImageUrl,
-  backgroundLqip,
-  backgroundAlt,
-}: TestimonialsSectionProps) {
+export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
   const t = useTranslations("home")
   const locale = useLocale()
-  const [backgroundFailed, setBackgroundFailed] = useState(false)
-  const backgroundSrc = backgroundFailed
-    ? LAST_RESORT_BACKGROUND
-    : (backgroundImageUrl ?? FALLBACK_BACKGROUND)
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "center",
@@ -56,14 +41,12 @@ export function TestimonialsSection({
     loop: false,
     slidesToScroll: 1,
   })
-  const [selectedIndex, setSelectedIndex] = useState(0)
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(false)
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return
-    setSelectedIndex(emblaApi.selectedScrollSnap())
     setCanPrev(emblaApi.canScrollPrev())
     setCanNext(emblaApi.canScrollNext())
   }, [emblaApi])
@@ -101,176 +84,134 @@ export function TestimonialsSection({
   )
 
   return (
-    <section data-testid="testimonials-section">
-      <FadeIn delay={0.1}>
-        {/* Full-bleed photo band — header and carousel stay centred inside max-w-7xl. */}
-        <div className="relative overflow-hidden bg-muted">
-          <Image
-            src={backgroundSrc}
-            alt={backgroundAlt ?? ""}
-            fill
-            className="object-cover"
-            sizes="100vw"
-            onError={() => setBackgroundFailed(true)}
-            {...(backgroundImageUrl && backgroundLqip
-              ? { placeholder: "blur" as const, blurDataURL: backgroundLqip }
-              : {})}
-          />
-          {/* Heavier than a photo-only band needs — the header type sits on top now. */}
-          <div className="absolute inset-0 bg-ink/45" aria-hidden="true" />
+    <section data-testid="testimonials-section" className="bg-background">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <FadeIn className="text-center">
+          <h2 className="font-extrabold text-4xl uppercase leading-none tracking-tight text-primary sm:text-5xl lg:text-6xl">
+            {t("testimonialsTitle")}
+          </h2>
 
-          <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-            <FadeIn className="text-center">
-              <h2 className="font-bold text-4xl uppercase leading-none tracking-tight text-primary sm:text-5xl lg:text-6xl">
-                {t("testimonialsTitle")}
-              </h2>
-
-              {averageRating && (
-                <p className="mt-4 flex items-center justify-center gap-2 font-bold text-4xl text-white sm:text-5xl">
-                  <span className="sr-only">
-                    {t("testimonialsAverageRating", { rating: averageRating })}
-                  </span>
-                  <span aria-hidden="true">{averageRating}</span>
-                  <Star
-                    className="size-8 fill-golden-hour text-golden-hour sm:size-10"
-                    aria-hidden="true"
-                  />
-                </p>
-              )}
-
-              <p className="mt-3 font-semibold text-sm text-white sm:text-base">
-                {t("testimonialsDescription")}
-              </p>
-            </FadeIn>
-
-            {platformChips.length > 0 && (
-              <ul className="mt-6 flex flex-wrap items-center justify-center gap-4">
-                {platformChips.map((chip) => (
-                  <li key={chip.platform}>
-                    <a
-                      href={chip.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t("testimonialsViewOn", { platform: chip.label })}
-                      className="flex min-h-11 items-center justify-center rounded-xl bg-card px-6 py-4 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
-                    >
-                      <PlatformBadge platform={chip.platform} size="lg" />
-                    </a>
-                  </li>
+          {averageRating && (
+            <p className="mt-4 flex items-center justify-center gap-2 font-bold text-4xl text-foreground sm:text-5xl">
+              <span className="sr-only">
+                {t("testimonialsAverageRating", { rating: averageRating })}
+              </span>
+              <span aria-hidden="true">{averageRating}</span>
+              <span className="flex items-center gap-1" aria-hidden="true">
+                {HEADLINE_STARS.map((star) => (
+                  <Star key={star} className="size-6 fill-golden-hour text-golden-hour sm:size-7" />
                 ))}
-              </ul>
-            )}
+              </span>
+            </p>
+          )}
 
-            <div className="relative mt-10 sm:mt-12">
-              <div
-                ref={emblaRef}
-                role="region"
-                aria-roledescription="carousel"
-                aria-label={t("testimonialsCarouselLabel")}
-                className="cursor-grab overflow-hidden active:cursor-grabbing"
-              >
-                <div
-                  className={cn(
-                    "-mx-2 flex items-stretch sm:-mx-3",
-                    fitsWithoutScrolling && "justify-center",
-                  )}
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            {t("testimonialsDescription")}
+          </p>
+        </FadeIn>
+
+        {platformChips.length > 0 && (
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {platformChips.map((chip) => (
+              <li key={chip.platform}>
+                <a
+                  href={chip.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("testimonialsViewOn", { platform: chip.label })}
+                  className="flex min-h-11 items-center justify-center rounded-lg border border-border/60 bg-card px-6 py-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  {reviews.map((review, index) => (
-                    <div
-                      key={review._id}
-                      role="group"
-                      aria-roledescription="slide"
-                      aria-label={t("testimonialsSlideLabel", {
-                        number: index + 1,
-                        total: reviews.length,
-                      })}
-                      className="min-w-0 flex-[0_0_85%] px-2 sm:flex-[0_0_50%] sm:px-3 lg:flex-[0_0_33.333%] xl:flex-[0_0_25%]"
-                    >
-                      <figure className="flex h-full flex-col rounded-xl bg-card p-5 shadow-xl sm:rounded-2xl sm:p-6">
-                        <AnimatedStars count={review.rating ?? 0} delay={index * 0.08} />
+                  <PlatformBadge platform={chip.platform} size="lg" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
-                        <blockquote className="mt-4 line-clamp-6 flex-1 text-sm leading-relaxed text-foreground sm:text-base">
-                          &ldquo;{review.text}&rdquo;
-                        </blockquote>
-
-                        <figcaption className="mt-5">
-                          <p className="font-semibold text-foreground">{review.reviewerName}</p>
-                          {review.reviewDate && (
-                            <p className="mt-0.5 text-xs text-muted-foreground">
-                              {new Intl.DateTimeFormat(locale, {
-                                month: "short",
-                                year: "numeric",
-                              }).format(new Date(review.reviewDate))}
-                            </p>
-                          )}
-                          <a
-                            href={review.platformUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={t("testimonialsReadOn", {
-                              name: review.reviewerName ?? "",
-                            })}
-                            className="-ml-1 mt-2 inline-flex min-h-11 items-center rounded-md px-1 transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                          >
-                            <PlatformBadge platform={review.platform} />
-                          </a>
-                        </figcaption>
-                      </figure>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {hasControls && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => emblaApi?.scrollPrev()}
-                    disabled={!canPrev}
-                    aria-label={t("testimonialsPrevious")}
-                    className="absolute top-1/2 -left-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition hover:bg-card/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 sm:-left-3 lg:-left-6"
-                  >
-                    <ChevronLeft className="size-5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => emblaApi?.scrollNext()}
-                    disabled={!canNext}
-                    aria-label={t("testimonialsNext")}
-                    className="absolute top-1/2 -right-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition hover:bg-card/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 sm:-right-3 lg:-right-6"
-                  >
-                    <ChevronRight className="size-5" aria-hidden="true" />
-                  </button>
-                </>
+        <div className="relative mt-10 sm:mt-12">
+          <div
+            ref={emblaRef}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={t("testimonialsCarouselLabel")}
+            className="cursor-grab overflow-hidden active:cursor-grabbing"
+          >
+            <div
+              className={cn(
+                "-mx-2 flex items-stretch py-2 sm:-mx-3",
+                fitsWithoutScrolling && "justify-center",
               )}
-            </div>
+            >
+              {reviews.map((review, index) => (
+                <div
+                  key={review._id}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={t("testimonialsSlideLabel", {
+                    number: index + 1,
+                    total: reviews.length,
+                  })}
+                  className="min-w-0 flex-[0_0_85%] px-2 sm:flex-[0_0_50%] sm:px-3 lg:flex-[0_0_33.333%] xl:flex-[0_0_25%]"
+                >
+                  <figure className="flex h-full flex-col rounded-2xl bg-card p-6 shadow-[0_2px_16px_rgba(15,23,42,0.08)]">
+                    <AnimatedStars count={review.rating ?? 0} delay={index * 0.08} />
 
-            {hasControls && (
-              <div className="mt-6 flex items-center justify-center gap-1">
-                {scrollSnaps.map((snap, index) => (
-                  <button
-                    key={`snap-${snap}`}
-                    type="button"
-                    aria-label={t("testimonialsGoToSlide", { number: index + 1 })}
-                    aria-current={index === selectedIndex ? "true" : undefined}
-                    onClick={() => emblaApi?.scrollTo(index)}
-                    className="flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
-                  >
-                    <span
-                      className={cn(
-                        "block rounded-full shadow-sm transition-all duration-200",
-                        index === selectedIndex
-                          ? "h-2.5 w-6 bg-testimonial-accent"
-                          : "size-2.5 bg-white/50 hover:bg-white/80",
+                    <blockquote className="mt-4 line-clamp-6 flex-1 text-sm leading-relaxed text-foreground sm:text-base">
+                      &ldquo;{review.text}&rdquo;
+                    </blockquote>
+
+                    <figcaption className="mt-5">
+                      <p className="font-semibold text-foreground">{review.reviewerName}</p>
+                      {review.reviewDate && (
+                        <p className="mt-0.5 text-xs text-muted-foreground">
+                          {new Intl.DateTimeFormat(locale, {
+                            month: "short",
+                            year: "numeric",
+                          }).format(new Date(review.reviewDate))}
+                        </p>
                       )}
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
+                      <a
+                        href={review.platformUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("testimonialsReadOn", {
+                          name: review.reviewerName ?? "",
+                        })}
+                        className="-ml-1 mt-3 inline-flex min-h-11 items-center rounded-md px-1 transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      >
+                        <PlatformBadge platform={review.platform} />
+                      </a>
+                    </figcaption>
+                  </figure>
+                </div>
+              ))}
+            </div>
           </div>
+
+          {hasControls && (
+            <>
+              <button
+                type="button"
+                onClick={() => emblaApi?.scrollPrev()}
+                disabled={!canPrev}
+                aria-label={t("testimonialsPrevious")}
+                className="absolute top-1/2 -left-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-card text-muted-foreground shadow-[0_2px_10px_rgba(15,23,42,0.12)] transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 sm:-left-3 lg:-left-6"
+              >
+                <ChevronLeft className="size-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => emblaApi?.scrollNext()}
+                disabled={!canNext}
+                aria-label={t("testimonialsNext")}
+                className="absolute top-1/2 -right-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-card text-muted-foreground shadow-[0_2px_10px_rgba(15,23,42,0.12)] transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 sm:-right-3 lg:-right-6"
+              >
+                <ChevronRight className="size-5" aria-hidden="true" />
+              </button>
+            </>
+          )}
         </div>
-      </FadeIn>
+      </div>
     </section>
   )
 }

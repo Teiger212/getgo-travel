@@ -189,7 +189,6 @@ export async function Footer() {
             &copy; {currentYear} {brandName}. {tc("allRightsReserved")}
           </p>
           <p className="mt-2 font-serif text-sm italic text-white/55">{t("servingWithHeart")}</p>
-          <p className="mt-2 text-xs text-white/35">{t("vnatLicense")}</p>
         </div>
       </div>
     </footer>
