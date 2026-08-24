@@ -86,15 +86,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     isSanityConfigured && siteSettings?.aboutImage
       ? urlFor(siteSettings.aboutImage).width(960).height(720).auto("format").quality(80).url()
       : null
-  const reviewsBackgroundUrl =
-    isSanityConfigured && siteSettings?.reviewsBackgroundImage
-      ? urlFor(siteSettings.reviewsBackgroundImage)
-          .width(2000)
-          .height(900)
-          .auto("format")
-          .quality(75)
-          .url()
-      : null
 
   return (
     <main>
@@ -130,7 +121,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </Suspense>
       <div className="relative z-10 space-y-12 bg-background">
         <TrustStripe stats={stats} />
-        <DestinationsSection />
 
         <Suspense
           fallback={
@@ -147,6 +137,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <FavoriteExperiencesSection locale={locale} />
         </Suspense>
 
+        <DestinationsSection />
+
         <RecommendedByLocalsSection
           usps={usps}
           imageUrl={teamImageUrl}
@@ -156,12 +148,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <HowItWorksSection />
 
-        <TestimonialsSection
-          reviews={reviews}
-          backgroundImageUrl={reviewsBackgroundUrl}
-          backgroundLqip={siteSettings?.reviewsBackgroundLqip as string | undefined}
-          backgroundAlt={siteSettings?.reviewsBackgroundImage?.alt}
-        />
+        <TestimonialsSection reviews={reviews} />
         <Suspense
           fallback={
             <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

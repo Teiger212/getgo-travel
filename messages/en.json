@@ -11,7 +11,7 @@
     "tours": "Tours",
     "explore": "Explore",
     "openMenu": "Open menu",
-    "planMyTrip": "Plan My Trip"
+    "planMyTrip": "Plan Your Trip"
   },
   "trust": {
     "ariaLabel": "Why travelers trust us",
@@ -75,14 +75,14 @@
     "howItWorksStep3Title": "Make It Happen",
     "howItWorksStep3Description": "Travel with confidence while we take care of every detail.",
     "createMyTrip": "Plan Your Trip",
-    "ctaPlanTrip": "Plan My Trip",
+    "ctaPlanTrip": "Plan Your Trip",
     "ctaWhatsApp": "Chat on WhatsApp"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",
     "subCopy": "Handpicked tours, trusted cruises, and tailor-made journeys — planned by our local team in Hanoi.",
     "primaryCta": "Explore Our Tours",
-    "secondaryCta": "Plan My Vietnam Trip",
+    "secondaryCta": "Plan Your Trip",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
@@ -474,7 +474,6 @@
     "faq": "FAQ",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
-    "vnatLicense": "VNAT License: XX-XXXX",
     "localSupport": "Local Support in Hanoi",
     "tagline": "A local team in Hanoi, planning the Vietnam trips we'd take ourselves.",
     "registeredCompany": "Registered Vietnamese Travel Company",
