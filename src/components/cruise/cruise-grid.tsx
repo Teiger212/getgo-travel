@@ -22,6 +22,9 @@ interface CruiseGridProps {
   lockedFilters?: string[]
 }
 
+/** Four across from `xl` up; steps down so cards never get cramped. */
+const GRID_CLASS = "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4"
+
 export async function CruiseGrid({
   cruises,
   totalCount,
@@ -35,33 +38,18 @@ export async function CruiseGrid({
   const bestForLabels = getBestForLabels(tc)
 
   return (
-    <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
-      {/* Desktop sidebar — sticky, scrollable if tall.
-          No overscroll-contain: once the user scrolls past the filter list,
-          the page takes over and the footer becomes reachable. */}
-      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <CruiseFilters
-          totalCount={totalCount}
-          filteredCount={filteredCount}
-          lockedFilters={lockedFilters}
-        />
-      </aside>
+    <div className="mt-8 lg:mt-10">
+      {/* Filters run across the top so the grid keeps the full container width.
+          One instance: the toolbar renders on desktop, the sheet on mobile. */}
+      <CruiseFilters
+        totalCount={totalCount}
+        filteredCount={filteredCount}
+        lockedFilters={lockedFilters}
+        variant="toolbar"
+      />
 
-      {/* Main content column: mobile filter bar + product grid.
-          Bounded height with internal scroll so the page stays compact and the
-          footer is a short scroll away, not a full catalogue's worth of scroll.
-          No overscroll-contain — letting the wheel chain to the page at the
-          grid's bottom edge is what makes the footer actually reachable. */}
-      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
-        <div className="lg:hidden">
-          <CruiseFilters
-            totalCount={totalCount}
-            filteredCount={filteredCount}
-            lockedFilters={lockedFilters}
-          />
-        </div>
-
-        {featuredItem && (
+      {featuredItem && (
+        <div className="mt-8 lg:mt-10">
           <FeaturedHeroCard
             item={featuredItem}
             href="/cruises"
@@ -70,18 +58,19 @@ export async function CruiseGrid({
             fromLabel={tc("from")}
             perGuestLabel={tc("perGuest")}
           />
-        )}
+        </div>
+      )}
 
+      <div className="mt-8 lg:mt-10">
         {cruises.length === 0 ? (
-          <div className="mt-4 lg:mt-0">
-            <EmptyState
-              heading={ct("noResults")}
-              body={tc("emptyStateBody")}
-              clearLabel={tc("clearFilters")}
-            />
-          </div>
+          <EmptyState
+            heading={ct("noResults")}
+            body={tc("emptyStateBody")}
+            clearLabel={tc("clearFilters")}
+          />
         ) : (
           <RevealableGrid
+            className={GRID_CLASS}
             cards={cruises.map((cruise, index) => (
               <StaggerGridItem key={cruise.slug}>
                 <ProductCard
@@ -91,7 +80,7 @@ export async function CruiseGrid({
                   perGuestLabel={tc("perGuest")}
                   viewLabel={tc("view")}
                   bestForLabels={bestForLabels}
-                  priority={index < 3}
+                  priority={index < 4}
                   meta={
                     <>
                       {cruise.groupSize && (

@@ -17,7 +17,13 @@ export function useHomeLink() {
     (event: React.MouseEvent<HTMLAnchorElement>) => {
       if (pathname !== "/") return
       // Let modified clicks (new tab/window) behave natively.
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
         return
 
       event.preventDefault()

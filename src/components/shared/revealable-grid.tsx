@@ -9,12 +9,19 @@ interface RevealableGridProps {
   cards: ReactNode[]
   pageSize?: number
   className?: string
+  /**
+   * How far ahead of the sentinel to start revealing the next page.
+   * Large by default so the next batch is already mounted before the
+   * traveler reaches the end of the current one — no visible pause.
+   */
+  rootMargin?: string
 }
 
 export function RevealableGrid({
   cards,
   pageSize = TOURS_PAGE_SIZE,
   className,
+  rootMargin = "800px 0px",
 }: RevealableGridProps) {
   const [visible, setVisible] = useState(pageSize)
   const sentinelRef = useRef<HTMLDivElement>(null)
@@ -38,16 +45,23 @@ export function RevealableGrid({
       ([entry]) => {
         if (entry.isIntersecting) setVisible((v) => Math.min(v + pageSize, cards.length))
       },
-      { threshold: 0, root },
+      { threshold: 0, root, rootMargin },
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [visible, cards.length, pageSize])
+  }, [visible, cards.length, pageSize, rootMargin])
+
+  // Reset when the underlying result set changes (filter / sort change).
+  useEffect(() => {
+    setVisible(pageSize)
+  }, [pageSize])
 
   return (
     <StaggerGrid className={className}>
       {cards.slice(0, visible)}
-      {visible < cards.length && <div ref={sentinelRef} className="col-span-full py-16" />}
+      {visible < cards.length && (
+        <div ref={sentinelRef} className="col-span-full py-10" aria-hidden />
+      )}
     </StaggerGrid>
   )
 }

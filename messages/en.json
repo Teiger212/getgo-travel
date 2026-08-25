@@ -132,6 +132,8 @@
     "cta": "Compare options"
   },
   "common": {
+    "priceOnRequest": "Price on request",
+    "priceOnRequestNote": "Tell us your dates and group size — our team sends a tailored quote within 24 hours.",
     "from": "From",
     "perGuest": "/ guest",
     "viewDetails": "Learn More",
@@ -206,12 +208,14 @@
     "cruisesCount": "{count} cruises",
     "cruisesFiltered": "{filtered} of {total} cruises",
     "noResults": "No matching experiences found",
-    "cabinsCount": "{count} cabins"
+    "cabinsCount": "{count} cabins",
+    "headerEyebrow": "Handpicked by our team"
   },
   "tours": {
     "day": "Day",
     "pageTitle": "Vietnam & Cambodia Tours",
     "pageDescription": "Explore Vietnam and Cambodia with guided tours designed by locals. From Ha Long Bay cruises to rice terraces in Sapa, ancient temples in Hue, and the Mekong Delta — every tour is crafted for authentic experiences with transparent pricing.",
+    "headerEyebrow": "Handpicked by our team",
     "filterLabel": "Filter",
     "filters": "Filters",
     "filterTours": "Filter Tours",

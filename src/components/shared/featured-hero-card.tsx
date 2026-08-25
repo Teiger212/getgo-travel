@@ -1,5 +1,6 @@
 import Image from "next/image"
 import type { ProductCardData } from "@/components/shared/product-card"
+import { ProductCardPriceOnRequest } from "@/components/shared/product-card-price-on-request"
 import { SaveButton } from "@/components/shortlist/save-button"
 import { Link } from "@/i18n/navigation"
 

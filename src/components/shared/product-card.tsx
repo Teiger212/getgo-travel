@@ -5,6 +5,7 @@ import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-la
 import { ProductCardCruiseAreaLabel } from "@/components/shared/product-card-cruise-area-label"
 import { ProductCardDuration } from "@/components/shared/product-card-duration"
 import { ProductCardLocationLabel } from "@/components/shared/product-card-location-label"
+import { ProductCardPriceOnRequest } from "@/components/shared/product-card-price-on-request"
 import { SaveButton } from "@/components/shortlist/save-button"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
@@ -60,10 +61,9 @@ export function ProductCard({
   bestForLabels,
   priority,
 }: ProductCardProps) {
-  const cardHref =
-    item.price > 0
-      ? `${href}/${item.slug}`
-      : `/contact?product=${encodeURIComponent(item.name)}&type=${item.productType}`
+  // Always the detail page — pricing questions get answered by the booking
+  // rail there, not by bouncing the traveler straight to /contact.
+  const cardHref = `${href}/${item.slug}`
 
   const locationNode = item.cruiseArea ? (
     <ProductCardCruiseAreaLabel cruiseArea={item.cruiseArea} />
@@ -139,9 +139,9 @@ export function ProductCard({
             {item.name}
           </h3>
 
-          <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+          <div className="mt-auto flex items-center justify-between gap-3 pt-3">
             {item.price > 0 ? (
-              <div className="min-w-0">
+              <div className="min-w-0 self-end">
                 <span className="block text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
                   {fromLabel}
                 </span>
@@ -149,11 +149,9 @@ export function ProductCard({
                 <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
               </div>
             ) : (
-              <span className="text-sm font-semibold text-primary group-hover:underline">
-                Inquire for pricing →
-              </span>
+              <ProductCardPriceOnRequest />
             )}
-            {viewLabel && item.price > 0 && (
+            {viewLabel && (
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/40 px-3.5 py-1.5 text-sm font-semibold text-primary-strong transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 {viewLabel}
                 <ArrowRight className="size-3.5" />

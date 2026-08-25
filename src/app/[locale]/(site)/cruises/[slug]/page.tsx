@@ -566,7 +566,9 @@ export default async function CruiseDetailPage({
                 subtotalLabel: tv("railSubtotal"),
                 totalLabel: tv("railTotal"),
                 estimateNote: tv("railEstimateNote"),
-                ctaLabel: tv("railCta"),
+                priceOnRequest: tc("priceOnRequest"),
+                priceOnRequestNote: tc("priceOnRequestNote"),
+                ctaLabel: cruise.price ? tv("railCta") : tc("inquireNow"),
                 footnote: tv("railFootnote"),
                 policyHeading: tv("railPolicyHeading"),
                 policyBody: tv("railPolicyBody"),
@@ -598,7 +600,8 @@ export default async function CruiseDetailPage({
         price={cruise.price ?? 0}
         pricePrefix={tc("from")}
         priceNote={tc("perGuest")}
-        ctaLabel={tv("railCta")}
+        priceOnRequest={tc("priceOnRequest")}
+        ctaLabel={cruise.price ? tv("railCta") : tc("inquireNow")}
         ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
         inquiryType="cruise"
         product={cruise.slug}

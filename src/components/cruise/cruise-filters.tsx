@@ -15,12 +15,14 @@ interface CruiseFiltersProps {
   totalCount: number
   filteredCount: number
   lockedFilters?: string[]
+  variant?: "sidebar" | "toolbar"
 }
 
 export function CruiseFilters({
   totalCount,
   filteredCount,
   lockedFilters = [],
+  variant = "sidebar",
 }: CruiseFiltersProps) {
   const t = useTranslations("cruises")
   const tl = useTranslations("listing")
@@ -86,17 +88,6 @@ export function CruiseFilters({
         onChange: (value, checked) => trackedHandleMultiChange("location", value, checked),
       },
       {
-        id: "price",
-        label: tl("priceRange"),
-        options: [
-          { value: "under100", label: tl("priceUnder100") },
-          { value: "100to300", label: tl("price100to300") },
-          { value: "300plus", label: tl("price300plus") },
-        ],
-        activeValues: getParamValues("price"),
-        onChange: (value, checked) => trackedHandleMultiChange("price", value, checked),
-      },
-      {
         id: "duration",
         label: t("duration"),
         disabled: lockedFilters.includes("duration"),
@@ -107,16 +98,6 @@ export function CruiseFilters({
         ],
         activeValues: getParamValues("duration"),
         onChange: (value, checked) => trackedHandleMultiChange("duration", value, checked),
-      },
-      {
-        id: "rating",
-        label: t("rating"),
-        options: [
-          { value: "4plus", label: t("fourPlusStars") },
-          { value: "4.5plus", label: t("fourHalfPlusStars") },
-        ],
-        activeValues: getParamValues("rating"),
-        onChange: (value, checked) => trackedHandleMultiChange("rating", value, checked),
       },
       {
         id: "bestFor",
@@ -159,6 +140,7 @@ export function CruiseFilters({
       onClearAll={clearFilters}
       activeCount={activeCount}
       hasActiveFilters={hasActiveFilters}
+      variant={variant}
     />
   )
 }

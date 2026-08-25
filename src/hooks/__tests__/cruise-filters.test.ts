@@ -3,10 +3,10 @@ import {
   matchBestFor,
   matchCruiseArea,
   matchDuration,
-  matchPrice,
   matchRating,
   sortCruises,
 } from "@/lib/cruise-filter-helpers"
+import { matchPrice } from "@/lib/filter-helpers"
 
 describe("matchDuration()", () => {
   it("passes all when no filter selected", () => {

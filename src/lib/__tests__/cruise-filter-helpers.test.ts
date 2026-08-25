@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest"
+import { matchPrice } from "@/lib/filter-helpers"
 import {
   filterAndSortCruises,
   matchBestFor,
   matchCruiseArea,
   matchDuration,
-  matchPrice,
   matchRating,
   sortCruises,
 } from "../cruise-filter-helpers"
@@ -281,17 +281,6 @@ describe("filterAndSortCruises", () => {
     expect(filtered[0].name).toBe("Lan Ha Overnight")
   })
 
-  it("filters by price", () => {
-    const { filtered } = filterAndSortCruises(cruises, { price: "under100" })
-    expect(filtered).toHaveLength(1)
-    expect(filtered[0].name).toBe("Ha Long Day Trip")
-  })
-
-  it("filters by rating", () => {
-    const { filtered } = filterAndSortCruises(cruises, { rating: "4.5plus" })
-    expect(filtered).toHaveLength(2)
-  })
-
   it("filters by bestFor", () => {
     const { filtered } = filterAndSortCruises(cruises, { bestFor: "couples" })
     expect(filtered).toHaveLength(1)
@@ -299,7 +288,7 @@ describe("filterAndSortCruises", () => {
   })
 
   it("applies multiple filters (AND logic across dimensions)", () => {
-    const { filtered } = filterAndSortCruises(cruises, { location: "halong", price: "300plus" })
+    const { filtered } = filterAndSortCruises(cruises, { location: "halong", duration: "multi" })
     expect(filtered).toHaveLength(1)
     expect(filtered[0].name).toBe("Ha Long Multi")
   })
@@ -312,8 +301,7 @@ describe("filterAndSortCruises", () => {
 
   it("returns empty when no cruises match", () => {
     const { filtered, filteredCount } = filterAndSortCruises(cruises, {
-      price: "under100",
-      rating: "4.5plus",
+      location: "mekong",
     })
     expect(filtered).toHaveLength(0)
     expect(filteredCount).toBe(0)

@@ -1,10 +1,10 @@
-import { matchBestFor, matchPrice } from "@/lib/filter-helpers"
+import { matchBestFor } from "@/lib/filter-helpers"
 import type { RawSearchParams } from "@/lib/types"
 import { readMultiParam } from "@/lib/utils"
 
-export { matchBestFor as matchTourBestFor, matchPrice as matchTourPrice }
+export { matchBestFor as matchTourBestFor }
 
-export const TOUR_FILTER_KEYS = ["duration", "price", "bestFor", "region"] as const
+export const TOUR_FILTER_KEYS = ["duration", "bestFor", "region"] as const
 
 export function matchTourDuration(selected: string[], durationDays: number): boolean {
   if (selected.length === 0) return true
@@ -62,13 +62,11 @@ export function filterAndSortTours<T extends TourFilterInput>(
   const rawSort = readMultiParam(searchParams, "sort")[0]
   const sort: TourSortOption = rawSort && isTourSortOption(rawSort) ? rawSort : "rating"
   const selDuration = readMultiParam(searchParams, "duration")
-  const selPrice = readMultiParam(searchParams, "price")
   const selBestFor = readMultiParam(searchParams, "bestFor")
   const selRegion = readMultiParam(searchParams, "region")
 
   const matched = tours.filter((t) => {
     if (!matchTourDuration(selDuration, t.durationDays)) return false
-    if (!matchPrice(selPrice, t.price)) return false
     if (!matchBestFor(selBestFor, t.bestFor)) return false
     if (!matchTourRegion(selRegion, t.regions)) return false
     return true

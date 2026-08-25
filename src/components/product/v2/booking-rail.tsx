@@ -31,6 +31,10 @@ export type BookingRailLabels = {
   totalLabel: string
   estimateNote: string
   ctaLabel: string
+  /** Shown in place of the totals band when the product has no public price. */
+  priceOnRequest?: string
+  /** Sub-line under `priceOnRequest`. */
+  priceOnRequestNote?: string
   footnote: string
   policyHeading: string
   policyBody: string
@@ -234,8 +238,8 @@ export function BookingRail({
           </div>
         </div>
 
-        {/* 4 — TOTALS band */}
-        {unitPrice > 0 && (
+        {/* 4 — TOTALS band. No public price → inquiry framing instead. */}
+        {unitPrice > 0 ? (
           <div className="bg-muted px-5 py-4">
             <div className="flex items-baseline justify-between text-[13px]">
               <span className="text-muted-foreground">{labels.subtotalLabel}</span>
@@ -250,7 +254,16 @@ export function BookingRail({
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">{labels.estimateNote}</p>
           </div>
-        )}
+        ) : labels.priceOnRequest ? (
+          <div className="bg-muted px-5 py-4">
+            <p className="text-sm font-bold text-foreground">{labels.priceOnRequest}</p>
+            {labels.priceOnRequestNote ? (
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                {labels.priceOnRequestNote}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* 5 — CTA block: amber note, then Book now + square wishlist */}
         <div className="space-y-3 px-5 py-4">
