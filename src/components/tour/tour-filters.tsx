@@ -25,15 +25,19 @@ const REGIONS = [
   "mekong",
 ] as const
 
+interface TourFiltersProps {
+  totalCount: number
+  filteredCount: number
+  lockedFilters?: string[]
+  variant?: "sidebar" | "toolbar"
+}
+
 export function TourFilters({
   totalCount,
   filteredCount,
   lockedFilters = [],
-}: {
-  totalCount: number
-  filteredCount: number
-  lockedFilters?: string[]
-}) {
+  variant = "sidebar",
+}: TourFiltersProps) {
   const t = useTranslations("tours")
   const tl = useTranslations("listing")
   const tc = useTranslations("common")
@@ -93,17 +97,6 @@ export function TourFilters({
         onChange: (value, checked) => trackedHandleMultiChange("region", value, checked),
       },
       {
-        id: "price",
-        label: tl("priceRange"),
-        options: [
-          { value: "under100", label: tl("priceUnder100") },
-          { value: "100to300", label: tl("price100to300") },
-          { value: "300plus", label: tl("price300plus") },
-        ],
-        activeValues: getParamValues("price"),
-        onChange: (value, checked) => trackedHandleMultiChange("price", value, checked),
-      },
-      {
         id: "duration",
         label: t("duration"),
         disabled: lockedFilters.includes("duration"),
@@ -158,6 +151,7 @@ export function TourFilters({
       onClearAll={clearFilters}
       activeCount={activeCount}
       hasActiveFilters={hasActiveFilters}
+      variant={variant}
     />
   )
 }

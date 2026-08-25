@@ -132,6 +132,8 @@
     "cta": "Compare options"
   },
   "common": {
+    "priceOnRequest": "Liên hệ để biết giá",
+    "priceOnRequestNote": "Cho chúng tôi biết ngày đi và số khách — đội ngũ của chúng tôi gửi báo giá riêng trong 24 giờ.",
     "from": "Từ",
     "perGuest": "/ khách",
     "viewDetails": "Tìm hiểu thêm",
@@ -206,12 +208,14 @@
     "cruisesCount": "{count} du thuyền",
     "cruisesFiltered": "{filtered} trong {total} du thuyền",
     "noResults": "Không tìm thấy trải nghiệm phù hợp nào.",
-    "cabinsCount": "{count} phòng"
+    "cabinsCount": "{count} phòng",
+    "headerEyebrow": "Đội ngũ của chúng tôi tuyển chọn"
   },
   "tours": {
     "day": "Ngày",
     "pageTitle": "Tour Việt Nam & Campuchia",
     "pageDescription": "Khám phá Việt Nam và Campuchia với các tour có hướng dẫn viên được thiết kế bởi người địa phương. Từ du thuyền Vịnh Hạ Long đến ruộng bậc thang Sapa, đền cổ tại Huế và đồng bằng sông Cửu Long — mỗi tour đều mang lại trải nghiệm chân thực với giá minh bạch.",
+    "headerEyebrow": "Đội ngũ của chúng tôi tuyển chọn",
     "filterLabel": "Bộ lọc",
     "filters": "Bộ lọc",
     "filterTours": "Lọc tour",

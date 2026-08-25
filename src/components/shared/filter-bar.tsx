@@ -4,6 +4,7 @@ import { ArrowUpDown, SlidersHorizontal } from "lucide-react"
 import { VisuallyHidden } from "radix-ui"
 import type { FilterSection } from "@/components/shared/filter-sidebar"
 import { FilterSidebar } from "@/components/shared/filter-sidebar"
+import { FilterToolbar } from "@/components/shared/filter-toolbar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -34,6 +35,11 @@ export interface FilterBarProps {
   onClearAll: () => void
   activeCount: number
   hasActiveFilters: boolean
+  /**
+   * `sidebar` (default) stacks the filters in a left rail; `toolbar` lays them
+   * out as a horizontal row above the grid so the cards get the full width.
+   */
+  variant?: "sidebar" | "toolbar"
 }
 
 export function FilterBar({
@@ -49,6 +55,7 @@ export function FilterBar({
   onClearAll,
   activeCount,
   hasActiveFilters,
+  variant = "sidebar",
 }: FilterBarProps) {
   const sortSelect = (
     <Select value={sort} onValueChange={onSortChange}>
@@ -68,16 +75,27 @@ export function FilterBar({
 
   return (
     <>
-      <div className="hidden lg:block">
-        <p className="mb-3 text-sm text-muted-foreground">{resultsText}</p>
-        <div className="mb-4">{sortSelect}</div>
-        <FilterSidebar
+      {variant === "toolbar" ? (
+        <FilterToolbar
           sections={sections}
+          sortControl={sortSelect}
+          resultsText={resultsText}
           clearAllLabel={clearAllLabel}
           onClearAll={onClearAll}
           hasActiveFilters={hasActiveFilters}
         />
-      </div>
+      ) : (
+        <div className="hidden lg:block">
+          <p className="mb-3 text-sm text-muted-foreground">{resultsText}</p>
+          <div className="mb-4">{sortSelect}</div>
+          <FilterSidebar
+            sections={sections}
+            clearAllLabel={clearAllLabel}
+            onClearAll={onClearAll}
+            hasActiveFilters={hasActiveFilters}
+          />
+        </div>
+      )}
 
       <div className="sticky top-16 z-10 -mx-4 bg-background/95 px-4 py-3 backdrop-blur-sm lg:hidden">
         <div className="flex gap-2">

@@ -1,10 +1,10 @@
-import { matchBestFor, matchPrice } from "@/lib/filter-helpers"
+import { matchBestFor } from "@/lib/filter-helpers"
 import type { RawSearchParams } from "@/lib/types"
 import { readMultiParam } from "@/lib/utils"
 
-export { matchBestFor, matchPrice }
+export { matchBestFor }
 
-export const CRUISE_FILTER_KEYS = ["duration", "rating", "location", "price", "bestFor"] as const
+export const CRUISE_FILTER_KEYS = ["duration", "location", "bestFor"] as const
 
 /**
  * durationDays buckets (days, not nights):
@@ -84,16 +84,12 @@ export function filterAndSortCruises<T extends CruiseFilterInput>(
   const rawSort = readMultiParam(searchParams, "sort")[0]
   const sort: SortOption = rawSort && isCruiseSortOption(rawSort) ? rawSort : "rating"
   const selDuration = readMultiParam(searchParams, "duration")
-  const selRating = readMultiParam(searchParams, "rating")
   const selLocation = readMultiParam(searchParams, "location")
-  const selPrice = readMultiParam(searchParams, "price")
   const selBestFor = readMultiParam(searchParams, "bestFor")
 
   const matched = cruises.filter((c) => {
     if (!matchDuration(selDuration, c.durationDays)) return false
     if (!matchCruiseArea(selLocation, c.cruiseArea)) return false
-    if (!matchRating(selRating, c.rating)) return false
-    if (!matchPrice(selPrice, c.price)) return false
     if (!matchBestFor(selBestFor, c.bestFor)) return false
     return true
   })

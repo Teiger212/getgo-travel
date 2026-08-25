@@ -21,6 +21,9 @@ interface TourGridProps {
   lockedFilters?: string[]
 }
 
+/** Four across from `xl` up; steps down so cards never get cramped. */
+const GRID_CLASS = "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4"
+
 export async function TourGrid({
   tours,
   totalCount,
@@ -34,29 +37,18 @@ export async function TourGrid({
   const bestForLabels = getBestForLabels(tc)
 
   return (
-    <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
-      {/* Sticky, scrollable sidebar. No overscroll-contain so scroll chains to
-          the page at the end of the filter list — footer stays reachable. */}
-      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <TourFilters
-          totalCount={totalCount}
-          filteredCount={filteredCount}
-          lockedFilters={lockedFilters}
-        />
-      </aside>
+    <div className="mt-8 lg:mt-10">
+      {/* Filters run across the top so the grid keeps the full container width.
+          One instance: the toolbar renders on desktop, the sheet on mobile. */}
+      <TourFilters
+        totalCount={totalCount}
+        filteredCount={filteredCount}
+        lockedFilters={lockedFilters}
+        variant="toolbar"
+      />
 
-      {/* Main content column: bounded + internal scroll, wheel chains to the
-          page at the edges (no overscroll-contain) so footer stays reachable. */}
-      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
-        <div className="lg:hidden">
-          <TourFilters
-            totalCount={totalCount}
-            filteredCount={filteredCount}
-            lockedFilters={lockedFilters}
-          />
-        </div>
-
-        {featuredItem && (
+      {featuredItem && (
+        <div className="mt-8 lg:mt-10">
           <FeaturedHeroCard
             item={featuredItem}
             href="/tours"
@@ -65,31 +57,32 @@ export async function TourGrid({
             fromLabel={tc("from")}
             perGuestLabel={tc("perGuest")}
           />
-        )}
+        </div>
+      )}
 
+      <div className="mt-8 lg:mt-10">
         {tours.length === 0 ? (
-          <div className="mt-4 lg:mt-0">
-            <EmptyState
-              heading={t("noResults")}
-              body={tc("emptyStateBody")}
-              clearLabel={tc("clearFilters")}
-            />
-          </div>
+          <EmptyState
+            heading={t("noResults")}
+            body={tc("emptyStateBody")}
+            clearLabel={tc("clearFilters")}
+          />
         ) : (
           <RevealableGrid
+            className={GRID_CLASS}
             cards={tours.map((tour, index) => (
               <StaggerGridItem key={tour.slug}>
                 <ProductCard
                   item={{
                     ...tour,
-                    regionId: tour.regions?.[0],
+                    regionId: tour.regionId ?? tour.regions?.[0],
                   }}
                   href="/tours"
                   fromLabel={tc("from")}
                   perGuestLabel={tc("perGuest")}
                   viewLabel={tc("view")}
                   bestForLabels={bestForLabels}
-                  priority={index < 3}
+                  priority={index < 4}
                 />
               </StaggerGridItem>
             ))}

@@ -38,7 +38,7 @@ export const tourismRegions: TourismRegion[] = [
     href: "/tours/region/hochiminh",
     image: "/images/regions/hochiminh.jpg",
   },
-  
+
   {
     id: "hoian",
     provinceIds: ["quangnam", "danang", "quangngai"],
@@ -51,14 +51,14 @@ export const tourismRegions: TourismRegion[] = [
     href: "/tours/region/northeast",
     image: "/images/regions/northeast.jpg",
   },
-  
+
   {
     id: "hue",
     provinceIds: ["tthue", "quangtri", "quangbinh", "hatinh", "nghean"],
     href: "/tours/region/hue",
     image: "/images/regions/hue.jpg",
   },
-  
+
   {
     id: "centralHighlands",
     provinceIds: ["daklak", "daknong", "gialai", "kontum", "lamdong"],

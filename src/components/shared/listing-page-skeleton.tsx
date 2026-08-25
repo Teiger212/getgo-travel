@@ -1,6 +1,49 @@
 import { Skeleton } from "@/components/ui/skeleton"
 
-export function ListingPageSkeleton() {
+interface ListingPageSkeletonProps {
+  /** `banded` mirrors the parchment header + top filter toolbar catalogue layout. */
+  variant?: "sidebar" | "banded"
+}
+
+export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeletonProps) {
+  if (variant === "banded") {
+    return (
+      <main className="pb-6 sm:pb-9">
+        <div className="border-b border-border/60 bg-[#f5f0e8]">
+          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
+            <Skeleton className="mb-6 h-4 w-40 bg-black/5" />
+            <Skeleton className="h-3.5 w-44 bg-black/5" />
+            <Skeleton className="mt-4 h-11 w-80 bg-black/5" />
+            <Skeleton className="mt-5 h-5 w-full max-w-xl bg-black/5" />
+            <Skeleton className="mt-2 h-5 w-2/3 max-w-md bg-black/5" />
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-border py-4 lg:mt-10">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <Skeleton key={i} className="h-11 w-28 rounded-full" />
+            ))}
+            <Skeleton className="ml-auto h-11 w-52 rounded-md" />
+          </div>
+
+          <Skeleton className="mt-8 h-64 w-full rounded-xl lg:mt-10" />
+
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="space-y-3">
+                <Skeleton className="aspect-[4/3] w-full rounded-xl" />
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+                <Skeleton className="h-4 w-1/3" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+    )
+  }
+
   return (
     <main className="py-6 sm:py-9">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

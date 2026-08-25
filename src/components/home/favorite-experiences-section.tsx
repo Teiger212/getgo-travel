@@ -41,7 +41,7 @@ export async function FavoriteExperiencesSection({ locale }: FavoriteExperiences
   ])
 
   const cruiseList = cruises ?? []
-  const regionGroups = groupToursByMacroRegion(tours ?? []);
+  const regionGroups = groupToursByMacroRegion(tours ?? [])
   console.log("regionGroups", regionGroups)
   if (cruiseList.length === 0 && regionGroups.length === 0) return null
 

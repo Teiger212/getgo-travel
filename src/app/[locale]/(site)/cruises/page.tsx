@@ -89,6 +89,8 @@ export default async function CruisesPage({
       description={t("pageDescription")}
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
       locale={locale}
+      banded
+      eyebrow={t("headerEyebrow")}
     >
       <JsonLdScript
         data={buildJsonLdGraph(

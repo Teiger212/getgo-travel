@@ -538,7 +538,9 @@ export default async function TourDetailPage({
                 subtotalLabel: tv("railSubtotal"),
                 totalLabel: tv("railTotal"),
                 estimateNote: tv("railEstimateNote"),
-                ctaLabel: tv("railCta"),
+                priceOnRequest: tc("priceOnRequest"),
+                priceOnRequestNote: tc("priceOnRequestNote"),
+                ctaLabel: tour.price ? tv("railCta") : tc("inquireNow"),
                 footnote: tv("railFootnote"),
                 policyHeading: tv("railPolicyHeading"),
                 policyBody: tv("railPolicyBody"),
@@ -573,7 +575,8 @@ export default async function TourDetailPage({
         price={tour.price ?? 0}
         pricePrefix={tc("from")}
         priceNote={tour.priceNote || t("perPerson")}
-        ctaLabel={tv("railCta")}
+        priceOnRequest={tc("priceOnRequest")}
+        ctaLabel={tour.price ? tv("railCta") : tc("inquireNow")}
         ctaHref={`/contact?product=${tour.slug}&type=tour`}
         inquiryType="tour"
         product={tour.slug}

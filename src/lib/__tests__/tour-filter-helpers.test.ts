@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
+import { matchPrice as matchTourPrice } from "@/lib/filter-helpers"
 import {
   matchTourBestFor,
   matchTourDuration,
-  matchTourPrice,
   matchTourRegion,
   sortTours,
 } from "../tour-filter-helpers"
