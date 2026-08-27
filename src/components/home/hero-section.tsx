@@ -37,7 +37,7 @@ export async function HeroSection({ heroImage, lqip }: HeroSectionProps) {
       : FALLBACK_HERO
 
   return (
-    <section className="relative flex h-[62svh] min-h-[420px] max-h-[640px] items-center overflow-hidden">
+    <section className="relative flex h-[calc(62svh/var(--page-zoom))] min-h-[420px] max-h-[640px] items-center overflow-hidden">
       <HeroVideoBackground />
 
       <div className="absolute inset-0 bg-black/25" aria-hidden="true" />

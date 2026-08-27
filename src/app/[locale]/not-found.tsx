@@ -17,7 +17,7 @@ export default async function NotFound() {
   const t = await getTranslations({ locale, namespace: "notFound" })
 
   return (
-    <main className="flex min-h-[70vh] items-center justify-center px-4">
+    <main className="flex min-h-[calc(70svh/var(--page-zoom))] items-center justify-center px-4">
       <div className="mx-auto max-w-md text-center">
         <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-neutral-100">
           <Compass className="size-8 text-neutral-400" />

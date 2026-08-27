@@ -36,6 +36,11 @@
      L 0.68 — the same hue as --primary but light enough to clear the dark photo
      overlay. Sits on that overlay only — never on light backgrounds. */
   --testimonial-accent: oklch(0.68 0.21 27);
+
+  /* Whole-page scale factor. 1 on desktop monitors; laptops get a smaller
+     value below. Anything sized in vh/svh must divide by this token — see
+     the note on the media query. */
+  --page-zoom: 1;
 }
 
 @theme {
@@ -50,6 +55,42 @@
 @media (min-width: 1536px) {
   :root {
     --container-7xl: 84rem;
+  }
+}
+
+/*
+  Laptop down-scale.
+
+  A 15.6" laptop at 125% Windows scaling reports a ~1536px CSS viewport; a 23"
+  desktop monitor reports 1920px. Identical CSS pixels, far less room — so the
+  same layout reads oversized on the laptop. This is the CSS equivalent of the
+  browser zoom-out that makes it look right by hand.
+
+  `zoom` rather than a root font-size: the codebase has ~100 hardcoded
+  `[13px]` / `[126px]` arbitrary values and fixed-size images that a rem change
+  would leave at full size, breaking the proportions it was meant to preserve.
+
+  Caveat: inside a zoomed subtree, `vh`/`svh` shrink by the same factor. Every
+  viewport-height utility divides by `--page-zoom` to stay at its true screen
+  fraction. Grep for `--page-zoom` before adding a new one.
+
+  Desktop widths only — phone and tablet layouts are already tuned for theirs.
+*/
+@media (min-width: 1024px) and (max-width: 1439px) {
+  :root {
+    --page-zoom: 0.8;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1727px) {
+  :root {
+    --page-zoom: 0.85;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1727px) {
+  body.site-shell {
+    zoom: var(--page-zoom);
   }
 }
 

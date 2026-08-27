@@ -131,7 +131,7 @@ export function FilterBar({
                   </button>
                 )}
               </div>
-              <div className="max-h-[60vh] overflow-y-auto px-6 py-2">
+              <div className="max-h-[calc(60svh/var(--page-zoom))] overflow-y-auto px-6 py-2">
                 <FilterSidebar
                   sections={sections}
                   clearAllLabel={clearAllLabel}
