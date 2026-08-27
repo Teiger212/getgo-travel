@@ -19,7 +19,7 @@ export default function Error({
   }, [error])
 
   return (
-    <main className="flex min-h-[70vh] items-center justify-center px-4">
+    <main className="flex min-h-[calc(70svh/var(--page-zoom))] items-center justify-center px-4">
       <div className="mx-auto max-w-md text-center">
         <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-red-50">
           <AlertTriangle className="size-8 text-red-400" />

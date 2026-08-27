@@ -1,13 +1,7 @@
-import {
-  SiFacebook,
-  SiInstagram,
-  SiTripadvisor,
-  SiWhatsapp,
-  SiYoutube,
-  SiZalo,
-} from "@icons-pack/react-simple-icons"
+import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/react-simple-icons"
 import { Mail, Phone } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
+import { WhatsAppIcon, ZaloIcon } from "@/components/layout/contact-icons"
 import { BRAND_EMAIL } from "@/lib/constants"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
@@ -48,15 +42,15 @@ export async function TopBar() {
   ).filter((social) => Boolean(social.url))
 
   const iconLinkCls =
-    "inline-flex size-7 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+    "inline-flex size-8 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
 
   return (
-    <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 text-[13px] text-white/90 sm:px-6 lg:px-8">
+    <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 text-[13px] text-white sm:px-6 lg:px-8">
       <p className="hidden truncate font-medium md:block">{t("tagline")}</p>
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2 sm:gap-3">
         <a href={`tel:${phoneDigits}`} className={iconLinkCls} aria-label={contactPhone}>
-          <Phone className="size-4" aria-hidden="true" />
+          <Phone className="size-[18px]" aria-hidden="true" />
         </a>
         <a
           href={`https://wa.me/${waDigits}`}
@@ -65,7 +59,7 @@ export async function TopBar() {
           className={iconLinkCls}
           aria-label="WhatsApp"
         >
-          <SiWhatsapp className="size-4" aria-hidden="true" />
+          <WhatsAppIcon className="size-[18px]" />
         </a>
         <a
           href={`https://zalo.me/${waDigits}`}
@@ -74,19 +68,19 @@ export async function TopBar() {
           className={iconLinkCls}
           aria-label="Zalo"
         >
-          <SiZalo className="size-4" aria-hidden="true" />
+          <ZaloIcon className="size-[18px]" />
         </a>
         <a
           href={`mailto:${contactEmail}`}
-          className="ml-1 inline-flex items-center gap-2 rounded-full px-2 py-1 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          className="inline-flex items-center gap-2 rounded-full px-2 py-1 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
-          <Mail className="size-4 shrink-0" aria-hidden="true" />
+          <Mail className="size-[18px] shrink-0" aria-hidden="true" />
           <span className="hidden truncate sm:inline">{contactEmail}</span>
         </a>
       </div>
 
       {socialLinks.length > 0 && (
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-2 sm:flex sm:gap-3">
           {socialLinks.map((social, index) => {
             const Icon = social.platform ? socialIconMap[social.platform] : undefined
             if (!Icon) return null
@@ -100,7 +94,7 @@ export async function TopBar() {
                 aria-label={social.platform ?? undefined}
                 className={iconLinkCls}
               >
-                <Icon className="size-4" aria-hidden="true" />
+                <Icon className="size-[18px]" aria-hidden="true" />
               </a>
             )
           })}

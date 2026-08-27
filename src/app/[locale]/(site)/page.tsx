@@ -109,7 +109,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <Suspense
         fallback={
-          <section className="relative flex h-[62svh] min-h-[420px] max-h-[640px] items-center bg-muted">
+          <section className="relative flex h-[calc(62svh/var(--page-zoom))] min-h-[420px] max-h-[640px] items-center bg-muted">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
               <Skeleton className="h-12 w-80 max-w-full" />
               <Skeleton className="mt-4 h-6 w-96 max-w-full" />

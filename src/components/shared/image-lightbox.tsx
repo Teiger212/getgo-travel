@@ -63,7 +63,7 @@ export function ImageLightbox({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        className="top-0 left-0 h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-none bg-black/95 p-0 sm:max-w-none [&>button]:hidden"
+        className="top-0 left-0 h-[calc(100dvh/var(--page-zoom))] w-[calc(100vw/var(--page-zoom))] max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-none bg-black/95 p-0 sm:max-w-none [&>button]:hidden"
       >
         <VisuallyHidden.Root>
           <DialogTitle>{labels.viewFullGallery}</DialogTitle>

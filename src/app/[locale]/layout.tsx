@@ -71,7 +71,10 @@ export default async function LocaleLayout({
       className={`${plusJakartaSans.variable} ${lora.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background font-sans antialiased" suppressHydrationWarning>
+      <body
+        className="site-shell min-h-[calc(100svh/var(--page-zoom))] bg-background font-sans antialiased"
+        suppressHydrationWarning
+      >
         <GoogleAnalytics />
         <NextIntlClientProvider messages={messages}>
           <Suspense fallback={null}>
