@@ -19,6 +19,11 @@ interface TourGridProps {
   filteredCount: number
   featuredItem?: ProductCardData | null
   lockedFilters?: string[]
+  /**
+   * Pulls the desktop filter row up as a raised card over the page banner.
+   * Used by /tours, where the header carries a full-bleed photograph.
+   */
+  floatingFilters?: boolean
 }
 
 /** Four across from `xl` up; steps down so cards never get cramped. */
@@ -30,6 +35,7 @@ export async function TourGrid({
   filteredCount,
   featuredItem,
   lockedFilters,
+  floatingFilters,
 }: TourGridProps) {
   const t = await getTranslations("tours")
   const tc = await getTranslations("common")
@@ -37,7 +43,7 @@ export async function TourGrid({
   const bestForLabels = getBestForLabels(tc)
 
   return (
-    <div className="mt-8 lg:mt-10">
+    <div className={floatingFilters ? "mt-8 lg:-mt-20" : "mt-8 lg:mt-10"}>
       {/* Filters run across the top so the grid keeps the full container width.
           One instance: the toolbar renders on desktop, the sheet on mobile. */}
       <TourFilters
@@ -45,6 +51,7 @@ export async function TourGrid({
         filteredCount={filteredCount}
         lockedFilters={lockedFilters}
         variant="toolbar"
+        floatingToolbar={floatingFilters}
       />
 
       {featuredItem && (

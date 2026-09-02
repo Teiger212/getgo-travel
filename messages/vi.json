@@ -209,13 +209,17 @@
     "cruisesFiltered": "{filtered} trong {total} du thuyền",
     "noResults": "Không tìm thấy trải nghiệm phù hợp nào.",
     "cabinsCount": "{count} phòng",
-    "headerEyebrow": "Đội ngũ của chúng tôi tuyển chọn"
+    "headerEyebrow": "Đội ngũ của chúng tôi tuyển chọn",
+    "learnMore": "Tìm hiểu thêm về vịnh Ha Long",
+    "bannerAlt": "Vịnh Ha Long nhìn từ trên cao, tàu du lịch neo giữa những đảo đá vôi"
   },
   "tours": {
     "day": "Ngày",
     "pageTitle": "Tour Việt Nam & Campuchia",
     "pageDescription": "Khám phá Việt Nam và Campuchia với các tour có hướng dẫn viên được thiết kế bởi người địa phương. Từ du thuyền Vịnh Hạ Long đến ruộng bậc thang Sapa, đền cổ tại Huế và đồng bằng sông Cửu Long — mỗi tour đều mang lại trải nghiệm chân thực với giá minh bạch.",
     "headerEyebrow": "Đội ngũ của chúng tôi tuyển chọn",
+    "learnMore": "Tìm hiểu thêm về hành trình khám phá Việt Nam",
+    "bannerAlt": "Đoàn khách cùng hướng dẫn viên đi giữa thung lũng ruộng bậc thang miền Bắc lúc hoàng hôn",
     "filterLabel": "Bộ lọc",
     "filters": "Bộ lọc",
     "filterTours": "Lọc tour",

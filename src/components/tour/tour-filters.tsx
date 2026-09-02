@@ -1,5 +1,6 @@
 "use client"
 
+import { Clock, MapPin, Users } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useCallback, useMemo } from "react"
 import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
@@ -30,6 +31,7 @@ interface TourFiltersProps {
   filteredCount: number
   lockedFilters?: string[]
   variant?: "sidebar" | "toolbar"
+  floatingToolbar?: boolean
 }
 
 export function TourFilters({
@@ -37,6 +39,7 @@ export function TourFilters({
   filteredCount,
   lockedFilters = [],
   variant = "sidebar",
+  floatingToolbar,
 }: TourFiltersProps) {
   const t = useTranslations("tours")
   const tl = useTranslations("listing")
@@ -91,6 +94,7 @@ export function TourFilters({
       {
         id: "region",
         label: t("regionFilter"),
+        icon: MapPin,
         disabled: lockedFilters.includes("region"),
         options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
         activeValues: getParamValues("region"),
@@ -99,6 +103,7 @@ export function TourFilters({
       {
         id: "duration",
         label: t("duration"),
+        icon: Clock,
         disabled: lockedFilters.includes("duration"),
         options: [
           { value: "day", label: t("dayTours") },
@@ -112,6 +117,7 @@ export function TourFilters({
       {
         id: "bestFor",
         label: tc("bestFor") ?? "Best For",
+        icon: Users,
         options: buildBestForFilterOptions(tc),
         activeValues: getParamValues("bestFor"),
         onChange: (value, checked) => trackedHandleMultiChange("bestFor", value, checked),
@@ -152,6 +158,8 @@ export function TourFilters({
       activeCount={activeCount}
       hasActiveFilters={hasActiveFilters}
       variant={variant}
+      floatingToolbar={floatingToolbar}
+      sortPrefix={floatingToolbar ? t("sortBy") : undefined}
     />
   )
 }
