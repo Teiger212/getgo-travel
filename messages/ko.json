@@ -209,13 +209,17 @@
     "cruisesFiltered": "{total}개 중 {filtered}개 크루즈",
     "noResults": "No matching experiences found",
     "cabinsCount": "객실 {count}개",
-    "headerEyebrow": "우리 팀이 엄선"
+    "headerEyebrow": "우리 팀이 엄선",
+    "learnMore": "Ha Long 베이에 대해 더 알아보기",
+    "bannerAlt": "석회암 섬 사이에 정박한 크루즈가 보이는 Ha Long 베이 전경"
   },
   "tours": {
     "day": "일차",
     "pageTitle": "베트남 & 캄보디아 투어",
     "pageDescription": "현지인이 설계한 가이드 투어로 베트남과 캄보디아를 탐험하세요. 하롱베이 크루즈부터 사파 계단식 논, 후에 고대 사원, 메콩 삼각주까지 — 모든 투어는 투명한 가격의 진정한 경험을 제공합니다.",
     "headerEyebrow": "우리 팀이 엄선",
+    "learnMore": "베트남 여행에 대해 더 알아보기",
+    "bannerAlt": "황금빛 저녁, 베트남 북부 계단식 논 계곡을 걷는 가이드 투어 일행",
     "filterLabel": "필터",
     "filters": "필터",
     "filterTours": "투어 필터",

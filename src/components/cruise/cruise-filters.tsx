@@ -1,5 +1,6 @@
 "use client"
 
+import { Clock, MapPin, Users } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useCallback, useMemo } from "react"
 import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
@@ -16,6 +17,7 @@ interface CruiseFiltersProps {
   filteredCount: number
   lockedFilters?: string[]
   variant?: "sidebar" | "toolbar"
+  floatingToolbar?: boolean
 }
 
 export function CruiseFilters({
@@ -23,6 +25,7 @@ export function CruiseFilters({
   filteredCount,
   lockedFilters = [],
   variant = "sidebar",
+  floatingToolbar,
 }: CruiseFiltersProps) {
   const t = useTranslations("cruises")
   const tl = useTranslations("listing")
@@ -77,6 +80,7 @@ export function CruiseFilters({
       {
         id: "location",
         label: t("location"),
+        icon: MapPin,
         disabled: lockedFilters.includes("location"),
         options: [
           { value: "halong", label: t("locationHalong") },
@@ -90,6 +94,7 @@ export function CruiseFilters({
       {
         id: "duration",
         label: t("duration"),
+        icon: Clock,
         disabled: lockedFilters.includes("duration"),
         options: [
           { value: "day", label: t("dayTrip") },
@@ -102,6 +107,7 @@ export function CruiseFilters({
       {
         id: "bestFor",
         label: tc("bestFor") ?? "Best For",
+        icon: Users,
         options: buildBestForFilterOptions(tc),
         activeValues: getParamValues("bestFor"),
         onChange: (value, checked) => trackedHandleMultiChange("bestFor", value, checked),
@@ -141,6 +147,8 @@ export function CruiseFilters({
       activeCount={activeCount}
       hasActiveFilters={hasActiveFilters}
       variant={variant}
+      floatingToolbar={floatingToolbar}
+      sortPrefix={floatingToolbar ? t("sortBy") : undefined}
     />
   )
 }

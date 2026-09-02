@@ -209,13 +209,17 @@
     "cruisesFiltered": "{filtered} of {total} cruises",
     "noResults": "No matching experiences found",
     "cabinsCount": "{count} cabins",
-    "headerEyebrow": "Handpicked by our team"
+    "headerEyebrow": "Handpicked by our team",
+    "learnMore": "Learn more about Ha Long Bay",
+    "bannerAlt": "Ha Long Bay seen from above, with cruise ships anchored among limestone karsts"
   },
   "tours": {
     "day": "Day",
     "pageTitle": "Vietnam & Cambodia Tours",
     "pageDescription": "Explore Vietnam and Cambodia with guided tours designed by locals. From Ha Long Bay cruises to rice terraces in Sapa, ancient temples in Hue, and the Mekong Delta — every tour is crafted for authentic experiences with transparent pricing.",
     "headerEyebrow": "Handpicked by our team",
+    "learnMore": "Learn more about traveling in Vietnam",
+    "bannerAlt": "A guided group walking a terraced rice valley in northern Vietnam at golden hour",
     "filterLabel": "Filter",
     "filters": "Filters",
     "filterTours": "Filter Tours",

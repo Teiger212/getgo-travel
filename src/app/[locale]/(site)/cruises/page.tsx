@@ -1,8 +1,10 @@
+import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
+import { Link } from "@/i18n/navigation"
 import { CRUISE_FILTER_KEYS, filterAndSortCruises } from "@/lib/cruise-filter-helpers"
 import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
@@ -91,6 +93,18 @@ export default async function CruisesPage({
       locale={locale}
       banded
       eyebrow={t("headerEyebrow")}
+      bannerImage="/images/cruise-banner.jpg"
+      bannerImageAlt={t("bannerAlt")}
+      bannerFooterSpace
+      headerAction={
+        <Link
+          href="/guides"
+          className="group inline-flex items-center gap-2 text-base font-medium text-primary underline-offset-4 hover:underline"
+        >
+          {t("learnMore")}
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      }
     >
       <JsonLdScript
         data={buildJsonLdGraph(
@@ -109,6 +123,7 @@ export default async function CruisesPage({
         totalCount={totalCount}
         filteredCount={filteredCount}
         featuredItem={featuredHero}
+        floatingFilters
       />
     </ListingPageLayout>
   )

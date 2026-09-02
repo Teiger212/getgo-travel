@@ -1,5 +1,6 @@
 "use client"
 
+import type { LucideIcon } from "lucide-react"
 import {
   Accordion,
   AccordionContent,
@@ -17,6 +18,9 @@ export interface FilterOption {
 export interface FilterSection {
   id: string
   label: string
+  /** Small leading glyph, shown by the floating toolbar variant only. */
+  icon?: LucideIcon
+
   options: FilterOption[]
   activeValues: string[]
   onChange: (value: string, checked: boolean) => void

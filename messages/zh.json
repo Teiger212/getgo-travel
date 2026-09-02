@@ -209,13 +209,17 @@
     "cruisesFiltered": "{total} 艘邮轮中的 {filtered} 艘",
     "noResults": "No matching experiences found",
     "cabinsCount": "{count} 间客房",
-    "headerEyebrow": "我们团队精选"
+    "headerEyebrow": "我们团队精选",
+    "learnMore": "了解更多关于 Ha Long 湾的信息",
+    "bannerAlt": "从高空俯瞰 Ha Long 湾，游船停泊在石灰岩岛屿之间"
   },
   "tours": {
     "day": "第",
     "pageTitle": "越南与柬埔寨旅游线路",
     "pageDescription": "与当地人设计的导游团一起探索越南和柬埔寨。从下龙湾邮轮到沙巴梯田、顺化古寺和湄公河三角洲——每条线路都提供透明定价的真实体验。",
     "headerEyebrow": "我们团队精选",
+    "learnMore": "了解更多越南旅行资讯",
+    "bannerAlt": "黄昏时分，向导带领团队走在越南北部的梯田山谷中",
     "filterLabel": "筛选",
     "filters": "筛选",
     "filterTours": "筛选线路",

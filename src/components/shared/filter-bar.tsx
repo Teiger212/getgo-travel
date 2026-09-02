@@ -40,6 +40,10 @@ export interface FilterBarProps {
    * out as a horizontal row above the grid so the cards get the full width.
    */
   variant?: "sidebar" | "toolbar"
+  /** Toolbar-only: raised card styling for a toolbar overlapping a banner. */
+  floatingToolbar?: boolean
+  /** Prefix shown inside the sort trigger, e.g. "Sort by: Top rated". */
+  sortPrefix?: string
 }
 
 export function FilterBar({
@@ -56,14 +60,17 @@ export function FilterBar({
   activeCount,
   hasActiveFilters,
   variant = "sidebar",
+  floatingToolbar,
+  sortPrefix,
 }: FilterBarProps) {
   const sortSelect = (
     <Select value={sort} onValueChange={onSortChange}>
       <SelectTrigger className="min-h-11 w-full">
         <ArrowUpDown className="mr-2 size-4 shrink-0" />
+        {sortPrefix && <span className="shrink-0">{sortPrefix}:</span>}
         <SelectValue />
       </SelectTrigger>
-      <SelectContent position="popper">
+      <SelectContent position="popper" className="min-w-56">
         {sortOptions.map((opt) => (
           <SelectItem key={opt.value} value={opt.value}>
             {opt.label}
@@ -83,6 +90,7 @@ export function FilterBar({
           clearAllLabel={clearAllLabel}
           onClearAll={onClearAll}
           hasActiveFilters={hasActiveFilters}
+          floating={floatingToolbar}
         />
       ) : (
         <div className="hidden lg:block">
