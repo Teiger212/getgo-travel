@@ -30,6 +30,8 @@ const GUIDE_LIST_TRANSLATION_FIELDS = "title, excerpt"
 
 const GUIDE_DETAIL_TRANSLATION_FIELDS = "title, excerpt, body, tableOfContents, seo"
 
+const SEARCH_PRODUCT_TRANSLATION_FIELDS = '"title": name, "summary": description'
+
 export const CRUISES_QUERY =
   defineQuery(`*[_type == "cruise"] | order(isFeatured desc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
@@ -305,4 +307,72 @@ export const SITE_SETTINGS_QUERY = defineQuery(`coalesce(
   reviewsBackgroundImage, "reviewsBackgroundLqip": reviewsBackgroundImage.asset->metadata.lqip,
   stats, usps,
   contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating
+}`)
+
+// Flat, locale-resolved index for the site search palette and /search page.
+// Fetched once per locale and matched in memory (src/lib/search.ts) — the
+// catalog is small enough that per-keystroke round trips would be pure waste,
+// and in-memory matching is what makes diacritic folding and token reordering
+// possible at all. Keep the projection lean: everything here ships to the
+// browser on the first palette open.
+export const SEARCH_INDEX_QUERY = defineQuery(`{
+  "cruises": *[_type == "cruise" && defined(slug.current)] | order(isFeatured desc, internalName asc) {
+    "id": _id, "kind": "cruise", "slug": slug.current,
+    "area": cruiseArea, regions, durationDays, durationNights, price, isFeatured, searchKeywords,
+    ...coalesce(
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${SEARCH_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${SEARCH_PRODUCT_TRANSLATION_FIELDS} },
+      { "title": internalName, "summary": null }
+    )
+  },
+  "tours": *[_type == "tour" && defined(slug.current)] | order(isFeatured desc, internalName asc) {
+    "id": _id, "kind": "tour", "slug": slug.current,
+    "area": null, regions, durationDays, durationNights, price, isFeatured, searchKeywords,
+    ...coalesce(
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${SEARCH_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${SEARCH_PRODUCT_TRANSLATION_FIELDS} },
+      { "title": internalName, "summary": null }
+    )
+  },
+  "guides": *[_type == "guide" && defined(slug.current)] | order(isFeatured desc, lastReviewed desc) {
+    "id": _id, "kind": "guide", "slug": slug.current,
+    "area": null, regions, "durationDays": null, "durationNights": null, "price": null, isFeatured, searchKeywords,
+    ...coalesce(
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, "summary": excerpt },
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, "summary": excerpt },
+      { "title": internalName, "summary": null }
+    )
+  },
+  "posts": *[_type == "blogPost" && defined(slug.current)] | order(publishedAt desc) {
+    "id": _id, "kind": "blog", "slug": slug.current,
+    "area": null, regions, "durationDays": null, "durationNights": null, "price": null,
+    "isFeatured": featured, searchKeywords,
+    ...coalesce(
+      *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, "summary": excerpt },
+      *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, "summary": excerpt },
+      { "title": internalName, "summary": null }
+    )
+  }
+}`)
+
+// Card payload for the /search results grid, keyed by the IDs that matched.
+// Deliberately NOT part of SEARCH_INDEX_QUERY: images and rich fields would
+// bloat the corpus every palette user downloads, while only the handful of
+// documents actually shown on a results page need them.
+export const SEARCH_CARDS_QUERY = defineQuery(`*[_id in $ids] {
+  _id, _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  durationDays, durationNights, price, rating, reviewCount, badge, bestFor, regions, cruiseArea,
+  ...select(
+    _type == "cruise" => coalesce(
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+      { "name": internalName }
+    ),
+    _type == "tour" => coalesce(
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+      { "name": internalName }
+    ),
+    { "name": internalName }
+  )
 }`)

@@ -7,7 +7,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/studio/", "/api/", "/_next/"],
+        // /search?q= is an unbounded set of thin, near-duplicate pages. The
+        // page also sends robots: noindex; this keeps crawlers off the URLs
+        // in the first place.
+        disallow: ["/studio/", "/api/", "/_next/", "/search"],
       },
       {
         userAgent: "GPTBot",

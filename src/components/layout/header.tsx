@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react"
 import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { MobileNav } from "@/components/layout/mobile-nav"
+import { SearchTrigger } from "@/components/search/search-trigger"
 import { ShortlistBadge } from "@/components/shortlist/shortlist-badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -102,6 +103,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
         </NavigationMenu>
 
         <div className="flex items-center gap-2">
+          <SearchTrigger />
           <ShortlistBadge />
           <LanguageSwitcher />
 

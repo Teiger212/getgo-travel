@@ -3,6 +3,7 @@ import { BADGE_OPTIONS } from "./badge"
 import { BEST_FOR_OPTIONS } from "./best-for"
 import { mediaFields } from "./media"
 import { regionsField } from "./regions"
+import { searchKeywordsField } from "./search-keywords"
 import { slugField } from "./slug"
 
 // `bestFor` lives on the parent (not translation) because tag IDs are
@@ -85,6 +86,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       description:
         "Giá khởi điểm bằng USD, mỗi người. Hiển thị trên card với 'From $X'. · Starting price in USD, per person. Shown on cards as 'From $X'.",
     }),
+    searchKeywordsField("details"),
     ...mediaFields,
   ]
 }
