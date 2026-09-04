@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image, { type StaticImageData } from "next/image"
 import type { ReactNode } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import type { BreadcrumbEntry } from "@/components/layout/breadcrumbs"
@@ -27,9 +27,19 @@ export interface ListingPageLayoutProps {
    * Full-bleed photograph behind the banded header. The image sits on the
    * right and is washed out toward the left by a background-tinted gradient so the
    * headline keeps AA contrast without a flat scrim over the whole photo.
+   *
+   * Prefer a static import (`import banner from "@public/images/x.jpg"`) over a
+   * URL string: it carries the intrinsic size and a generated blurDataURL, so
+   * the banner fades in from its own colours instead of flashing parchment.
    */
-  bannerImage?: string
+  bannerImage?: string | StaticImageData
   bannerImageAlt?: string
+  /**
+   * `object-position` for the banner photograph, e.g. `"70% center"`. Only bites
+   * once the source is wider than the band's aspect ratio; below that the crop
+   * is vertical and this is inert. Defaults to centre.
+   */
+  bannerImagePosition?: string
   /** Inline link/CTA under the description (banded layout only). */
   headerAction?: ReactNode
   /**
@@ -52,6 +62,7 @@ export function ListingPageLayout({
   eyebrow,
   bannerImage,
   bannerImageAlt,
+  bannerImagePosition,
   headerAction,
   bannerFooterSpace,
 }: ListingPageLayoutProps) {
@@ -74,13 +85,23 @@ export function ListingPageLayout({
                 alt={bannerImageAlt ?? ""}
                 fill
                 priority
-                sizes="100vw"
-                className="object-cover object-center"
+                // Below `lg` the wash below is 92% opaque, so only a suggestion
+                // of the photograph survives — asking for a full-viewport-wide
+                // candidate there buys nothing but bytes on the connection that
+                // can least afford them.
+                sizes="(max-width: 1023px) 50vw, 100vw"
+                // The banner is read through a gradient wash, never at full
+                // contrast, so it does not need the default quality.
+                quality={65}
+                {...(typeof bannerImage === "string" ? {} : { placeholder: "blur" as const })}
+                className="object-cover"
+                style={{ objectPosition: bannerImagePosition ?? "center" }}
               />
-              {/* Parchment wash: solid over the copy on the left, thinning
-                  through the middle, clear photograph on the right. */}
+              {/* Parchment wash across four vertical quarters: the first quarter
+                  stays solid under the copy, the second and the first half of the
+                  third fade out, and the rest is clear photograph. */}
               <div className="absolute inset-0 bg-background/92 lg:hidden" />
-              <div className="absolute inset-0 hidden bg-gradient-to-r from-background from-30% via-background/70 via-52% to-transparent to-78% lg:block" />
+              <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,var(--background)_0%,var(--background)_25%,color-mix(in_oklab,var(--background)_88%,transparent)_38%,color-mix(in_oklab,var(--background)_62%,transparent)_50%,color-mix(in_oklab,var(--background)_28%,transparent)_57%,transparent_62.5%)] lg:block" />
               {/* Bottom fade dissolves the banner into the listing background so
                   there is no hard seam where the photograph stops. */}
               <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background via-background/60 to-transparent lg:h-36" />
