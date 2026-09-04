@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 only serves qualities declared here. 65 is for photographs that
+    // sit under a heavy wash (the listing banners) where the detail is masked
+    // anyway; 80 is for hero art that is read directly.
+    qualities: [65, 75, 80],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
   async headers() {

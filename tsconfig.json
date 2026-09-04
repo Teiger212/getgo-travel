@@ -19,7 +19,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      // Static image imports out of /public. Importing a banner instead of
+      // referencing its URL is what gives next/image the intrinsic size and
+      // the generated blurDataURL for `placeholder="blur"`.
+      "@public/*": ["./public/*"]
     }
   },
   "include": [

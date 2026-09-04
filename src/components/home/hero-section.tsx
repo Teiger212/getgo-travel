@@ -31,13 +31,27 @@ interface HeroSectionProps {
 export async function HeroSection({ heroImage, lqip }: HeroSectionProps) {
   const t = await getTranslations("hero")
 
+  // 2880 covers a 1440pt display at 2x. next/image cannot invent detail above
+  // the source width, so anything smaller here caps the whole srcset and the
+  // hero goes soft on retina regardless of the `sizes` we hand the browser.
   const imageUrl =
     isSanityConfigured && heroImage
-      ? urlFor(heroImage).width(1920).height(1080).url()
+      ? urlFor(heroImage).width(2880).height(1620).auto("format").quality(80).url()
       : FALLBACK_HERO
 
   return (
     <section className="relative flex h-[calc(62svh/var(--page-zoom))] min-h-[420px] max-h-[640px] items-center overflow-hidden">
+      <Image
+        src={imageUrl}
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        sizes="100vw"
+        quality={80}
+        {...(lqip ? { placeholder: "blur" as const, blurDataURL: lqip } : {})}
+        className="object-cover object-center"
+      />
       <HeroVideoBackground />
 
       <div className="absolute inset-0 bg-black/25" aria-hidden="true" />

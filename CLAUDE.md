@@ -45,6 +45,8 @@ See `docs/ARCHITECTURE.md` for the full request flow, routing map, and component
 ## Asset rules
 
 - Production images go under `/public/images/`. Never drop images at repo root (`.gitignore` enforces `/*.png`, `/*.jpg` as a safety net — the convention comes first).
+- Full-bleed photography needs a master at 2x the widest CSS width it is painted at — **2560px for listing banners, 2880px for the hero**. `next/image` only scales *down*, so a small source caps the whole srcset and no component tuning can recover the sharpness. Re-export with `pnpm optimize:banner <input> <output> [--preset=banner|hero]`.
+- Import banners statically (`import banner from "@public/images/x.jpg"`) rather than passing a URL string — that is what gives next/image the intrinsic size and a generated `blurDataURL`.
 - Never run `git add -A` or `git add .` blindly. Use explicit file paths.
 
 ## Project capabilities — what's already built, don't rediscover

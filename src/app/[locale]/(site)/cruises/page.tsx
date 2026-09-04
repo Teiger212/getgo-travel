@@ -1,3 +1,4 @@
+import cruiseBanner from "@public/images/cruise-banner.jpg"
 import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -93,7 +94,7 @@ export default async function CruisesPage({
       locale={locale}
       banded
       eyebrow={t("headerEyebrow")}
-      bannerImage="/images/cruise-banner.jpg"
+      bannerImage={cruiseBanner}
       bannerImageAlt={t("bannerAlt")}
       bannerFooterSpace
       headerAction={
