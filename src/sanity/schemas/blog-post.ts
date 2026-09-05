@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity"
+import { searchKeywordsField } from "./fields/search-keywords"
 
 export default defineType({
   name: "blogPost",
@@ -127,6 +128,7 @@ export default defineType({
         }),
       ],
     }),
+    searchKeywordsField(),
   ],
   preview: {
     select: {

@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
 import { regionsField } from "./fields/regions"
+import { searchKeywordsField } from "./fields/search-keywords"
 import { slugField } from "./fields/slug"
 
 export default defineType({
@@ -85,6 +86,7 @@ export default defineType({
         "Bài hướng dẫn khác hiển thị cuối bài. · Other guides shown at the end of this guide.",
       of: [defineArrayMember({ type: "reference", to: [{ type: "guide" }] })],
     }),
+    searchKeywordsField("details"),
   ],
   preview: {
     select: {
