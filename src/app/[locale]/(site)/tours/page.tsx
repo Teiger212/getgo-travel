@@ -1,4 +1,4 @@
-import tourBanner from "@public/images/tour-banner.jpg"
+import tourBanner from "@public/images/tour-banner.webp"
 import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"

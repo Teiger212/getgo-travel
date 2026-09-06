@@ -159,3 +159,6 @@ __pycache__/
 .gstack/
 reports/
 .env*.local
+
+# Video masters — multi-GB source footage, renditions live in public/videos/
+/assets/video/

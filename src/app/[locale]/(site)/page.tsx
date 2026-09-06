@@ -117,7 +117,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </section>
         }
       >
-        <HeroSection heroImage={siteSettings?.heroImage} lqip={siteSettings?.heroLqip} />
+        <HeroSection />
       </Suspense>
       <div className="relative z-10 space-y-12 bg-background">
         <TrustStripe stats={stats} />
