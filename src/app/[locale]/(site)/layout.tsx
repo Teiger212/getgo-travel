@@ -1,4 +1,5 @@
 import { Suspense } from "react"
+import { MotionProvider } from "@/components/animations/motion-provider"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
 import { TopBar } from "@/components/layout/top-bar"
@@ -10,7 +11,7 @@ export default function SiteLayout({
   children: React.ReactNode
 }>) {
   return (
-    <>
+    <MotionProvider>
       <Header topBar={<TopBar />} />
       {/* Offset = nav (64px) + contact strip (36px, sm and up only). */}
       <div className="pt-16 sm:pt-25">{children}</div>
@@ -19,6 +20,6 @@ export default function SiteLayout({
       <Suspense fallback={null}>
         <ShortlistLandingTracker />
       </Suspense>
-    </>
+    </MotionProvider>
   )
 }

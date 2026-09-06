@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useReducedMotion, type Variants } from "framer-motion"
+import { m, useReducedMotion, type Variants } from "framer-motion"
 import type { ReactNode } from "react"
 import type { Direction } from "./types"
 
@@ -60,7 +60,7 @@ export function StaggerChildren({
       }
 
   return (
-    <motion.div
+    <m.div
       variants={containerVariants}
       initial={skipAnimation ? "visible" : "hidden"}
       whileInView="visible"
@@ -68,7 +68,7 @@ export function StaggerChildren({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -111,8 +111,8 @@ export function StaggerItem({
       }
 
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <m.div variants={itemVariants} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   )
 }

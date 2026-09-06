@@ -6,18 +6,9 @@ import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { BRAND_NAME } from "@/lib/constants"
-import { sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedHomeGuides } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { HOME_GUIDES_QUERY } from "@/sanity/lib/queries"
-
-interface SanityHomeGuide {
-  _id: string
-  slug: string | null
-  title: string | null
-  excerpt: string | null
-  mainImage: { alt?: string | null; asset?: unknown } | null
-  mainImageLqip: string | null
-}
+import type { SanityHomeGuide } from "@/sanity/types"
 
 interface TravelGuidesSectionProps {
   locale: string
@@ -29,14 +20,7 @@ interface TravelGuidesSectionProps {
  * excerpt — so the photography carries the section instead of card chrome.
  */
 export async function TravelGuidesSection({ locale }: TravelGuidesSectionProps) {
-  const [guides, tHome] = await Promise.all([
-    sanityFetch<SanityHomeGuide[]>({
-      query: HOME_GUIDES_QUERY,
-      params: { language: locale },
-      tags: ["guide"],
-    }),
-    getTranslations("home"),
-  ])
+  const [guides, tHome] = await Promise.all([getCachedHomeGuides(locale), getTranslations("home")])
 
   const cards = (guides ?? [])
     .filter((guide): guide is SanityHomeGuide & { slug: string } => Boolean(guide.slug))

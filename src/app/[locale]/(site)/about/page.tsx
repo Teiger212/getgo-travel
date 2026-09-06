@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
+import { AboutCtaBand } from "@/components/about/about-cta-band"
+import { AboutHero } from "@/components/about/about-hero"
 import { TeamSection } from "@/components/about/team-section"
-import { FadeIn } from "@/components/animations/fade-in"
 import { RecommendedByLocalsSection } from "@/components/home/recommended-by-locals-section"
-import { ContentPageLayout } from "@/components/shared/content-page-layout"
-import { CtaSection } from "@/components/shared/cta-section"
-import { SectionHeader } from "@/components/shared/section-header"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BRAND_EMAIL, BRAND_NAME } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import {
@@ -60,14 +58,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
   const usps = settings?.usps?.length ? settings.usps : null
+  const teamImage = settings?.aboutImage
+    ? urlFor(settings.aboutImage).width(1000).height(750).auto("format").quality(80).url()
+    : null
 
   return (
-    <ContentPageLayout
-      title={t("heroTitle")}
-      description={t("heroDescription", { brandName: BRAND_NAME })}
-      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
-      locale={locale}
-    >
+    <main>
       <JsonLdScript
         data={buildJsonLdGraph(
           generateOrganizationJsonLd({
@@ -86,94 +82,39 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         scriptKey="graph"
       />
 
-      <div className="flex flex-col gap-16 sm:gap-24">
-        <section className="py-12 sm:py-16">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-              <FadeIn direction="right">
-                <div className="mb-6 aspect-[4/3] overflow-hidden rounded-xl lg:hidden">
-                  {settings?.aboutImage ? (
-                    <Image
-                      src={urlFor(settings.aboutImage)
-                        .width(800)
-                        .height(600)
-                        .auto("format")
-                        .quality(80)
-                        .url()}
-                      alt={settings.aboutImage?.alt || t("ourStory")}
-                      width={800}
-                      height={600}
-                      className="h-full w-full object-cover"
-                      sizes="100vw"
-                      {...(settings.aboutLqip
-                        ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip }
-                        : {})}
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
-                      {t("teamPhotoPlaceholder")}
-                    </div>
-                  )}
-                </div>
-                <SectionHeader title={t("ourStory")} />
-                <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
-                  <p>{t("storyParagraph1", { brandName: BRAND_NAME })}</p>
-                  <p>{t("storyParagraph2")}</p>
-                  <p>{t("storyParagraph3", { brandName: BRAND_NAME })}</p>
-                </div>
-              </FadeIn>
-              <FadeIn
-                direction="left"
-                delay={0.2}
-                className="relative hidden aspect-[4/3] overflow-hidden rounded-xl lg:block"
-              >
-                {settings?.aboutImage ? (
-                  <Image
-                    src={urlFor(settings.aboutImage)
-                      .width(800)
-                      .height(600)
-                      .auto("format")
-                      .quality(80)
-                      .url()}
-                    alt={settings.aboutImage?.alt || t("ourStory")}
-                    fill
-                    className="object-cover"
-                    sizes="50vw"
-                    {...(settings.aboutLqip
-                      ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip }
-                      : {})}
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
-                    {t("teamPhotoPlaceholder")}
-                  </div>
-                )}
-              </FadeIn>
-            </div>
-          </div>
-        </section>
-
-        <RecommendedByLocalsSection usps={usps ?? []} showCta={false} />
-
-        {team && (
-          <TeamSection
-            team={team}
-            title={t("meetTheTeam")}
-            subtitle={t("meetTheTeamDescription")}
-            photoPlaceholder={tc("photo")}
+      <AboutHero
+        breadcrumbs={
+          <Breadcrumbs
+            items={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
+            locale={locale}
+            className="mb-5"
           />
-        )}
+        }
+      />
 
-        <CtaSection
-          title={t("ctaTitle")}
-          subtitle={t("ctaDescription")}
-          primaryLabel={t("ctaButton")}
-          primaryHref="/contact"
-          secondaryLabel={t("browseCruises")}
-          secondaryHref="/cruises"
-          className="rounded-2xl bg-primary/5 p-8 sm:p-12"
+      <div className="py-10 sm:py-12">
+        <RecommendedByLocalsSection
+          usps={usps ?? []}
+          showCta={false}
+          variant="cards"
+          align="center"
         />
       </div>
-    </ContentPageLayout>
+
+      {team && (
+        <div className="bg-[#faf9fb] py-10 sm:py-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <TeamSection
+              team={team}
+              title={t("meetTheTeam")}
+              subtitle={t("meetTheTeamDescription")}
+              photoPlaceholder={tc("photo")}
+            />
+          </div>
+        </div>
+      )}
+
+      <AboutCtaBand />
+    </main>
   )
 }

@@ -1,10 +1,21 @@
 import { draftMode } from "next/headers"
 import { cache } from "react"
-import type { SanityBlogPost, SanityCruise, SanitySiteSettings, SanityTour } from "../types"
+import type {
+  SanityBlogPost,
+  SanityCruise,
+  SanityExternalReview,
+  SanityHomeGuide,
+  SanitySiteSettings,
+  SanityTour,
+} from "../types"
 import { client, isSanityConfigured } from "./client"
 import {
   BLOG_POST_BY_SLUG_QUERY,
   CRUISE_BY_SLUG_QUERY,
+  FEATURED_EXTERNAL_REVIEWS_QUERY,
+  HOME_FEATURED_CRUISES_QUERY,
+  HOME_FEATURED_TOURS_QUERY,
+  HOME_GUIDES_QUERY,
   SITE_SETTINGS_QUERY,
   TOUR_BY_SLUG_QUERY,
 } from "./queries"
@@ -84,8 +95,17 @@ export async function sanityFetch<T>({
   })
 }
 
+/**
+ * Site settings feed the header, top bar and footer — i.e. every route's shell.
+ * `sanityFetchStatic` is deliberate: `sanityFetch` reads `draftMode()`, and a
+ * cookie read anywhere in a route's tree opts that whole route out of static
+ * rendering, so using it here would make every page on the site render per
+ * request. Settings are edited in the Studio and published, never previewed as
+ * drafts, so nothing is lost; freshness comes from the `siteSettings` tag,
+ * revalidated by /api/revalidate on publish.
+ */
 export const getCachedSiteSettings = cache(async (locale: string) => {
-  return sanityFetch<SanitySiteSettings>({
+  return sanityFetchStatic<SanitySiteSettings>({
     query: SITE_SETTINGS_QUERY,
     params: { language: locale },
     tags: ["siteSettings"],
@@ -139,5 +159,44 @@ export const getCachedBlogPostMetaStatic = cache(async (slug: string, locale: st
     query: BLOG_POST_BY_SLUG_QUERY,
     params: { slug, language: locale },
     tags: ["blogPost"],
+  })
+})
+
+/**
+ * Homepage reads. All go through `sanityFetchStatic` for the reason spelled out
+ * on `getCachedSiteSettings`: the homepage is the site's highest-traffic route
+ * and is worth serving as prerendered ISR HTML rather than rendering per
+ * request. Wrapped in `react.cache` so the several Suspense boundaries
+ * that stream the homepage in parallel share one round-trip each instead of
+ * refetching per boundary.
+ */
+export const getCachedFeaturedReviews = cache(async () => {
+  return sanityFetchStatic<SanityExternalReview[]>({
+    query: FEATURED_EXTERNAL_REVIEWS_QUERY,
+    tags: ["externalReview"],
+  })
+})
+
+export const getCachedHomeFeaturedTours = cache(async (locale: string) => {
+  return sanityFetchStatic<SanityTour[]>({
+    query: HOME_FEATURED_TOURS_QUERY,
+    params: { language: locale },
+    tags: ["tour"],
+  })
+})
+
+export const getCachedHomeFeaturedCruises = cache(async (locale: string) => {
+  return sanityFetchStatic<SanityCruise[]>({
+    query: HOME_FEATURED_CRUISES_QUERY,
+    params: { language: locale },
+    tags: ["cruise"],
+  })
+})
+
+export const getCachedHomeGuides = cache(async (locale: string) => {
+  return sanityFetchStatic<SanityHomeGuide[]>({
+    query: HOME_GUIDES_QUERY,
+    params: { language: locale },
+    tags: ["guide"],
   })
 })

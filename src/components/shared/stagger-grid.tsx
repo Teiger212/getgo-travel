@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
+import { m, useReducedMotion } from "framer-motion"
 import type { ReactNode } from "react"
 
 interface StaggerGridProps {
@@ -26,7 +26,7 @@ export function StaggerGridItem({
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <motion.div
+    <m.div
       initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-64px" }}
@@ -36,6 +36,6 @@ export function StaggerGridItem({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }

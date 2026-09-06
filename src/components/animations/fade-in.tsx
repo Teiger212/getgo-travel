@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useReducedMotion, type Variants } from "framer-motion"
+import { m, useReducedMotion, type Variants } from "framer-motion"
 import type { ReactNode } from "react"
 import type { Direction } from "./types"
 
@@ -68,7 +68,7 @@ export function FadeIn({
       }
 
   return (
-    <motion.div
+    <m.div
       variants={variants}
       initial={skipAnimation ? "visible" : "hidden"}
       whileInView="visible"
@@ -76,6 +76,6 @@ export function FadeIn({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }

@@ -32,6 +32,20 @@ export type SanityExternalReview = FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT[number
 
 export type SanitySiteSettings = NonNullable<SITE_SETTINGS_QUERY_RESULT>
 
+/**
+ * Homepage guide card. Hand-written rather than derived from
+ * HOME_GUIDES_QUERY_RESULT because the coalesce union there widens `mainImage`
+ * past what the card actually reads.
+ */
+export interface SanityHomeGuide {
+  _id: string
+  slug: string | null
+  title: string | null
+  excerpt: string | null
+  mainImage: { alt?: string | null; asset?: unknown } | null
+  mainImageLqip: string | null
+}
+
 export interface SanityImage {
   _type: "image"
   asset: { _ref: string; _type: "reference" }

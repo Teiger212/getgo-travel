@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
+import { m, useInView } from "framer-motion"
 import { useLocale } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import { toBcp47 } from "@/lib/constants"
@@ -95,7 +95,7 @@ export function Counter({
   }, [isInView, target, duration, delay, precision])
 
   return (
-    <motion.span
+    <m.span
       ref={ref}
       className={className}
       initial={{ opacity: 0, y: 12 }}
@@ -111,6 +111,6 @@ export function Counter({
         maximumFractionDigits: precision,
       })}
       {suffix}
-    </motion.span>
+    </m.span>
   )
 }

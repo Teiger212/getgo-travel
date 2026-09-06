@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useInView, useReducedMotion } from "framer-motion"
+import { m, useInView, useReducedMotion } from "framer-motion"
 import { Star } from "lucide-react"
 import { useRef } from "react"
 
@@ -20,7 +20,7 @@ export function AnimatedStars({ count, size = "md", delay = 0 }: AnimatedStarsPr
   return (
     <div ref={ref} className="flex gap-0.5">
       {Array.from({ length: count }).map((_, i) => (
-        <motion.div
+        <m.div
           key={i}
           initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.3 }}
           animate={
@@ -41,7 +41,7 @@ export function AnimatedStars({ count, size = "md", delay = 0 }: AnimatedStarsPr
           }
         >
           <Star className={`${sizeClass} fill-golden-hour text-golden-hour`} />
-        </motion.div>
+        </m.div>
       ))}
     </div>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
+import { m, useReducedMotion } from "framer-motion"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
@@ -77,7 +77,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
           </SheetTitle>
         </SheetHeader>
 
-        <motion.nav
+        <m.nav
           className="flex flex-1 flex-col gap-1 px-4"
           aria-label="Mobile navigation"
           variants={containerVariants}
@@ -88,7 +88,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
             const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
 
             return (
-              <motion.div key={link.href} variants={items}>
+              <m.div key={link.href} variants={items}>
                 <SheetClose asChild>
                   <Link
                     href={link.href}
@@ -104,10 +104,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                     {link.label}
                   </Link>
                 </SheetClose>
-              </motion.div>
+              </m.div>
             )
           })}
-        </motion.nav>
+        </m.nav>
 
         <SheetFooter>
           <SheetClose asChild>

@@ -6,6 +6,9 @@ export const BRAND_TAGLINE = "Go wherever you dream, we'll make it happen"
 /** Header lockup variant — sized to sit flush under the wordmark. */
 export const BRAND_TAGLINE_SHORT = "Go wherever you dream"
 
+/** YouTube id of the destination film embedded on /about. */
+export const ABOUT_VIDEO_ID = "7EUzRAzWkkw"
+
 /** Public review profiles — used by JSON-LD `sameAs` and the review trust chips. */
 export const TRIPADVISOR_URL =
   "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html"

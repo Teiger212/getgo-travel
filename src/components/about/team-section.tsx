@@ -1,10 +1,9 @@
 "use client"
 
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import Image from "next/image"
 import { useState } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { SectionHeader } from "@/components/shared/section-header"
 import { urlFor } from "@/sanity/lib/image"
 import type { SanityTeamMember } from "@/sanity/types"
 
@@ -19,20 +18,30 @@ export function TeamSection({ team, title, subtitle, photoPlaceholder }: TeamSec
   return (
     <section>
       <div className="mx-auto max-w-6xl">
-        <SectionHeader title={title} subtitle={subtitle} centered />
+        <FadeIn className="text-center">
+          <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            {title}
+          </h2>
+          {/* Short rule under the heading — the one piece of decoration on this
+              page, and it is what marks the team as the section that matters. */}
+          <span aria-hidden="true" className="mx-auto mt-3 block h-0.5 w-16 bg-primary" />
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground italic sm:text-base">
+            {subtitle}
+          </p>
+        </FadeIn>
 
-        <div className="mt-14 hidden gap-x-12 gap-y-14 sm:grid sm:grid-cols-2 lg:gap-x-16 lg:gap-y-16">
+        <div className="mt-9 hidden items-stretch gap-5 sm:grid sm:grid-cols-2">
           {team.map((member, index) => (
-            <FadeIn key={member._id} direction="up" delay={index * 0.08}>
-              <div className="flex flex-row gap-6">
+            <FadeIn key={member._id} direction="up" delay={index * 0.08} className="h-full">
+              <div className="flex h-full flex-row gap-5 rounded-2xl border border-border/70 bg-card p-5">
                 <MemberPhoto member={member} placeholder={photoPlaceholder} size="desktop" />
-                <div className="flex flex-col justify-center">
-                  <h3 className="text-lg font-semibold text-foreground">{member.name}</h3>
+                <div className="flex flex-col">
+                  <h3 className="text-base font-semibold text-foreground">{member.name}</h3>
                   {member.role && (
                     <p className="mt-0.5 text-sm font-medium text-primary">{member.role}</p>
                   )}
                   {member.bio && (
-                    <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground italic">
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground italic">
                       &ldquo;{member.bio}&rdquo;
                     </p>
                   )}
@@ -69,19 +78,19 @@ function TeamCard({
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1, duration: 0.4, ease: "easeOut" }}
     >
-      <motion.button
+      <m.button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="w-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-200/60 text-left"
         whileTap={{ scale: 0.98 }}
         layout
       >
-        <motion.div className="flex items-center gap-4 p-4" layout="position">
+        <m.div className="flex items-center gap-4 p-4" layout="position">
           <MemberPhoto member={member} placeholder={placeholder} size="mobile" />
           <div className="min-w-0 flex-1">
             <h3 className="text-base font-semibold text-foreground">{member.name}</h3>
@@ -89,18 +98,18 @@ function TeamCard({
               <p className="mt-0.5 text-sm font-medium text-primary">{member.role}</p>
             )}
           </div>
-          <motion.span
+          <m.span
             className="shrink-0 text-neutral-400 text-xl"
             animate={{ rotate: isOpen ? 180 : 0 }}
             transition={{ duration: 0.2 }}
           >
             &#x25BE;
-          </motion.span>
-        </motion.div>
+          </m.span>
+        </m.div>
 
         <AnimatePresence initial={false}>
           {isOpen && member.bio && (
-            <motion.div
+            <m.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -110,11 +119,11 @@ function TeamCard({
               <p className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground italic">
                 &ldquo;{member.bio}&rdquo;
               </p>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
-      </motion.button>
-    </motion.div>
+      </m.button>
+    </m.div>
   )
 }
 
@@ -127,7 +136,7 @@ function MemberPhoto({
   placeholder: string
   size: "desktop" | "mobile"
 }) {
-  const sizeClasses = size === "desktop" ? "size-40 rounded-xl" : "size-14 rounded-lg"
+  const sizeClasses = size === "desktop" ? "size-28 rounded-xl" : "size-14 rounded-lg"
 
   if (!member.photo) {
     return (
@@ -148,7 +157,7 @@ function MemberPhoto({
         alt={member.photo?.alt || member.name}
         fill
         className="object-cover object-top"
-        sizes={size === "desktop" ? "160px" : "56px"}
+        sizes={size === "desktop" ? "112px" : "56px"}
         {...(member.photoLqip
           ? { placeholder: "blur" as const, blurDataURL: member.photoLqip as string }
           : {})}

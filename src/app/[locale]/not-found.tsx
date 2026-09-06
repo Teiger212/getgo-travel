@@ -1,19 +1,19 @@
 import { Compass } from "lucide-react"
-import { headers } from "next/headers"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 import { Button } from "@/components/ui/button"
-import { type Locale, locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
 
-async function getLocaleFromHeaders(): Promise<Locale> {
-  const headersList = await headers()
-  const locale = headersList.get("X-NEXT-INTL-LOCALE") as Locale | null
-  return locale && locales.includes(locale) ? locale : "en"
-}
-
+/**
+ * The locale comes from the request scope that `[locale]/layout.tsx` primes
+ * with `setRequestLocale`, never from `headers()`.
+ *
+ * This file is part of every route's tree in this segment, so a dynamic API
+ * read here is a dynamic API read on every page under `[locale]` — reading the
+ * `X-NEXT-INTL-LOCALE` header, as this used to, opted the entire localized site
+ * out of static rendering and made every page render per request.
+ */
 export default async function NotFound() {
-  const locale = await getLocaleFromHeaders()
-  setRequestLocale(locale)
+  const locale = await getLocale()
   const t = await getTranslations({ locale, namespace: "notFound" })
 
   return (

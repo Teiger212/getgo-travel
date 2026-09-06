@@ -8,6 +8,7 @@ import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-ch
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { getIcon } from "@/lib/icon-map"
+import { cn } from "@/lib/utils"
 
 interface Usp {
   icon?: string | null
@@ -24,6 +25,14 @@ interface RecommendedByLocalsSectionProps {
   imageAlt?: string | null
   /** Hide the "Meet Our Team" button where the team is already on the page. */
   showCta?: boolean
+  /**
+   * "inline" (home) sets the promises as plain icon + text in the editorial
+   * column. "cards" (about) boxes each one, which is what carries them when
+   * they are the whole section rather than a column beside a photo.
+   */
+  variant?: "inline" | "cards"
+  /** Centre the heading. Pairs with `variant="cards"`. */
+  align?: "left" | "center"
 }
 
 const FALLBACK_ICONS = [ShieldCheck, HandCoins, MapPin, Headset]
@@ -39,6 +48,8 @@ export function RecommendedByLocalsSection({
   imageLqip,
   imageAlt,
   showCta = true,
+  variant = "inline",
+  align = "left",
 }: RecommendedByLocalsSectionProps) {
   const t = useTranslations("home")
 
@@ -51,13 +62,27 @@ export function RecommendedByLocalsSection({
 
   const items = (usps?.length ? usps : fallback).slice(0, 4)
 
+  const isCards = variant === "cards"
+
   const promises = (
-    <StaggerChildren staggerDelay={0.12} className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+    <StaggerChildren
+      staggerDelay={0.12}
+      className={cn("grid sm:grid-cols-2", isCards ? "items-stretch gap-5" : "gap-x-10 gap-y-8")}
+    >
       {items.map((usp, index) => {
         const Icon = getIcon(usp.icon ?? "") || FALLBACK_ICONS[index] || ShieldCheck
         return (
-          <StaggerItem key={usp.title ?? index} className="flex gap-4">
-            <Icon className="mt-0.5 size-6 shrink-0 text-primary" strokeWidth={1.5} />
+          <StaggerItem
+            key={usp.title ?? index}
+            className={cn(
+              "flex gap-4",
+              isCards && "h-full gap-5 rounded-2xl border border-border/70 bg-muted/30 p-6",
+            )}
+          >
+            <Icon
+              className={cn("mt-0.5 shrink-0 text-primary", isCards ? "size-8" : "size-6")}
+              strokeWidth={1.5}
+            />
             <div>
               <h3 className="text-base font-semibold text-foreground">{usp.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -103,10 +128,15 @@ export function RecommendedByLocalsSection({
           </div>
         ) : (
           <div>
-            <h2 className="max-w-2xl font-serif text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+            <h2
+              className={cn(
+                "font-serif text-3xl font-semibold leading-tight text-foreground sm:text-4xl",
+                align === "center" ? "mx-auto max-w-4xl text-center" : "max-w-2xl",
+              )}
+            >
               {t("recommendedTitle")}
             </h2>
-            <div className="mt-10">{promises}</div>
+            <div className="mt-8">{promises}</div>
             {showCta && (
               <Button asChild size="lg" className="mt-10">
                 <Link href="/about">{t("meetOurTeam")}</Link>

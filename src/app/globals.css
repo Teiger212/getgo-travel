@@ -271,3 +271,20 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Below-the-fold homepage bands. `content-visibility: auto` lets the browser
+   skip layout, style and paint for a section until it approaches the viewport,
+   then does the work once — the near-viewport equivalent of lazy loading, but
+   for rendering rather than bytes. Unlike unmounting the subtree, the markup
+   stays in the HTML, so crawlers, in-page search and anchor links are
+   unaffected.
+
+   `contain-intrinsic-size` is the placeholder height used while a section is
+   skipped; `auto` makes the browser remember the real height after the first
+   render, so scroll position and the scrollbar stay stable. The value is a
+   deliberate over-estimate of the shortest band — too small and the browser
+   un-skips sections that are still far away. */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Image from "next/image"
 import type { useTranslations } from "next-intl"
 import { mapSegments } from "@/data/map-manifest"
@@ -22,7 +22,7 @@ export function MasterView({
   shouldReduceMotion?: boolean
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, x: -20 }}
@@ -75,6 +75,6 @@ export function MasterView({
           </button>
         )
       })}
-    </motion.div>
+    </m.div>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { ArrowLeft } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
@@ -124,7 +124,7 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
 
       <AnimatePresence mode="wait" custom={direction}>
         {navigating ? (
-          <motion.div
+          <m.div
             key="navigating"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -132,9 +132,9 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
           >
             <div className="size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
             <p className="text-sm text-muted-foreground">{t("findingTrips")}</p>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key={`step-${step}`}
             custom={direction}
             variants={slideVariants}
@@ -157,7 +157,7 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
                 {t(`${question.key}.${opt}`)}
               </button>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

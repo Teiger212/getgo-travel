@@ -22,13 +22,30 @@ const nextConfig: NextConfig = {
       "./node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-500-normal.woff",
     ],
   },
+  // Rewrites barrel imports into per-symbol deep imports so a single icon or
+  // motion primitive does not drag its package's whole index into the bundle.
+  // `lucide-react` is on Next's built-in list already; these are not.
+  experimental: {
+    optimizePackageImports: [
+      "framer-motion",
+      "embla-carousel-react",
+      "radix-ui",
+      "@icons-pack/react-simple-icons",
+    ],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Next 16 only serves qualities declared here. 65 is for photographs that
     // sit under a heavy wash (the listing banners) where the detail is masked
     // anyway; 80 is for hero art that is read directly.
     qualities: [65, 75, 80],
-    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.sanity.io" },
+      // YouTube poster stills for the facade embed (src/components/shared/youtube-embed.tsx).
+      // Routed through /_next/image so the bytes come from our own origin and the
+      // `img-src 'self'` CSP directive stays untouched.
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+    ],
   },
   async headers() {
     return [

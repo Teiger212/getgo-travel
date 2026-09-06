@@ -1,29 +1,19 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { DestinationsSection } from "@/components/home/destinations-section"
 import { FavoriteExperiencesSection } from "@/components/home/favorite-experiences-section"
 import { HeroSection } from "@/components/home/hero-section"
-import { HomeCta } from "@/components/home/home-cta"
+import { HomeCtaBand } from "@/components/home/home-cta-band"
+import { HomeJsonLd } from "@/components/home/home-json-ld"
 import { HowItWorksSection } from "@/components/home/how-it-works-section"
-import { RecommendedByLocalsSection } from "@/components/home/recommended-by-locals-section"
-import { TestimonialsSection } from "@/components/home/testimonials-section"
+import { RecommendedByLocalsBand } from "@/components/home/recommended-by-locals-band"
+import { TestimonialsBand } from "@/components/home/testimonials-band"
 import { TravelGuidesSection } from "@/components/home/travel-guides-section"
-import { TrustStripe } from "@/components/home/trust-stripe"
+import { TrustStripeBand } from "@/components/home/trust-stripe-band"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
+import { BASE_URL, BRAND_NAME, toBcp47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import {
-  buildJsonLdGraph,
-  generateOrganizationJsonLd,
-  generateWebSiteJsonLd,
-} from "@/lib/structured-data"
-import { isSanityConfigured } from "@/sanity/lib/client"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
-import { FEATURED_EXTERNAL_REVIEWS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
-import type { SanityExternalReview, SanitySiteSettings } from "@/sanity/types"
 
 export const revalidate = 14400 // 4 hours
 
@@ -62,50 +52,30 @@ export async function generateMetadata({
   }
 }
 
+/**
+ * Every band that reads Sanity sits behind its own Suspense boundary and does
+ * its own fetch, so nothing below the fold can hold back the shell. The page
+ * itself awaits only `params` — the hero and the document head flush on the
+ * first chunk, and each band appends as its query resolves.
+ *
+ * The reads are `react.cache`-deduped in src/sanity/lib/fetch.ts, so the four
+ * bands that all want siteSettings still make one request between them (the
+ * header and footer share it too).
+ *
+ * Everything below the destinations grid also carries `.defer-render`
+ * (content-visibility: auto), so the browser skips laying out and painting
+ * those bands until the traveler scrolls near them. The markup is still in the
+ * HTML — this defers the rendering work, not the content.
+ */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [externalReviews, siteSettings] = await Promise.all([
-    sanityFetch<SanityExternalReview[]>({
-      query: FEATURED_EXTERNAL_REVIEWS_QUERY,
-      tags: ["externalReview"],
-    }),
-    sanityFetch<SanitySiteSettings | null>({
-      query: SITE_SETTINGS_QUERY,
-      params: { language: locale },
-      tags: ["siteSettings"],
-    }),
-  ])
-
-  const reviews = externalReviews ?? []
-  const usps = siteSettings?.usps ?? []
-  const stats = siteSettings?.stats ?? []
-  const brandName = BRAND_NAME
-  const teamImageUrl =
-    isSanityConfigured && siteSettings?.aboutImage
-      ? urlFor(siteSettings.aboutImage).width(960).height(720).auto("format").quality(80).url()
-      : null
-
   return (
     <main>
-      <JsonLdScript
-        data={buildJsonLdGraph(
-          generateOrganizationJsonLd({
-            socialLinks:
-              siteSettings?.socialLinks?.filter((l): l is typeof l & { url: string } => !!l.url) ??
-              undefined,
-            locale,
-            ratingValue: siteSettings?.ratingValue,
-            ratingCount: siteSettings?.ratingCount,
-            bestRating: siteSettings?.bestRating,
-            brandName,
-            email: BRAND_EMAIL,
-          }),
-          generateWebSiteJsonLd(locale, brandName),
-        )}
-        scriptKey="graph"
-      />
+      <Suspense fallback={null}>
+        <HomeJsonLd locale={locale} />
+      </Suspense>
 
       <Suspense
         fallback={
@@ -119,8 +89,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       >
         <HeroSection />
       </Suspense>
+
       <div className="relative z-10 space-y-12 bg-background">
-        <TrustStripe stats={stats} />
+        <Suspense fallback={<Skeleton className="h-28 w-full" />}>
+          <TrustStripeBand locale={locale} />
+        </Suspense>
 
         <Suspense
           fallback={
@@ -137,18 +110,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <FavoriteExperiencesSection locale={locale} />
         </Suspense>
 
-        <DestinationsSection />
+        <div className="defer-render">
+          <DestinationsSection />
+        </div>
 
-        <RecommendedByLocalsSection
-          usps={usps}
-          imageUrl={teamImageUrl}
-          imageLqip={siteSettings?.aboutLqip as string | undefined}
-          imageAlt={siteSettings?.aboutImage?.alt}
-        />
+        <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-7xl" />}>
+          <div className="defer-render">
+            <RecommendedByLocalsBand locale={locale} />
+          </div>
+        </Suspense>
 
-        <HowItWorksSection />
+        <div className="defer-render">
+          <HowItWorksSection />
+        </div>
 
-        <TestimonialsSection reviews={reviews} />
+        <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-7xl" />}>
+          <div className="defer-render">
+            <TestimonialsBand />
+          </div>
+        </Suspense>
+
         <Suspense
           fallback={
             <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -161,10 +142,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </section>
           }
         >
-          <TravelGuidesSection locale={locale} />
+          <div className="defer-render">
+            <TravelGuidesSection locale={locale} />
+          </div>
         </Suspense>
 
-        <HomeCta whatsappPhone={siteSettings?.contactPhone} />
+        <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+          <div className="defer-render">
+            <HomeCtaBand locale={locale} />
+          </div>
+        </Suspense>
       </div>
     </main>
   )

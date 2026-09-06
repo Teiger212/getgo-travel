@@ -1,11 +1,17 @@
 "use client"
 
 import { Heart } from "lucide-react"
+import dynamic from "next/dynamic"
 import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import { useShortlist } from "@/hooks/use-shortlist"
 import { cn } from "@/lib/utils"
-import { ShortlistDrawer } from "./shortlist-drawer"
+
+/** Split out of the header bundle — nothing to render until the badge is tapped. */
+const ShortlistDrawer = dynamic(
+  () => import("./shortlist-drawer").then((mod) => mod.ShortlistDrawer),
+  { ssr: false },
+)
 
 interface ShortlistBadgeProps {
   className?: string
@@ -15,6 +21,11 @@ export function ShortlistBadge({ className }: ShortlistBadgeProps) {
   const t = useTranslations("shortlist.badge")
   const { count, hydrated } = useShortlist()
   const [open, setOpen] = useState(false)
+  const [opened, setOpened] = useState(false)
+
+  useEffect(() => {
+    if (open) setOpened(true)
+  }, [open])
 
   // Bump the badge whenever count changes after hydration. Keying on
   // `bumpKey` remounts the badge span so the one-shot animation re-plays.
@@ -63,7 +74,7 @@ export function ShortlistBadge({ className }: ShortlistBadgeProps) {
           </span>
         )}
       </button>
-      <ShortlistDrawer open={open} onOpenChange={setOpen} />
+      {opened && <ShortlistDrawer open={open} onOpenChange={setOpen} />}
     </>
   )
 }

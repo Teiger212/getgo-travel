@@ -1,7 +1,7 @@
 "use client"
 
 import vietnamMapData from "@svg-maps/vietnam"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import Image from "next/image"
 import { useLocale, type useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
@@ -86,7 +86,7 @@ export function DetailView({
   })()
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0 }}
@@ -191,7 +191,7 @@ export function DetailView({
 
           <AnimatePresence>
             {tooltipText && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: shouldReduceMotion ? 0 : 4 }}
@@ -200,7 +200,7 @@ export function DetailView({
                 className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg bg-neutral-900/90 px-3 py-1.5 text-sm font-medium text-white shadow-lg"
               >
                 {tooltipText}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -220,7 +220,7 @@ export function DetailView({
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 

@@ -7,9 +7,7 @@ import { SectionHeader } from "@/components/shared/section-header"
 import { Link } from "@/i18n/navigation"
 import { groupToursByMacroRegion } from "@/lib/macro-regions"
 import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import { HOME_FEATURED_CRUISES_QUERY, HOME_FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
-import type { SanityCruise, SanityTour } from "@/sanity/types"
+import { getCachedHomeFeaturedCruises, getCachedHomeFeaturedTours } from "@/sanity/lib/fetch"
 
 interface FavoriteExperiencesSectionProps {
   locale: string
@@ -25,16 +23,8 @@ interface ExperienceRow {
 
 export async function FavoriteExperiencesSection({ locale }: FavoriteExperiencesSectionProps) {
   const [tours, cruises, tHome, tNav, tc] = await Promise.all([
-    sanityFetch<SanityTour[]>({
-      query: HOME_FEATURED_TOURS_QUERY,
-      params: { language: locale },
-      tags: ["tour"],
-    }),
-    sanityFetch<SanityCruise[]>({
-      query: HOME_FEATURED_CRUISES_QUERY,
-      params: { language: locale },
-      tags: ["cruise"],
-    }),
+    getCachedHomeFeaturedTours(locale),
+    getCachedHomeFeaturedCruises(locale),
     getTranslations("home"),
     getTranslations("nav"),
     getTranslations("common"),
@@ -42,7 +32,6 @@ export async function FavoriteExperiencesSection({ locale }: FavoriteExperiences
 
   const cruiseList = cruises ?? []
   const regionGroups = groupToursByMacroRegion(tours ?? [])
-  console.log("regionGroups", regionGroups)
   if (cruiseList.length === 0 && regionGroups.length === 0) return null
 
   const cardLabels = {

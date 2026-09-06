@@ -1,12 +1,12 @@
 "use client"
 
 import { Menu } from "lucide-react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
 import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
-import { MobileNav } from "@/components/layout/mobile-nav"
 import { SearchTrigger } from "@/components/search/search-trigger"
 import { ShortlistBadge } from "@/components/shortlist/shortlist-badge"
 import { Button } from "@/components/ui/button"
@@ -21,8 +21,24 @@ import { Link, usePathname } from "@/i18n/navigation"
 import { BRAND_NAME } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
+/** Breakpoint above which the burger is hidden and the drawer unreachable (Tailwind `xl`). */
+const MOBILE_NAV_MAX_WIDTH = 1280
+
+/**
+ * The drawer is a Radix sheet plus its motion variants, and it only ever opens
+ * below xl. Splitting it out keeps it off the critical path on desktop, where
+ * it can never be opened at all, and off the first paint on mobile, where it
+ * is mounted during the first idle window instead — early enough that the
+ * closed → open transition still plays when the burger is tapped.
+ */
+const MobileNav = dynamic(
+  () => import("@/components/layout/mobile-nav").then((mod) => mod.MobileNav),
+  { ssr: false },
+)
+
 export function Header({ topBar }: { topBar?: React.ReactNode }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [mobileNavMounted, setMobileNavMounted] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const t = useTranslations("nav")
   const pathname = usePathname()
@@ -32,7 +48,20 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
   const handleMobileNavChange = useCallback((open: boolean) => {
+    if (open) setMobileNavMounted(true)
     setMobileNavOpen(open)
+  }, [])
+
+  useEffect(() => {
+    if (window.innerWidth >= MOBILE_NAV_MAX_WIDTH) return
+
+    const mount = () => setMobileNavMounted(true)
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(mount, { timeout: 2000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(mount, 1000)
+    return () => window.clearTimeout(id)
   }, [])
 
   // Contact strip only shows at the very top of the page; it collapses away as
@@ -121,14 +150,16 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
             variant="ghost"
             size="icon"
             className="size-11 text-foreground xl:hidden"
-            onClick={() => setMobileNavOpen(true)}
+            onClick={() => handleMobileNavChange(true)}
             aria-label={t("openMenu")}
           >
             <Menu className="size-5" />
           </Button>
         </div>
 
-        <MobileNav open={mobileNavOpen} onOpenChange={handleMobileNavChange} />
+        {mobileNavMounted && (
+          <MobileNav open={mobileNavOpen} onOpenChange={handleMobileNavChange} />
+        )}
       </div>
     </header>
   )
