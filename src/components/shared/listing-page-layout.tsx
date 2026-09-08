@@ -90,9 +90,10 @@ export function ListingPageLayout({
                 // candidate there buys nothing but bytes on the connection that
                 // can least afford them.
                 sizes="(max-width: 1023px) 50vw, 100vw"
-                // The banner is read through a gradient wash, never at full
-                // contrast, so it does not need the default quality.
-                quality={65}
+                // Below `lg` the wash hides the photograph, but on `lg` and up
+                // the right ~37.5% of the band is clear glass — the banner is
+                // read at full contrast there, so it needs the sharp quality.
+                quality={100}
                 {...(typeof bannerImage === "string" ? {} : { placeholder: "blur" as const })}
                 className="object-cover"
                 style={{ objectPosition: bannerImagePosition ?? "center" }}
