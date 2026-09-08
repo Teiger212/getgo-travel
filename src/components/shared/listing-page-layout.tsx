@@ -1,5 +1,5 @@
 import Image, { type StaticImageData } from "next/image"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import type { BreadcrumbEntry } from "@/components/layout/breadcrumbs"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
@@ -68,6 +68,33 @@ export function ListingPageLayout({
 }: ListingPageLayoutProps) {
   const containerClass = cn("mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", containerClassName)
 
+  // The parchment wash is anchored to the copy column rather than to viewport
+  // percentages: `max-w-7xl` is centred, so on wide screens everything left of
+  // the container is gutter carrying no text, and that strip can stay clear
+  // photograph. The stops read the same theme tokens the layout does
+  // (`--container-7xl` for the container, `--container-xl` for the copy
+  // measure) — hard-coded pixel equivalents drift the moment either is retuned,
+  // and `body` carries a `zoom`, so only token-relative lengths survive it.
+  const gutter = "max(0px, (100% - var(--container-7xl)) / 2)"
+  const copyEnd = `calc(${gutter} + 32px + var(--container-xl))`
+  const bannerWash = [
+    "color-mix(in oklab, var(--background) 42%, transparent) 0px",
+    `color-mix(in oklab, var(--background) 80%, transparent) calc(${gutter} + 16px)`,
+    `color-mix(in oklab, var(--background) 80%, transparent) calc(${copyEnd} + 24px)`,
+    `color-mix(in oklab, var(--background) 34%, transparent) calc(${copyEnd} + 108px)`,
+    `transparent calc(${copyEnd} + 192px)`,
+  ].join(", ")
+
+  // 80% parchment leaves the karst reading through behind the copy, which costs
+  // contrast the default text tokens cannot absorb — measured, `muted-foreground`
+  // only reaches 4.94:1 on *bare* parchment. Darkening the two tokens for the
+  // photo band buys the headroom, and every descendant (breadcrumbs, eyebrow,
+  // description, the header link) inherits it without prop drilling.
+  const bannerCopyTokens = {
+    "--muted-foreground": "oklch(0.40 0.025 256)",
+    "--primary": "oklch(0.45 0.175 27)",
+  } as CSSProperties
+
   if (banded) {
     return (
       <main className={cn("pb-6 sm:pb-9", className)}>
@@ -77,6 +104,7 @@ export function ListingPageLayout({
             bannerImage ? "bg-background" : "border-b border-border/60 bg-[#f5f0e8]",
             bannerImage && "lg:min-h-[540px]",
           )}
+          style={bannerImage ? bannerCopyTokens : undefined}
         >
           {bannerImage && (
             <div aria-hidden className="absolute inset-0 -z-10">
@@ -98,11 +126,15 @@ export function ListingPageLayout({
                 className="object-cover"
                 style={{ objectPosition: bannerImagePosition ?? "center" }}
               />
-              {/* Parchment wash across four vertical quarters: the first quarter
-                  stays solid under the copy, the second and the first half of the
-                  third fade out, and the rest is clear photograph. */}
+              {/* Parchment wash. It never goes fully opaque: the far-left gutter
+                  sits at 42% so the photograph is present from the very edge, the
+                  copy column rides on 80%, and past the copy it clears in ~170px
+                  instead of smearing across a third of the screen. */}
               <div className="absolute inset-0 bg-background/92 lg:hidden" />
-              <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,var(--background)_0%,var(--background)_25%,color-mix(in_oklab,var(--background)_88%,transparent)_38%,color-mix(in_oklab,var(--background)_62%,transparent)_50%,color-mix(in_oklab,var(--background)_28%,transparent)_57%,transparent_62.5%)] lg:block" />
+              <div
+                className="absolute inset-0 hidden lg:block"
+                style={{ backgroundImage: `linear-gradient(to right, ${bannerWash})` }}
+              />
               {/* Bottom fade dissolves the banner into the listing background so
                   there is no hard seam where the photograph stops. */}
               <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background via-background/60 to-transparent lg:h-36" />

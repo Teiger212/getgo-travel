@@ -35,10 +35,11 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    // Next 16 only serves qualities declared here. 65 is for photographs that
-    // sit under a heavy wash (the listing banners) where the detail is masked
-    // anyway; 80 is for hero art that is read directly.
-    qualities: [65, 75, 80],
+    // Next 16 only serves qualities declared here — an undeclared value 400s and
+    // the image disappears. 65 is for photographs under a heavy wash, 80 for hero
+    // art read directly, 100 for the listing banners, whose left half is now only
+    // 80% washed so the photograph is read at close to full contrast.
+    qualities: [65, 75, 80, 100],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
       // YouTube poster stills for the facade embed (src/components/shared/youtube-embed.tsx).
