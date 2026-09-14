@@ -5,6 +5,8 @@ import { Calendar as CalendarIcon, Minus, Plus } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useLocale } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
+import { EnquiryCta } from "@/components/product/v2/enquiry-cta"
+import { useEnquiry } from "@/components/product/v2/enquiry-dialog"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import {
@@ -55,12 +57,14 @@ export function StickyMobileCTA({
   pickerLabels,
 }: StickyMobileCTAProps) {
   const [visible, setVisible] = useState(false)
+  const enquiry = useEnquiry()
   const locale = useLocale()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const router = useRouter()
 
   const checkinParam = searchParams.get("checkin") ?? ""
+  const cabinParam = searchParams.get("cabin") ?? ""
   const guestsParam = searchParams.get("guests")
   const guests = guestsParam ? Number(guestsParam) : 2
   const checkIn = checkinParam ? new Date(checkinParam) : undefined
@@ -107,6 +111,40 @@ export function StickyMobileCTA({
   if (!visible) return null
 
   const href = buildHref()
+
+  // With the enquiry dialog mounted the picker sheet is redundant — the dialog
+  // asks for dates and party size itself, so making the traveler configure
+  // twice is pure friction.
+  if (enquiry) {
+    return (
+      <div className="fixed right-0 bottom-0 left-0 z-40 flex min-h-16 items-center justify-between gap-3 border-t bg-background px-4 pb-safe lg:hidden">
+        {price > 0 ? (
+          <div className="min-w-0">
+            <span className="text-sm font-medium text-muted-foreground">{pricePrefix} </span>
+            <span className="text-xl font-semibold">${price}</span>
+            <span className="text-sm text-muted-foreground"> {priceNote}</span>
+          </div>
+        ) : priceOnRequest ? (
+          <span className="min-w-0 text-sm font-semibold text-foreground">{priceOnRequest}</span>
+        ) : (
+          <span />
+        )}
+        <EnquiryCta
+          label={ctaLabel}
+          surface="sticky_mobile_cta"
+          inquiryType={inquiryType}
+          product={product}
+          prefill={{
+            option: cabinParam || undefined,
+            departureDate: checkinParam || undefined,
+            adults: guests,
+          }}
+          fallbackHref={href}
+          buttonProps={{ className: "h-11 shrink-0 px-5 text-sm font-bold" }}
+        />
+      </div>
+    )
+  }
 
   if (!showPickers || !pickerLabels) {
     return (

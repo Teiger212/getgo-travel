@@ -336,3 +336,28 @@ export function generateFaqPageJsonLd(input: {
     })),
   }
 }
+
+/**
+ * `ContactPage` node for /contact. The organization's own `TravelAgency` node
+ * already carries the postal address, phone and hours, so this one points at it
+ * by `@id` rather than repeating them — a second copy is what makes the two
+ * drift apart.
+ */
+export function generateContactPageJsonLd(options: {
+  url: string
+  name: string
+  description: string
+  locale: string
+}) {
+  return {
+    "@type": "ContactPage",
+    "@id": `${options.url}#contactpage`,
+    url: options.url,
+    name: options.name,
+    description: options.description,
+    inLanguage: LOCALE_TO_BCP47[options.locale] ?? "en-US",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    about: { "@id": `${BASE_URL}/#organization` },
+    mainEntity: { "@id": `${BASE_URL}/#organization` },
+  }
+}
