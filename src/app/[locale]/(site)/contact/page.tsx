@@ -1,25 +1,34 @@
-import { SiMessenger, SiWhatsapp, SiZalo } from "@icons-pack/react-simple-icons"
-import { Clock, Mail, MapPin, ShieldCheck } from "lucide-react"
+import { ArrowRight, Compass, Sparkles } from "lucide-react"
 import type { Metadata } from "next"
 import dynamic from "next/dynamic"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { LocalBusinessJsonLd } from "next-seo"
+import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { ListingPageLayout } from "@/components/shared/listing-page-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { QuickContactStrip } from "@/components/contact/quick-contact-strip"
+import { TrustRail } from "@/components/contact/trust-rail"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Link } from "@/i18n/navigation"
 import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
+import {
+  buildJsonLdGraph,
+  generateContactPageJsonLd,
+  generateOrganizationJsonLd,
+} from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
 
-// Code-split the contact form's zod + react-hook-form + resolvers bundle into
-// its own chunk so it does not get rolled into the route's main client chunk.
-const ContactForm = dynamic(() =>
-  import("@/app/[locale]/(site)/contact/contact-form").then((m) => ({ default: m.ContactForm })),
+// Code-split the form's zod + react-hook-form + resolver bundle into its own
+// chunk so it does not get rolled into the route's main client chunk.
+const TripEnquiryForm = dynamic(() =>
+  import("@/components/contact/trip-enquiry-form").then((m) => ({ default: m.TripEnquiryForm })),
 )
+
+const DEFAULT_OFFICE_ADDRESS = "17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội"
+const DEFAULT_PHONE = "+84 862 522 029"
 
 export async function generateMetadata({
   params,
@@ -29,9 +38,8 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
-  const brandName = BRAND_NAME
   const title = t("contactTitle")
-  const description = t("contactDescription", { brandName })
+  const description = t("contactDescription", { brandName: BRAND_NAME })
   const canonical = buildCanonicalUrl("/contact", locale)
   return {
     title,
@@ -44,7 +52,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: brandName,
+      siteName: BRAND_NAME,
       locale: toBcp47(locale),
       type: "website",
       images: [
@@ -64,205 +72,165 @@ export async function generateMetadata({
   }
 }
 
-function buildContactDetails(settings: SanitySiteSettings | null, t: (key: string) => string) {
-  return [
-    {
-      icon: MapPin,
-      label: t("officeLabel"),
-      value: settings?.officeAddress || "17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội",
-    },
-    {
-      icon: Clock,
-      label: t("operatingHoursLabel"),
-      value:
-        settings?.operatingHours || "Monday - Sunday, 7:00 AM - 10:00 PM (Vietnam Time, GMT+7)",
-    },
-  ]
-}
-
-const CHANNEL_ICONS = [
-  { Icon: Mail, labelKey: "channelEmail" },
-  { Icon: SiMessenger, labelKey: "channelMessenger" },
-  { Icon: SiWhatsapp, labelKey: "channelWhatsApp" },
-  { Icon: SiZalo, labelKey: "channelZalo" },
-] as const
-
-function ContactFormSkeleton() {
+function FormSkeleton() {
   return (
-    <div className="space-y-6">
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-20" />
-          <Skeleton className="h-10 w-full" />
-        </div>
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-16" />
-          <Skeleton className="h-10 w-full" />
-        </div>
+    <div className="space-y-5 px-5 py-6 sm:px-8">
+      <Skeleton className="h-6 w-40" />
+      <Skeleton className="h-12 w-full" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-12 w-full" />
       </div>
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-32" />
-        <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-12 w-full" />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Skeleton className="h-[72px] w-full" />
+        <Skeleton className="h-[72px] w-full" />
       </div>
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-20" />
-        <Skeleton className="h-32 w-full" />
-      </div>
-      <Skeleton className="h-11 w-36" />
+      <Skeleton className="h-13 w-full" />
     </div>
   )
 }
 
-export const revalidate = 86400 // 24 hours — contact info from Sanity, no request-time deps
+export const revalidate = 86400 // 24 hours — contact details come from Sanity, no request-time deps
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt, settings] = await Promise.all([
+  const [t, nt, mt, settings] = await Promise.all([
     getTranslations("contact"),
     getTranslations("nav"),
+    getTranslations("metadata"),
     sanityFetch<SanitySiteSettings | null>({
       query: SITE_SETTINGS_QUERY,
       params: { language: locale },
       tags: ["siteSettings"],
     }),
   ])
-  const brandName = BRAND_NAME
 
-  const contactDetails = buildContactDetails(settings, t)
   const email = settings?.contactEmail || BRAND_EMAIL
-  const phone = settings?.contactPhone || "+84 862 522 029"
-  const phoneDigits = phone.replace(/[^0-9]/g, "")
-  const channelHrefs: Record<string, string> = {
-    channelEmail: `mailto:${email}`,
-    channelMessenger: `https://m.me/getgotravel`,
-    channelWhatsApp: `https://wa.me/${phoneDigits}`,
-    channelZalo: `https://zalo.me/${phoneDigits}`,
-  }
-
-  const ChannelSection = (
-    <div className="rounded-xl bg-primary/[0.04] p-5">
-      <p className="text-sm font-semibold tracking-tight text-foreground">{t("preferToChat")}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
-      <div className="mt-4 grid grid-cols-4 gap-3 [&_svg]:size-6 lg:[&_svg]:size-5">
-        {CHANNEL_ICONS.map(({ Icon, labelKey }) => (
-          <a
-            key={labelKey}
-            href={channelHrefs[labelKey]}
-            className="group flex flex-col items-center gap-1.5"
-          >
-            <span className="flex size-14 items-center justify-center rounded-xl bg-white text-primary shadow-sm ring-1 ring-black/[0.04] transition-all group-hover:-translate-y-0.5 group-hover:shadow-md lg:size-12">
-              <Icon />
-            </span>
-            <span className="text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-              {t(labelKey)}
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-  )
-
-  const aggregateRatingProp =
-    settings?.ratingValue && settings?.ratingCount
-      ? {
-          aggregateRating: {
-            ratingValue: settings.ratingValue,
-            ratingCount: settings.ratingCount,
-            bestRating: settings.bestRating ?? 5,
-          },
-        }
-      : {}
+  const phone = settings?.contactPhone || DEFAULT_PHONE
+  const officeAddress = settings?.officeAddress || DEFAULT_OFFICE_ADDRESS
+  const operatingHours = settings?.operatingHours || t("quick.hoursValue")
+  const canonical = buildCanonicalUrl("/contact", locale)
 
   return (
-    <>
-      <LocalBusinessJsonLd
-        type="TravelAgency"
-        name={brandName}
-        url={BASE_URL}
-        email={settings?.contactEmail || BRAND_EMAIL}
-        telephone={settings?.contactPhone || "+84-862-522-029"}
-        address={{
-          streetAddress: "17D P. Hàng Da",
-          addressLocality: "Hàng Bông, Hoàn Kiếm, Hà Nội",
-          addressCountry: "VN",
-        }}
-        geo={{ latitude: 21.0303917, longitude: 105.84669 }}
-        openingHoursSpecification={{
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          opens: "08:00",
-          closes: "22:00",
-        }}
-        priceRange="$$"
-        {...aggregateRatingProp}
+    <main className="bg-secondary/60 pb-14">
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateOrganizationJsonLd({
+            socialLinks:
+              settings?.socialLinks?.filter((l): l is typeof l & { url: string } => !!l.url) ??
+              undefined,
+            locale,
+            ratingValue: settings?.ratingValue,
+            ratingCount: settings?.ratingCount,
+            bestRating: settings?.bestRating,
+            brandName: BRAND_NAME,
+            email,
+          }),
+          generateContactPageJsonLd({
+            url: canonical,
+            name: mt("contactTitle"),
+            description: mt("contactDescription", { brandName: BRAND_NAME }),
+            locale,
+          }),
+        )}
+        scriptKey="contact-graph"
       />
-      <ListingPageLayout
-        title={t("pageTitle")}
-        description={t("pageDescription")}
-        breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
-        locale={locale}
-      >
-        <div className="mb-8 mt-8 block lg:hidden">{ChannelSection}</div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-14">
-          <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
-            <Card id="contact-form-card" className="scroll-mt-24">
-              <CardHeader>
-                <CardTitle>{t("sendUsAMessage")}</CardTitle>
-                <CardDescription>{t("sendUsAMessageDescription")}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Suspense fallback={<ContactFormSkeleton />}>
-                  <ContactForm />
-                </Suspense>
-                <div className="mt-4 flex flex-col gap-2 text-muted-foreground">
-                  <p className="text-xs font-medium text-foreground/70">{t("replyPromise")}</p>
-                  <div className="flex items-start gap-2">
-                    <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
-                    <p className="text-xs">{t("privacyNote")}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </FadeIn>
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8 lg:pt-6">
+        <Breadcrumbs
+          items={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
+          locale={locale}
+        />
 
-          <FadeIn direction="left" delay={0.2} className="flex flex-col gap-6">
-            <div className="hidden lg:block">{ChannelSection}</div>
+        <FadeIn eager direction="up" className="mx-auto max-w-2xl pt-6 text-center lg:pt-8">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-primary-strong">
+            <Sparkles className="size-3.5" aria-hidden />
+            {t("eyebrow")}
+          </p>
+          <h1 className="mt-4 font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-4xl">
+            {t("pageTitle")}
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+            {t("pageDescription")}
+          </p>
+        </FadeIn>
 
-            <div className="space-y-4">
-              {contactDetails.map((item) => (
-                <div key={item.label} className="flex min-h-11 items-start gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <item.icon className="size-5 text-primary" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground">{item.label}</p>
-                    <p className="text-sm text-muted-foreground">{item.value}</p>
-                  </div>
-                </div>
-              ))}
+        {/* Deflection sits above the form on purpose: travelers still dreaming
+            get sent to the catalogue instead of into the enquiry queue. */}
+        <div className="mt-7 flex flex-col gap-4 rounded-2xl border border-border/60 bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span
+              aria-hidden
+              className="flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-warm-sand text-golden-hour"
+            >
+              <Compass className="size-4" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-foreground">{t("deflectionTitle")}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">{t("deflectionBody")}</p>
             </div>
-
-            <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-muted lg:aspect-[4/3]">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <MapPin className="size-5 animate-pulse text-muted-foreground" />
-              </div>
-              <iframe
-                className="relative z-10"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.0!2d105.84669!3d21.0303917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7005210d8d%3A0xe30bde839e680fd!2sGETGO+TRAVEL!5e0!3m2!1sen!2svn!4v1"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={`${brandName} Office — 17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội`}
-              />
-            </div>
-          </FadeIn>
+          </div>
+          <Link
+            href="/tours"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-shadow hover:shadow-md motion-reduce:transition-none"
+          >
+            {t("deflectionCta")}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
-      </ListingPageLayout>
-    </>
+
+        <div className="mt-4">
+          <QuickContactStrip
+            timezoneLabel={t("quick.timezoneLabel")}
+            timezoneValue={t("quick.timezoneValue")}
+            hoursLabel={t("quick.hoursLabel")}
+            hoursValue={operatingHours}
+            hotlineLabel={t("quick.hotlineLabel")}
+            phone={phone}
+            emailLabel={t("quick.emailLabel")}
+            email={email}
+          />
+        </div>
+
+        <div className="mt-7 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
+          {/* One card level. Sections inside are hairline-separated bands, never
+              nested cards — and this is the heaviest shadow on the page, so the
+              form reads as the object the page exists for. */}
+          <div
+            id="contact-form-card"
+            className="scroll-mt-24 overflow-hidden rounded-[18px] border border-border/60 bg-card shadow-[0_24px_60px_-24px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.06)]"
+          >
+            <Suspense fallback={<FormSkeleton />}>
+              <TripEnquiryForm />
+            </Suspense>
+          </div>
+
+          <TrustRail
+            teamEyebrow={t("rail.teamEyebrow")}
+            teamTitle={t("rail.teamTitle")}
+            teamBody={t("rail.teamBody")}
+            teamImageAlt={t("rail.teamImageAlt")}
+            handledTitle={t("rail.handledTitle")}
+            handledItems={[
+              t("rail.handledItinerary"),
+              t("rail.handledBookings"),
+              t("rail.handledSupport"),
+            ]}
+            whyEyebrow={t("rail.whyEyebrow")}
+            whyTitle={t("rail.whyTitle", { brandName: BRAND_NAME })}
+            whyBody={t("rail.whyBody")}
+            whyCta={t("rail.whyCta")}
+            officeTitle={t("rail.officeTitle")}
+            officeCityLabel={t("rail.officeCityLabel")}
+            officeAddress={officeAddress}
+            hoursLabel={t("quick.hoursLabel")}
+            hoursValue={operatingHours}
+          />
+        </div>
+      </div>
+    </main>
   )
 }

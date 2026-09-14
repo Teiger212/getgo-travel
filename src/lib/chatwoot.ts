@@ -3,6 +3,12 @@ import { randomUUID } from "node:crypto"
 const TRANSIENT_RETRY_STATUSES = new Set([408, 409, 425, 429, 500, 502, 503, 504])
 const MAX_ATTEMPTS = 3
 
+/** Extensible key/value answer carried through to the inbox verbatim. */
+export interface ChatwootAnswer {
+  key: string
+  value: string
+}
+
 export interface ChatwootSubmission {
   name: string
   email: string
@@ -10,6 +16,11 @@ export interface ChatwootSubmission {
   phone?: string
   travelDates?: string
   groupSize?: string
+  tripDuration?: string
+  travelStyle?: string
+  bookingIntent?: string
+  occasion?: string
+  destinations?: string
   product?: string
   type?: string
   cabin?: string
@@ -24,6 +35,12 @@ export interface ChatwootSubmission {
   fbclid?: string
   landingPath?: string
   referrer?: string
+  /**
+   * Form answers that have no dedicated field. Keys land in the contact's
+   * custom attributes as `answer_<key>` so a new question needs no change
+   * here, in the webhook, or in n8n.
+   */
+  answers?: ChatwootAnswer[]
 }
 
 export type ChatwootResult =
@@ -135,6 +152,11 @@ function buildAdditionalAttributes(data: ChatwootSubmission): Record<string, str
     checkin: data.checkin,
     travel_dates: data.travelDates,
     group_size: data.groupSize,
+    trip_duration: data.tripDuration,
+    travel_style: data.travelStyle,
+    booking_intent: data.bookingIntent,
+    occasion: data.occasion,
+    destinations: data.destinations,
     utm_source: data.utmSource,
     utm_medium: data.utmMedium,
     utm_campaign: data.utmCampaign,
@@ -147,7 +169,19 @@ function buildAdditionalAttributes(data: ChatwootSubmission): Record<string, str
   })) {
     if (v?.trim()) attrs[k] = v.trim()
   }
+  // Namespaced so a form answer can never shadow a first-class attribute.
+  for (const answer of data.answers ?? []) {
+    const key = answer.key.trim()
+    const value = answer.value.trim()
+    if (key && value) attrs[`answer_${key}`] = value
+  }
   return attrs
+}
+
+/** `product_option` -> `Product option`, so the inbox reads as prose. */
+function humanizeAnswerKey(key: string): string {
+  const words = key.trim().replace(/_/g, " ")
+  return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
 function buildMessageContent(data: ChatwootSubmission): string {
@@ -156,11 +190,20 @@ function buildMessageContent(data: ChatwootSubmission): string {
   if (data.phone?.trim()) supplemental.push(`Phone: ${data.phone.trim()}`)
   if (data.travelDates?.trim()) supplemental.push(`Travel dates: ${data.travelDates.trim()}`)
   if (data.groupSize?.trim()) supplemental.push(`Group size: ${data.groupSize.trim()}`)
+  if (data.tripDuration?.trim()) supplemental.push(`Trip length: ${data.tripDuration.trim()}`)
+  if (data.travelStyle?.trim()) supplemental.push(`Travel style: ${data.travelStyle.trim()}`)
+  if (data.bookingIntent?.trim()) supplemental.push(`Booking intent: ${data.bookingIntent.trim()}`)
+  if (data.occasion?.trim()) supplemental.push(`Occasion: ${data.occasion.trim()}`)
+  if (data.destinations?.trim()) supplemental.push(`Destinations: ${data.destinations.trim()}`)
   if (data.product?.trim()) supplemental.push(`Product: ${data.product.trim()}`)
   if (data.type?.trim()) supplemental.push(`Inquiry type: ${data.type.trim()}`)
   if (data.cabin?.trim()) supplemental.push(`Cabin: ${data.cabin.trim()}`)
   if (data.guests?.trim()) supplemental.push(`Guests: ${data.guests.trim()}`)
   if (data.checkin?.trim()) supplemental.push(`Check-in: ${data.checkin.trim()}`)
+  for (const answer of data.answers ?? []) {
+    if (answer.value.trim())
+      supplemental.push(`${humanizeAnswerKey(answer.key)}: ${answer.value.trim()}`)
+  }
   if (supplemental.length > 0) {
     lines.push("", "---", ...supplemental)
   }

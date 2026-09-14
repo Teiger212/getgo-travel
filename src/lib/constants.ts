@@ -6,6 +6,14 @@ export const BRAND_TAGLINE = "Go wherever you dream, we'll make it happen"
 /** Header lockup variant — sized to sit flush under the wordmark. */
 export const BRAND_TAGLINE_SHORT = "Go wherever you dream"
 
+/**
+ * International tour-operator licence number, printed under the enquiry CTA as
+ * proof. Empty until the real number is on hand — the trust line is omitted
+ * rather than filled with a placeholder, because a wrong licence number is
+ * worse than none.
+ */
+export const TOUR_OPERATOR_LICENCE = ""
+
 /** YouTube id of the destination film embedded on /about. */
 export const ABOUT_VIDEO_ID = "7EUzRAzWkkw"
 

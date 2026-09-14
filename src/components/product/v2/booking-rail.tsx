@@ -1,11 +1,20 @@
 "use client"
 
 import { format } from "date-fns"
-import { Calendar as CalendarIcon, ChevronDown, Minus, Plus, ShieldCheck } from "lucide-react"
+import {
+  Calendar as CalendarIcon,
+  ChevronDown,
+  FileCheck2,
+  Lock,
+  Minus,
+  Plus,
+  ShieldCheck,
+  TriangleAlert,
+} from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { type ReactNode, useState } from "react"
-import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
+import { EnquiryCta } from "@/components/product/v2/enquiry-cta"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -36,6 +45,14 @@ export type BookingRailLabels = {
   /** Sub-line under `priceOnRequest`. */
   priceOnRequestNote?: string
   footnote: string
+  /** Heading of the caveat block. Omit to fall back to `footnote` alone. */
+  noticeHeading?: string
+  /** Caveat bullets — what the estimate is and is not. */
+  noticeItems?: string[]
+  /** De-risks the click: nothing is booked or charged from this page. */
+  trustNoCharge?: string
+  /** Tour-operator licence line. Omitted until a real number is configured. */
+  trustLicence?: string
   policyHeading: string
   policyBody: string
 }
@@ -265,28 +282,72 @@ export function BookingRail({
           </div>
         ) : null}
 
-        {/* 5 — CTA block: amber note, then Book now + square wishlist */}
+        {/* 5 — CTA block. The sequence is the design: show a price, let them
+            move it, say plainly what it is not, then put a person next to the
+            caveat and de-risk the click. */}
         <div className="space-y-3 px-5 py-4">
-          <p className="border-l-[3px] border-golden-hour bg-warm-sand px-3 py-2.5 text-xs leading-relaxed text-ink">
-            {labels.footnote}
-          </p>
+          {labels.noticeItems && labels.noticeItems.length > 0 ? (
+            <div className="border-l-[3px] border-golden-hour bg-warm-sand px-3 py-2.5 text-ink">
+              {labels.noticeHeading ? (
+                <p className="flex items-center gap-1.5 text-xs font-bold">
+                  <TriangleAlert className="size-3.5 shrink-0 text-golden-hour" aria-hidden />
+                  {labels.noticeHeading}
+                </p>
+              ) : null}
+              <ul className="mt-1.5 space-y-1 text-xs leading-relaxed">
+                {labels.noticeItems.map((item) => (
+                  <li key={item} className="flex gap-1.5">
+                    <span aria-hidden className="select-none">
+                      &middot;
+                    </span>
+                    <span className="min-w-0">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="border-l-[3px] border-golden-hour bg-warm-sand px-3 py-2.5 text-xs leading-relaxed text-ink">
+              {labels.footnote}
+            </p>
+          )}
           <div className="flex items-center gap-2">
-            <ContactCtaButton
-              href={ctaQuery ? `${ctaHref}${ctaSep}${ctaQuery}` : ctaHref}
+            <EnquiryCta
               label={labels.ctaLabel}
               surface={surface}
               inquiryType={inquiryType}
               product={product}
-              cabin={cabinParam || undefined}
-              guests={guestsParam ?? undefined}
-              checkin={checkinParam || undefined}
+              prefill={{
+                option: cabinParam || undefined,
+                departureDate: checkinParam || undefined,
+                adults: guests,
+              }}
+              fallbackHref={ctaQuery ? `${ctaHref}${ctaSep}${ctaQuery}` : ctaHref}
               buttonProps={{ className: "h-12 flex-1 text-sm font-bold" }}
             />
             {wishlist}
           </div>
         </div>
 
-        {/* 6 — CANCELLATION POLICY */}
+        {/* 6 — TRUST. Proof, not scam framing: what cannot happen here, and
+            the registration we actually hold. */}
+        {labels.trustNoCharge || labels.trustLicence ? (
+          <ul className="space-y-1.5 border-t bg-secondary/50 px-5 py-3.5">
+            {labels.trustNoCharge ? (
+              <li className="flex items-start gap-2 text-[11px] leading-relaxed text-muted-foreground">
+                <Lock className="mt-px size-3.5 shrink-0" aria-hidden />
+                {labels.trustNoCharge}
+              </li>
+            ) : null}
+            {labels.trustLicence ? (
+              <li className="flex items-start gap-2 text-[11px] leading-relaxed text-muted-foreground">
+                <FileCheck2 className="mt-px size-3.5 shrink-0" aria-hidden />
+                {labels.trustLicence}
+              </li>
+            ) : null}
+          </ul>
+        ) : null}
+
+        {/* 7 — CANCELLATION POLICY */}
         <div className="border-t px-5 py-3.5">
           <button
             type="button"

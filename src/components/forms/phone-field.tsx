@@ -23,9 +23,24 @@ interface PhoneFieldProps {
   onChange: (next: string) => void
   onBlur?: () => void
   hasError?: boolean
+  /** Id of the error/hint element to announce with the number input. */
+  describedBy?: string
+  /**
+   * Height for both the country trigger and the number input. Defaults to the
+   * 40px sidebar size; pass `h-12` where DESIGN.md's 44px touch floor applies.
+   */
+  heightClass?: string
 }
 
-export function PhoneField({ id, value, onChange, onBlur, hasError }: PhoneFieldProps) {
+export function PhoneField({
+  id,
+  value,
+  onChange,
+  onBlur,
+  hasError,
+  describedBy,
+  heightClass = "h-10",
+}: PhoneFieldProps) {
   const initial = splitE164(value)
   const [countryIso, setCountryIso] = useState(initial.country.iso)
   const [local, setLocal] = useState(initial.local)
@@ -66,7 +81,8 @@ export function PhoneField({ id, value, onChange, onBlur, hasError }: PhoneField
             aria-haspopup="listbox"
             onBlur={onBlur}
             className={cn(
-              "flex h-10 items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary",
+              "flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 text-sm focus:ring-2 focus:ring-primary focus:outline-none",
+              heightClass,
               hasError && "border-destructive",
             )}
           >
@@ -122,7 +138,8 @@ export function PhoneField({ id, value, onChange, onBlur, hasError }: PhoneField
         }}
         onBlur={onBlur}
         aria-invalid={hasError ? "true" : undefined}
-        className="flex-1"
+        aria-describedby={describedBy}
+        className={cn("flex-1", heightClass)}
       />
     </div>
   )
