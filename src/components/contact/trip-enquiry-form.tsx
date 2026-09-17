@@ -55,7 +55,7 @@ import {
 import { cn } from "@/lib/utils"
 
 /**
- * Canonical English labels written into the Chatwoot message body. The visitor
+ * Canonical English labels written into the enquiry email body. The visitor
  * sees their own locale; the team reading the inbox always sees one wording.
  */
 const DURATION_WIRE_LABEL = {

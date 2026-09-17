@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 const mocks = vi.hoisted(() => ({
   isSpamSubmission: vi.fn(),
   verifyEmail: vi.fn(),
-  submitContactToChatwoot: vi.fn(),
+  submitContactEnquiryByEmail: vi.fn(),
   cancelNurtureByEmail: vi.fn(),
 }))
 
@@ -15,8 +15,8 @@ vi.mock("@/lib/contact-inquiry", () => ({
   isSpamSubmission: mocks.isSpamSubmission,
 }))
 
-vi.mock("@/lib/chatwoot", () => ({
-  submitContactToChatwoot: mocks.submitContactToChatwoot,
+vi.mock("@/lib/contact-email", () => ({
+  submitContactEnquiryByEmail: mocks.submitContactEnquiryByEmail,
 }))
 
 vi.mock("@/lib/shortlist/email-skip-check", () => ({
@@ -42,12 +42,12 @@ describe("sendContactEmail", () => {
 
     mocks.isSpamSubmission.mockReset()
     mocks.verifyEmail.mockReset()
-    mocks.submitContactToChatwoot.mockReset()
+    mocks.submitContactEnquiryByEmail.mockReset()
     mocks.cancelNurtureByEmail.mockReset()
     mocks.cancelNurtureByEmail.mockResolvedValue({ cancelled: 0 })
   })
 
-  it("returns a non-delivered success for spam submissions and does not hit Chatwoot", async () => {
+  it("returns a non-delivered success for spam submissions and does not send an email", async () => {
     mocks.isSpamSubmission.mockReturnValue(true)
 
     const result = await sendContactEmail(VALID_INPUT)
@@ -58,7 +58,7 @@ describe("sendContactEmail", () => {
       ignoredAsSpam: true,
       qualifiedLead: false,
     })
-    expect(mocks.submitContactToChatwoot).not.toHaveBeenCalled()
+    expect(mocks.submitContactEnquiryByEmail).not.toHaveBeenCalled()
   })
 
   it("rejects disposable or invalid-MX email before delivery", async () => {
@@ -68,13 +68,13 @@ describe("sendContactEmail", () => {
     const result = await sendContactEmail(VALID_INPUT)
 
     expect(result).toEqual({ success: false, error: "invalid_email" })
-    expect(mocks.submitContactToChatwoot).not.toHaveBeenCalled()
+    expect(mocks.submitContactEnquiryByEmail).not.toHaveBeenCalled()
   })
 
-  it("fires the delivered/qualified result only after Chatwoot accepts the inquiry", async () => {
+  it("fires the delivered/qualified result only after the enquiry email is accepted", async () => {
     mocks.isSpamSubmission.mockReturnValue(false)
     mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
-    mocks.submitContactToChatwoot.mockResolvedValue({ ok: true, conversationId: 42 })
+    mocks.submitContactEnquiryByEmail.mockResolvedValue({ ok: true, messageId: "msg_42" })
 
     const result = await sendContactEmail({
       ...VALID_INPUT,
@@ -87,8 +87,8 @@ describe("sendContactEmail", () => {
       delivered: true,
       qualifiedLead: true,
     })
-    expect(mocks.submitContactToChatwoot).toHaveBeenCalledTimes(1)
-    expect(mocks.submitContactToChatwoot).toHaveBeenCalledWith(
+    expect(mocks.submitContactEnquiryByEmail).toHaveBeenCalledTimes(1)
+    expect(mocks.submitContactEnquiryByEmail).toHaveBeenCalledWith(
       expect.objectContaining({
         name: VALID_INPUT.name,
         email: VALID_INPUT.email,
@@ -99,20 +99,20 @@ describe("sendContactEmail", () => {
     )
   })
 
-  it("returns delivery_failed when Chatwoot rejects the inquiry", async () => {
+  it("returns delivery_failed when the enquiry email fails to send", async () => {
     mocks.isSpamSubmission.mockReturnValue(false)
     mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
-    mocks.submitContactToChatwoot.mockResolvedValue({ ok: false, reason: "delivery_failed" })
+    mocks.submitContactEnquiryByEmail.mockResolvedValue({ ok: false, reason: "delivery_failed" })
 
     const result = await sendContactEmail(VALID_INPUT)
 
     expect(result).toEqual({ success: false, error: "delivery_failed" })
   })
 
-  it("returns delivery_failed when Chatwoot config is missing", async () => {
+  it("returns delivery_failed when the email config is missing", async () => {
     mocks.isSpamSubmission.mockReturnValue(false)
     mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
-    mocks.submitContactToChatwoot.mockResolvedValue({ ok: false, reason: "missing_config" })
+    mocks.submitContactEnquiryByEmail.mockResolvedValue({ ok: false, reason: "missing_config" })
 
     const result = await sendContactEmail(VALID_INPUT)
 
@@ -122,7 +122,7 @@ describe("sendContactEmail", () => {
   it("fires cancelNurtureByEmail after successful delivery (fire-and-forget)", async () => {
     mocks.isSpamSubmission.mockReturnValue(false)
     mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
-    mocks.submitContactToChatwoot.mockResolvedValue({ ok: true, conversationId: 42 })
+    mocks.submitContactEnquiryByEmail.mockResolvedValue({ ok: true, messageId: "msg_42" })
 
     await sendContactEmail(VALID_INPUT)
 
@@ -132,7 +132,7 @@ describe("sendContactEmail", () => {
   it("does not call cancelNurtureByEmail on delivery failure", async () => {
     mocks.isSpamSubmission.mockReturnValue(false)
     mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
-    mocks.submitContactToChatwoot.mockResolvedValue({ ok: false, reason: "delivery_failed" })
+    mocks.submitContactEnquiryByEmail.mockResolvedValue({ ok: false, reason: "delivery_failed" })
 
     await sendContactEmail(VALID_INPUT)
 
@@ -150,7 +150,7 @@ describe("sendContactEmail", () => {
   it("swallows cancelNurtureByEmail failures (never fails the contact response)", async () => {
     mocks.isSpamSubmission.mockReturnValue(false)
     mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
-    mocks.submitContactToChatwoot.mockResolvedValue({ ok: true, conversationId: 42 })
+    mocks.submitContactEnquiryByEmail.mockResolvedValue({ ok: true, messageId: "msg_42" })
     mocks.cancelNurtureByEmail.mockRejectedValueOnce(new Error("sanity down"))
 
     const result = await sendContactEmail(VALID_INPUT)

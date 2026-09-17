@@ -356,7 +356,7 @@ export function EnquiryProvider({
     }
   }
 
-  /** Prose body for the Chatwoot inbox; `answers` carries the structure. */
+  /** Prose body for the team inbox; `answers` carries the structure. */
   function composeMessage(data: ProductEnquiryData): string {
     const lines = [`Enquiry from the ${inquiryType} page for ${product}.`]
     if (data.option?.trim()) lines.push(`Option: ${data.option.trim()}`)

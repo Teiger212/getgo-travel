@@ -230,7 +230,7 @@ describe("getShortlistRecipients", () => {
 
   it("falls back to brand defaults when env is empty", () => {
     const recipients = getShortlistRecipients({} as NodeJS.ProcessEnv)
-    expect(recipients.from).toBe("GetGo Travel <hello@send.getgotravel.com.vn>")
+    expect(recipients.from).toBe("GetGo Travel <hello@mail.getgotravel.com.vn>")
     expect(recipients.replyTo).toBe("hello@getgotravel.com.vn")
   })
 })
