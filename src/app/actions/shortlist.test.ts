@@ -117,7 +117,7 @@ function configureHappyPath() {
   mocks.buildIdempotencyKey.mockReturnValue("idem-key-hex")
   mocks.determineProductType.mockReturnValue("cruise")
   mocks.getShortlistRecipients.mockReturnValue({
-    from: "GetGo Travel <hello@send.getgotravel.com.vn>",
+    from: "GetGo Travel <hello@mail.getgotravel.com.vn>",
     replyTo: "hello@getgotravel.com.vn",
   })
   mocks.getShortlistUnsubscribeUrl.mockReturnValue(

@@ -62,8 +62,8 @@ export type BookingIntent = (typeof BOOKING_INTENTS)[number]
 
 /**
  * Client-side shape for the contact page's trip enquiry form. The wire payload
- * (`contactSchema`) keeps `message` as the single prose field so the Chatwoot
- * handoff and the n8n contract stay unchanged; this schema is what the form
+ * (`contactSchema`) keeps `message` as the single prose field so the enquiry
+ * email body and the n8n contract stay unchanged; this schema is what the form
  * actually validates, and the composed message is derived from it on submit.
  */
 export const tripEnquirySchema = z.object({

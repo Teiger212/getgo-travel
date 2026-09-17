@@ -3,7 +3,7 @@
 import { verifyEmail } from "@emailcheck/email-validator-js"
 import { headers } from "next/headers"
 import { parseAttributionSnapshot } from "@/lib/analytics/attribution"
-import { submitContactToChatwoot } from "@/lib/chatwoot"
+import { submitContactEnquiryByEmail } from "@/lib/contact-email"
 import { isSpamSubmission } from "@/lib/contact-inquiry"
 import { normalizePhone } from "@/lib/phone"
 import { checkRateLimit } from "@/lib/rate-limit"
@@ -64,11 +64,10 @@ export async function sendContactEmail(data: unknown) {
   const lastTouch = parseAttributionSnapshot(parsed.data.attributionLastTouch)
   const touch = lastTouch ?? firstTouch
 
-  // Critical path: file the inquiry into Chatwoot. The contact_created webhook
-  // hands off to n8n which creates/links the Twenty Person and routes agent
-  // replies back to the visitor by email — so a Chatwoot failure here means
-  // the lead drops on the floor.
-  const delivery = await submitContactToChatwoot({
+  // Critical path: email the inquiry to the team inbox. It is the only
+  // delivery channel, so a failure here means the lead drops on the floor —
+  // the traveler gets a retryable error rather than a false confirmation.
+  const delivery = await submitContactEnquiryByEmail({
     name: parsed.data.name,
     email: parsed.data.email,
     message: parsed.data.message,

@@ -68,7 +68,7 @@ export function getShortlistUnsubscribeUrl(personId: string): string {
 }
 
 export function getShortlistRecipients(env: NodeJS.ProcessEnv = process.env): ShortlistRecipients {
-  const fromEmail = env.RESEND_FROM_EMAIL?.trim() || "hello@send.getgotravel.com.vn"
+  const fromEmail = env.RESEND_FROM_EMAIL?.trim() || "hello@mail.getgotravel.com.vn"
   const fromName = env.RESEND_FROM_NAME?.trim() || "GetGo Travel"
   const replyTo = env.CONTACT_TO_EMAIL?.trim() || "hello@getgotravel.com.vn"
   return { from: `${fromName} <${fromEmail}>`, replyTo }
