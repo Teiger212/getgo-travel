@@ -1,7 +1,6 @@
 import { render } from "@react-email/render"
 import { Resend } from "resend"
 import { type ContactEnquiryDetail, ContactEnquiryEmail } from "@/emails/contact-enquiry"
-import { readEnv } from "@/lib/runtime-env"
 
 const TRANSIENT_RETRY_STATUSES = new Set([408, 409, 425, 429, 500, 502, 503, 504])
 const MAX_ATTEMPTS = 3
@@ -61,10 +60,10 @@ interface ContactEmailConfig {
 type EnvLike = Record<string, string | undefined>
 
 function readConfig(env: EnvLike): ContactEmailConfig | null {
-  const apiKey = readEnv(env, "RESEND_API_KEY")?.trim()
-  const fromEmail = readEnv(env, "RESEND_FROM_EMAIL")?.trim()
-  const fromName = readEnv(env, "RESEND_FROM_NAME")?.trim() || "GetGo Travel"
-  const to = readEnv(env, "CONTACT_INBOX_EMAIL")?.trim() || DEFAULT_INBOX
+  const apiKey = env.RESEND_API_KEY?.trim()
+  const fromEmail = env.RESEND_FROM_EMAIL?.trim()
+  const fromName = env.RESEND_FROM_NAME?.trim() || "GetGo Travel"
+  const to = env.CONTACT_INBOX_EMAIL?.trim() || DEFAULT_INBOX
   if (!apiKey || !fromEmail) {
     console.error("[contact-email] missing config", {
       hasApiKey: !!apiKey,
