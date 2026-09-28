@@ -8,6 +8,8 @@ import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
 const fallbackSocialLinks = [
   { platform: "Facebook", url: "https://www.facebook.com/GetGoTravel/" },
+  { platform: "Instagram", url: "https://www.instagram.com/getgotravel.vn/" },
+  { platform: "YouTube", url: "https://www.youtube.com/@getgotravelvn" },
   {
     platform: "TripAdvisor",
     url: "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html",
