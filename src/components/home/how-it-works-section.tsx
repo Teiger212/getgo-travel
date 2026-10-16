@@ -1,6 +1,6 @@
 "use client"
 
-import { Map, Send, Sparkles } from "lucide-react"
+import { Map as MapIcon, Send, Sparkles } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Button } from "@/components/ui/button"
@@ -25,7 +25,7 @@ export function HowItWorksSection() {
       description: t("howItWorksStep1Description"),
     },
     {
-      icon: Map,
+      icon: MapIcon,
       title: t("howItWorksStep2Title"),
       description: t("howItWorksStep2Description"),
     },

@@ -14,7 +14,6 @@ import {
 } from "@/components/product/v2/details-accordion"
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
-import { type FaqQuestion, FaqSection } from "@/components/product/v2/faq-section"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
 import { type PlaceChip, PlaceChips } from "@/components/product/v2/place-chips"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
@@ -41,26 +40,13 @@ import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
 import { formatDuration } from "@/lib/format-duration"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
-import {
-  buildJsonLdGraph,
-  generateFaqPageJsonLd,
-  generateTouristTripJsonLd,
-} from "@/lib/structured-data"
+import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
-import {
-  CRUISE_SLUGS_QUERY,
-  FAQ_ENTRIES_QUERY,
-  FEATURED_EXTERNAL_REVIEWS_QUERY,
-} from "@/sanity/lib/queries"
+import { CRUISE_SLUGS_QUERY, FEATURED_EXTERNAL_REVIEWS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityExternalReview } from "@/sanity/types"
-import type { FAQ_ENTRIES_QUERY_RESULT } from "@/sanity/types.generated"
 
 export const revalidate = 14400 // 4 hours
-
-/** FAQ categories worth surfacing on a cruise page, in display order. */
-const CRUISE_FAQ_CATEGORIES = ["tours-cruises", "inclusions", "booking-payment"] as const
-const CRUISE_FAQ_LIMIT = 6
 
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({
@@ -134,38 +120,22 @@ export default async function CruiseDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [
-    t,
-    tv,
-    tc,
-    tb,
-    nt,
-    tdurationFormat,
-    te,
-    enquiryLabels,
-    sanityCruise,
-    sanityReviews,
-    sanityFaqs,
-  ] = await Promise.all([
-    getTranslations("cruiseDetail"),
-    getTranslations("cruiseV2"),
-    getTranslations("common"),
-    getTranslations("booking"),
-    getTranslations("nav"),
-    getTranslations("durationFormat"),
-    getTranslations("enquiry"),
-    getEnquiryLabels(locale),
-    getCachedCruise(slug, locale),
-    sanityFetch<SanityExternalReview[]>({
-      query: FEATURED_EXTERNAL_REVIEWS_QUERY,
-      tags: ["externalReview"],
-    }),
-    sanityFetch<FAQ_ENTRIES_QUERY_RESULT>({
-      query: FAQ_ENTRIES_QUERY,
-      params: { language: locale },
-      tags: ["faqEntry"],
-    }),
-  ])
+  const [t, tv, tc, tb, nt, tdurationFormat, te, enquiryLabels, sanityCruise, sanityReviews] =
+    await Promise.all([
+      getTranslations("cruiseDetail"),
+      getTranslations("cruiseV2"),
+      getTranslations("common"),
+      getTranslations("booking"),
+      getTranslations("nav"),
+      getTranslations("durationFormat"),
+      getTranslations("enquiry"),
+      getEnquiryLabels(locale),
+      getCachedCruise(slug, locale),
+      sanityFetch<SanityExternalReview[]>({
+        query: FEATURED_EXTERNAL_REVIEWS_QUERY,
+        tags: ["externalReview"],
+      }),
+    ])
 
   if (!sanityCruise) {
     notFound()
@@ -247,29 +217,11 @@ export default async function CruiseDetailPage({
   const reviews = sanityReviews ?? []
   const hasReviews = reviews.length > 0 || rating > 0
 
-  // Questions travelers ask before booking a cruise, capped so the accordion
-  // stays a section rather than a second page.
-  const faqQuestions: FaqQuestion[] = (sanityFaqs ?? [])
-    .filter(
-      (entry) =>
-        typeof entry.answer === "string" &&
-        entry.answer.length > 0 &&
-        CRUISE_FAQ_CATEGORIES.includes(entry.category as (typeof CRUISE_FAQ_CATEGORIES)[number]),
-    )
-    .sort(
-      (a, b) =>
-        CRUISE_FAQ_CATEGORIES.indexOf(a.category as (typeof CRUISE_FAQ_CATEGORIES)[number]) -
-        CRUISE_FAQ_CATEGORIES.indexOf(b.category as (typeof CRUISE_FAQ_CATEGORIES)[number]),
-    )
-    .slice(0, CRUISE_FAQ_LIMIT)
-    .map((entry) => ({ question: entry.question, answer: entry.answer as string }))
-
   const sectionTabs: ProductSectionTab[] = [
     { id: "overview", label: tv("tabOverview") },
     ...(hasDetails ? [{ id: "details", label: tv("tabDetails") }] : []),
     ...(hasInclusions ? [{ id: "included", label: tv("tabIncluded") }] : []),
     ...(hasReviews ? [{ id: "reviews", label: tv("tabReviews") }] : []),
-    ...(faqQuestions.length > 0 ? [{ id: "faq", label: tv("tabFaq") }] : []),
   ]
 
   const places: PlaceChip[] = area
@@ -296,9 +248,6 @@ export default async function CruiseDetailPage({
         <JsonLdScript
           data={buildJsonLdGraph(
             generateTouristTripJsonLd(cruise as SanityCruise, locale, "cruise"),
-            ...(faqQuestions.length > 0
-              ? [generateFaqPageJsonLd({ questions: faqQuestions })]
-              : []),
           )}
           scriptKey="graph"
         />
@@ -559,12 +508,6 @@ export default async function CruiseDetailPage({
                           next: tv("nextReview"),
                         }}
                       />
-                    </section>
-                  ) : null}
-
-                  {faqQuestions.length > 0 ? (
-                    <section id="faq" className="mt-7 scroll-mt-[126px]">
-                      <FaqSection heading={tv("faqHeading")} questions={faqQuestions} />
                     </section>
                   ) : null}
                 </div>

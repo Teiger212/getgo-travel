@@ -10,7 +10,6 @@ import { BookingRail } from "@/components/product/v2/booking-rail"
 import { DayByDay, type DayByDayDay } from "@/components/product/v2/day-by-day"
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
-import { type FaqQuestion, FaqSection } from "@/components/product/v2/faq-section"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
 import { type PlaceChip, PlaceChips } from "@/components/product/v2/place-chips"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
@@ -37,26 +36,13 @@ import {
 import { formatDuration } from "@/lib/format-duration"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
-import {
-  buildJsonLdGraph,
-  generateFaqPageJsonLd,
-  generateTouristTripJsonLd,
-} from "@/lib/structured-data"
+import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { buildOgImageUrl } from "@/sanity/lib/image"
-import {
-  FAQ_ENTRIES_QUERY,
-  FEATURED_EXTERNAL_REVIEWS_QUERY,
-  TOUR_SLUGS_QUERY,
-} from "@/sanity/lib/queries"
+import { FEATURED_EXTERNAL_REVIEWS_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityExternalReview, SanityTour } from "@/sanity/types"
-import type { FAQ_ENTRIES_QUERY_RESULT } from "@/sanity/types.generated"
 
 export const revalidate = 14400 // 4 hours
-
-/** FAQ categories worth surfacing on a tour page, in display order. */
-const TOUR_FAQ_CATEGORIES = ["tours-cruises", "inclusions", "booking-payment"] as const
-const TOUR_FAQ_LIMIT = 6
 
 /** Photos per day in the day-by-day strip (spec 2.7: 4-up on desktop). */
 const DAY_PHOTO_COUNT = 4
@@ -123,7 +109,7 @@ export default async function TourDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, tv, tc, tb, nt, tdurationFormat, te, enquiryLabels, tour, sanityReviews, sanityFaqs] =
+  const [t, tv, tc, tb, nt, tdurationFormat, te, enquiryLabels, tour, sanityReviews] =
     await Promise.all([
       getTranslations("tours"),
       getTranslations("tourV2"),
@@ -137,11 +123,6 @@ export default async function TourDetailPage({
       sanityFetch<SanityExternalReview[]>({
         query: FEATURED_EXTERNAL_REVIEWS_QUERY,
         tags: ["externalReview"],
-      }),
-      sanityFetch<FAQ_ENTRIES_QUERY_RESULT>({
-        query: FAQ_ENTRIES_QUERY,
-        params: { language: locale },
-        tags: ["faqEntry"],
       }),
     ])
 
@@ -190,29 +171,11 @@ export default async function TourDetailPage({
   const reviews = sanityReviews ?? []
   const hasReviews = reviews.length > 0 || rating > 0
 
-  // Questions travelers ask before booking, capped so the accordion stays a
-  // section rather than a second page.
-  const faqQuestions: FaqQuestion[] = (sanityFaqs ?? [])
-    .filter(
-      (entry) =>
-        typeof entry.answer === "string" &&
-        entry.answer.length > 0 &&
-        TOUR_FAQ_CATEGORIES.includes(entry.category as (typeof TOUR_FAQ_CATEGORIES)[number]),
-    )
-    .sort(
-      (a, b) =>
-        TOUR_FAQ_CATEGORIES.indexOf(a.category as (typeof TOUR_FAQ_CATEGORIES)[number]) -
-        TOUR_FAQ_CATEGORIES.indexOf(b.category as (typeof TOUR_FAQ_CATEGORIES)[number]),
-    )
-    .slice(0, TOUR_FAQ_LIMIT)
-    .map((entry) => ({ question: entry.question, answer: entry.answer as string }))
-
   const sectionTabs: ProductSectionTab[] = [
     { id: "overview", label: tv("tabOverview") },
     ...(hasItinerary ? [{ id: "details", label: tv("tabDetails") }] : []),
     ...(hasInclusions ? [{ id: "included", label: tv("tabIncluded") }] : []),
     ...(hasReviews ? [{ id: "reviews", label: tv("tabReviews") }] : []),
-    ...(faqQuestions.length > 0 ? [{ id: "faq", label: tv("tabFaq") }] : []),
   ]
 
   // A tour's route is its region list — each chip links back to the region hub.
@@ -244,12 +207,7 @@ export default async function TourDetailPage({
     >
       <main className="pb-5 [--border:oklch(0.915_0.004_247)] [--color-border:oklch(0.915_0.004_247)]">
         <JsonLdScript
-          data={buildJsonLdGraph(
-            generateTouristTripJsonLd(tour as SanityTour, locale, "tour"),
-            ...(faqQuestions.length > 0
-              ? [generateFaqPageJsonLd({ questions: faqQuestions })]
-              : []),
-          )}
+          data={buildJsonLdGraph(generateTouristTripJsonLd(tour as SanityTour, locale, "tour"))}
           scriptKey="graph"
         />
 
@@ -521,12 +479,6 @@ export default async function TourDetailPage({
                           next: tv("nextReview"),
                         }}
                       />
-                    </section>
-                  ) : null}
-
-                  {faqQuestions.length > 0 ? (
-                    <section id="faq" className="mt-7 scroll-mt-[126px]">
-                      <FaqSection heading={tv("faqHeading")} questions={faqQuestions} />
                     </section>
                   ) : null}
                 </div>
