@@ -20,6 +20,7 @@ const typeToTag: Record<string, string[]> = {
   guideTranslation: ["guide"],
   faqEntry: ["faqEntry"],
   faqEntryTranslation: ["faqEntry"],
+  externalReview: ["externalReview"],
 }
 
 export async function POST(request: NextRequest) {
@@ -49,11 +50,13 @@ export async function POST(request: NextRequest) {
   const type = typeof body._type === "string" ? body._type : null
 
   if (type) {
-    // "default" is a built-in Next.js 16 cache life profile (revalidate: 900s, never expire).
-    // The second argument is required — omitting it triggers a deprecation warning.
+    // `expire: 0` expires the entry outright, so the next request after a publish
+    // waits for fresh data. A cache life profile such as "default" would instead
+    // mark it stale and serve the old page once more while refetching in the
+    // background — editors refreshing after publish would see their old content.
     const tags = typeToTag[type] || ["all"]
     for (const tag of tags) {
-      revalidateTag(tag, "default")
+      revalidateTag(tag, { expire: 0 })
     }
     return NextResponse.json({ revalidated: true, tags })
   }

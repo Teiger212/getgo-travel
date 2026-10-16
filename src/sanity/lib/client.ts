@@ -9,7 +9,12 @@ export const client = isSanityConfigured
       projectId,
       dataset,
       apiVersion,
-      useCdn: true,
+      // Every read is server-side and already cached by Next (ISR + tags), so the
+      // Sanity API CDN adds no speed — only staleness. On publish, the webhook
+      // revalidates a tag and Next refetches immediately; through the CDN that
+      // refetch can land before the CDN purges and pin the old document in
+      // Next's cache for the page's whole revalidate window (up to 4h).
+      useCdn: false,
     })
   : null
 
