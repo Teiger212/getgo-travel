@@ -237,6 +237,13 @@ const sharedStructure = (S: any) =>
         childType: "testimonialTranslation",
         childRefField: "testimonial",
       }),
+      parentChildStructure(S, {
+        parentType: "faqEntry",
+        parentTitle: "FAQs",
+        icon: "❓",
+        childType: "faqEntryTranslation",
+        childRefField: "faqEntry",
+      }),
     ])
 
 const sharedPlugins = [
