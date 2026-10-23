@@ -385,19 +385,16 @@ export default async function CruiseDetailPage({
                       </p>
                     ) : null}
 
-                    {cruise.highlights?.[0] && cruise.description ? (
+                    {cruise.description ? (
                       <div className="mt-6 mb-7 flex gap-3 rounded-2xl bg-warm-sand/70 p-5">
                         <ShieldCheck
-                          className="size-5 shrink-0 text-golden-hour"
+                          className="mt-px size-5 shrink-0 text-golden-hour"
                           strokeWidth={2}
                           aria-hidden="true"
                         />
-                        <div>
-                          <p className="font-semibold text-foreground">{cruise.highlights[0]}</p>
-                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground italic">
-                            {cruise.description}
-                          </p>
-                        </div>
+                        <p className="text-sm leading-relaxed text-muted-foreground italic">
+                          {cruise.description}
+                        </p>
                       </div>
                     ) : null}
 

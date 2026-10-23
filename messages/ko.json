@@ -179,7 +179,9 @@
     "personallyVetted": "{brand}이(가) 직접 검증",
     "guestCount": "게스트 {count}명",
     "adultCount": "성인 {count}명",
-    "childCount": "아동 {count}명"
+    "childCount": "아동 {count}명",
+    "railCabinsShowMore": "객실 {count}개 더 보기",
+    "railCabinsShowLess": "접기"
   },
   "cruises": {
     "pageTitle": "하롱베이 크루즈",
@@ -1096,6 +1098,7 @@
     "tabIncluded": "포함 사항",
     "tabReviews": "후기",
     "placesVisited": "이 투어가 가는 곳",
+    "tripMap": "여행 지도",
     "overview": "이 투어 소개",
     "highlightsHeading": "이 투어의 특별한 점",
     "detailsHeading": "일자별 여정",

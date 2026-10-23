@@ -17,8 +17,9 @@ export default async function StaffLayout({ children }: { children: React.ReactN
   const userEmail = session?.user?.email
 
   return (
-    <html lang="en">
-      <body className="antialiased">
+    // Browser extensions mutate <html>/<body> attributes before hydration (see [locale]/layout.tsx).
+    <html lang="en" suppressHydrationWarning>
+      <body className="antialiased" suppressHydrationWarning>
         <header className="flex items-center justify-between border-b border-neutral-200 bg-white px-4 py-3">
           <span className="text-sm font-medium text-neutral-900">Staff portal</span>
           <div className="flex items-center gap-3 text-sm">

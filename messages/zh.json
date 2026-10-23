@@ -179,7 +179,9 @@
     "personallyVetted": "由 {brand} 亲自审核",
     "guestCount": "{count} 位客人",
     "adultCount": "{count} 位成人",
-    "childCount": "{count} 位儿童"
+    "childCount": "{count} 位儿童",
+    "railCabinsShowMore": "再显示 {count} 种客舱",
+    "railCabinsShowLess": "收起"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
@@ -1096,6 +1098,7 @@
     "tabIncluded": "费用包含",
     "tabReviews": "评价",
     "placesVisited": "行程途经",
+    "tripMap": "行程地图",
     "overview": "关于这趟行程",
     "highlightsHeading": "这趟行程的特别之处",
     "detailsHeading": "每日行程安排",

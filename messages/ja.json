@@ -179,7 +179,9 @@
     "personallyVetted": "{brand} が現地で確認済み",
     "guestCount": "ゲスト{count}名",
     "adultCount": "大人{count}名",
-    "childCount": "子ども{count}名"
+    "childCount": "子ども{count}名",
+    "railCabinsShowMore": "他の客室を{count}件表示",
+    "railCabinsShowLess": "閉じる"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",
@@ -1096,6 +1098,7 @@
     "tabIncluded": "料金に含まれるもの",
     "tabReviews": "口コミ",
     "placesVisited": "訪れる場所",
+    "tripMap": "旅程マップ",
     "overview": "このツアーについて",
     "highlightsHeading": "このツアーならではの点",
     "detailsHeading": "日程表",
