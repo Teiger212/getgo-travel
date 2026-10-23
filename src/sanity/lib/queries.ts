@@ -257,6 +257,7 @@ export const HOME_FEATURED_CRUISES_QUERY =
 export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
   durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,
+  tripMap{ ..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
   relatedGuides[]->{ _id, "slug": slug.current,
     ...coalesce(
       *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title },

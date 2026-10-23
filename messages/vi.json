@@ -179,7 +179,9 @@
     "personallyVetted": "Đã được {brand} thẩm định trực tiếp",
     "guestCount": "{count} khách",
     "adultCount": "{count} người lớn",
-    "childCount": "{count} trẻ em"
+    "childCount": "{count} trẻ em",
+    "railCabinsShowMore": "Xem thêm {count} loại phòng",
+    "railCabinsShowLess": "Thu gọn"
   },
   "cruises": {
     "pageTitle": "Du thuyền Vịnh Hạ Long",
@@ -1095,6 +1097,7 @@
     "tabIncluded": "Bao gồm",
     "tabReviews": "Đánh giá",
     "placesVisited": "Tour đi qua những đâu",
+    "tripMap": "Bản đồ hành trình",
     "overview": "Về tour này",
     "highlightsHeading": "Điểm đặc biệt của tour",
     "detailsHeading": "Hành trình từng ngày",

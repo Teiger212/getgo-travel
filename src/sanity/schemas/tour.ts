@@ -55,6 +55,23 @@ export default defineType({
         "Bài hướng dẫn liên quan để hiển thị cuối trang sản phẩm. Bỏ trống → mặc định liên kết tới hub piece. · Related guides shown at the bottom of the product page. Leave empty → defaults to the hub piece.",
       of: [defineArrayMember({ type: "reference", to: [{ type: "guide" }] })],
     }),
+    defineField({
+      name: "tripMap",
+      title: "Trip Map",
+      type: "image",
+      group: "media",
+      description:
+        "Bản đồ lộ trình hiển thị trên trang tour, dùng chung cho mọi ngôn ngữ. Bỏ trống → ẩn mục Trip Map. Khuyến nghị rộng 1600px trở lên. · Route map shown on the tour page, shared across all languages. Leave empty → the Trip Map section is hidden. Recommended 1600px wide or larger.",
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative Text",
+          type: "string",
+          description:
+            "Mô tả ngắn về bản đồ — giúp SEO và screen reader. Bỏ trống → dùng tên tour. · Short description of the map — helps SEO and screen readers. Leave empty → uses the tour name.",
+        }),
+      ],
+    }),
   ],
   preview: {
     select: {

@@ -179,7 +179,9 @@
     "personallyVetted": "Personally Vetted by {brand}",
     "guestCount": "{count, plural, =1 {# guest} other {# guests}}",
     "adultCount": "{count, plural, =1 {# adult} other {# adults}}",
-    "childCount": "{count, plural, =1 {# child} other {# children}}"
+    "childCount": "{count, plural, =1 {# child} other {# children}}",
+    "railCabinsShowMore": "{count, plural, =1 {Show # more cabin} other {Show # more cabins}}",
+    "railCabinsShowLess": "Show fewer"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
@@ -1095,6 +1097,7 @@
     "tabIncluded": "Included",
     "tabReviews": "Reviews",
     "placesVisited": "Where this tour goes",
+    "tripMap": "Trip Map",
     "overview": "About this tour",
     "highlightsHeading": "What makes this tour",
     "detailsHeading": "The journey, day by day",

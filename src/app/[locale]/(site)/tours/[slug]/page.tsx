@@ -1,5 +1,6 @@
 import { BadgeCheck, Check, Clock, Globe, MapPin, ShieldCheck, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
+import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
@@ -11,7 +12,6 @@ import { DayByDay, type DayByDayDay } from "@/components/product/v2/day-by-day"
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
-import { type PlaceChip, PlaceChips } from "@/components/product/v2/place-chips"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
 import { TrustBar } from "@/components/product/v2/trust-bar"
 import { BestForBadge } from "@/components/shared/best-for-badge"
@@ -38,7 +38,7 @@ import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
-import { buildOgImageUrl } from "@/sanity/lib/image"
+import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
 import { FEATURED_EXTERNAL_REVIEWS_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityExternalReview, SanityTour } from "@/sanity/types"
 
@@ -178,19 +178,13 @@ export default async function TourDetailPage({
     ...(hasReviews ? [{ id: "reviews", label: tv("tabReviews") }] : []),
   ]
 
-  // A tour's route is its region list — each chip links back to the region hub.
-  const places: PlaceChip[] = (tour.regions ?? []).map((region) => ({
-    label: t(`region_${region}` as Parameters<typeof t>[0]),
-    href: `/tours/region/${region}`,
-  }))
-
   // Region when we have one; the country row beside it covers the rest, so
   // never fall back to the country here or the same word prints twice.
   const regionLabel = primaryRegion ? t(`region_${primaryRegion}` as Parameters<typeof t>[0]) : null
 
   // The lead highlight doubles as the editorial callout; the rest stay a list.
-  const calloutHighlight = tour.highlights?.[0] ?? null
-  const restHighlights = tour.highlights?.slice(1) ?? []
+  // Blank CMS rows are dropped — they render empty bullets and collide as keys.
+  const highlights = (tour.highlights ?? []).filter((highlight) => highlight?.trim())
 
   // Hairline borders: v2 leans on whitespace, so the site-wide --border (L 0.8)
   // reads as a hard box here. Both vars are overridden — utilities inline
@@ -359,30 +353,34 @@ export default async function TourDetailPage({
                       </p>
                     ) : null}
 
-                    {calloutHighlight && tour.description ? (
+                    {tour.description ? (
                       <div className="mt-6 mb-7 flex gap-3 rounded-2xl bg-warm-sand/70 p-5">
                         <ShieldCheck
-                          className="size-5 shrink-0 text-golden-hour"
+                          className="mt-px size-5 shrink-0 text-golden-hour"
                           strokeWidth={2}
                           aria-hidden="true"
                         />
-                        <div>
-                          <p className="font-semibold text-foreground">{calloutHighlight}</p>
-                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground italic">
-                            {tour.description}
-                          </p>
-                        </div>
+                        <p className="text-sm leading-relaxed text-muted-foreground italic">
+                          {tour.description}
+                        </p>
                       </div>
                     ) : null}
 
-                    {places.length > 0 ? (
+                    {tour.tripMap?.asset ? (
                       <>
-                        <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground">
-                          {tv("placesVisited")}
+                        <h2 className="mt-8 font-serif text-2xl font-semibold tracking-tight text-foreground">
+                          {tv("tripMap")}
                         </h2>
-                        <div className="mt-4">
-                          <PlaceChips places={places} />
-                        </div>
+                        <Image
+                          src={urlFor(tour.tripMap).width(1600).auto("format").quality(80).url()}
+                          alt={tour.tripMap.alt || `${tv("tripMap")} – ${tour.name}`}
+                          width={tour.tripMap.dimensions?.width ?? 1600}
+                          height={tour.tripMap.dimensions?.height ?? 1100}
+                          placeholder={tour.tripMap.lqip ? "blur" : "empty"}
+                          blurDataURL={tour.tripMap.lqip as string | undefined}
+                          sizes="(max-width: 1024px) 100vw, 780px"
+                          className="mt-4 h-auto w-full rounded-xl border"
+                        />
                       </>
                     ) : null}
 
@@ -399,13 +397,13 @@ export default async function TourDetailPage({
                       </p>
                     )}
 
-                    {restHighlights.length > 0 ? (
+                    {highlights.length > 0 ? (
                       <>
                         <h2 className="mt-8 font-serif text-2xl font-semibold tracking-tight text-foreground">
                           {tv("highlightsHeading")}
                         </h2>
                         <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                          {restHighlights.map((highlight) => (
+                          {highlights.map((highlight) => (
                             <li
                               key={highlight}
                               className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-muted-foreground"
