@@ -31,7 +31,7 @@ jobs:
   # are ~40% lower.
   checks:
     name: Lint, Typecheck, Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -50,7 +50,7 @@ jobs:
   e2e:
     name: E2E
     needs: [checks]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
       contents: read
