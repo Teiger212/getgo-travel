@@ -11,6 +11,16 @@ export default defineConfig({
 
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000",
+    // Protected Vercel previews: send the automation bypass on every request and
+    // ask Vercel to set its bypass cookie so client-side navigations pass too.
+    ...(process.env.VERCEL_AUTOMATION_BYPASS_SECRET
+      ? {
+          extraHTTPHeaders: {
+            "x-vercel-protection-bypass": process.env.VERCEL_AUTOMATION_BYPASS_SECRET,
+            "x-vercel-set-bypass-cookie": "true",
+          },
+        }
+      : {}),
     trace: "on-first-retry",
     contextOptions: {
       reducedMotion: "reduce",

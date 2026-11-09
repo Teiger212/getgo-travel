@@ -20,7 +20,6 @@ concurrency:
 
 env:
   NODE_VERSION: "22"
-  DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
   NEXT_PUBLIC_SITE_URL: "https://www.getgotravel.com.vn"
 
 jobs:
@@ -97,7 +96,11 @@ jobs:
         uses: patrickedqvist/wait-for-vercel-preview@v1.3.3
         id: vercel
         with:
-          token: ${{ secrets.VERCEL_DEPLOY_PAT }}
+          # GitHub token (reads deployment statuses), not a Vercel token.
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # Previews sit behind Vercel Authentication; this is the project's
+          # "Protection Bypass for Automation" secret.
+          vercel_protection_bypass_header: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           max_timeout: 300
 
       - name: Install Playwright browsers
@@ -108,6 +111,7 @@ jobs:
         if: steps.vercel-check.outputs.deploy == 'true'
         env:
           PLAYWRIGHT_BASE_URL: ${{ steps.vercel.outputs.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: pnpm exec playwright test
 
       - name: Upload test results
