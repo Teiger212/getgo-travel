@@ -98,8 +98,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the site.
 ├── messages/                    # Translation files (en, vi, zh, ko, ja)
 ├── public/images/               # Production image assets
 ├── scripts/                     # Data pipeline (scraping, migration, auditing)
-├── docs/                        # Design and strategy docs (gitignored except DESIGN.md)
-└── .planning/                   # GSD workflow artifacts (gitignored)
+└── docs/                        # Design and strategy docs (gitignored except DESIGN.md)
 ```
 
 ## Documentation
@@ -138,7 +137,7 @@ Copy `.env.example` to `.env.local` and fill in the values. See `.env.example` f
 
 ## Development Workflow
 
-This project uses [Claude Code](https://claude.ai/claude-code) with the **GSD (Get Shit Done)** workflow for structured task execution. See `CLAUDE.md` for available commands.
+This project uses [Claude Code](https://claude.ai/claude-code) with [Matt Pocock's skills](https://github.com/mattpocock/skills) workflow (grill → spec → tickets → TDD → review). See `AGENTS.md` for the flow.
 
 Key tooling:
 

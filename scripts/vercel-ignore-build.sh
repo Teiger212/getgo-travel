@@ -38,7 +38,7 @@ if [[ -z "${BASE_SHA}" ]]; then
 fi
 
 # Paths that meaningfully affect the production bundle. Anything outside this
-# set (docs/, .planning/, .claude/, scripts/, reports/, README, etc.) is safe
+# set (docs/, .claude/, scripts/, reports/, README, etc.) is safe
 # to skip. Keep in sync with .github/workflows/ci.yml.
 PATHS=(
   "src/"

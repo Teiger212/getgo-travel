@@ -113,8 +113,8 @@ const client = createClient({
 
 // --- Output paths ---
 
-const PATCH_DIR = resolve(process.cwd(), ".planning/i18n-patches")
-const OVERRIDES_DIR = resolve(process.cwd(), ".planning/i18n-overrides")
+const PATCH_DIR = resolve(process.cwd(), "reports/i18n/patches")
+const OVERRIDES_DIR = resolve(process.cwd(), "scripts/i18n/overrides")
 mkdirSync(PATCH_DIR, { recursive: true })
 
 // --- Helpers ---

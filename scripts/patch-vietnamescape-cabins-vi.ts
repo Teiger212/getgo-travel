@@ -115,12 +115,12 @@ function slugifyName(text: string): string {
 
 function findLatestPatchPath(): string {
   if (patchPathOverride) return resolve(process.cwd(), patchPathOverride)
-  const dir = resolve(process.cwd(), ".planning/i18n-patches")
+  const dir = resolve(process.cwd(), "reports/i18n/patches")
   const files = readdirSync(dir)
     .filter((f) => f.endsWith("-cruise-vi.json"))
     .map((f) => ({ f, mtime: statSync(resolve(dir, f)).mtime.getTime() }))
     .sort((a, b) => b.mtime - a.mtime)
-  if (!files.length) throw new Error("No -cruise-vi.json patch found in .planning/i18n-patches/")
+  if (!files.length) throw new Error("No -cruise-vi.json patch found in reports/i18n/patches/")
   return resolve(dir, files[0].f)
 }
 

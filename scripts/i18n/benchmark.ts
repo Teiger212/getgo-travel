@@ -4,7 +4,7 @@
  * Runs every selected provider (anthropic / google / openai) on the same
  * export items, scores each provider's output via the rules engine
  * (free, deterministic) AND the LLM judge (Opus 4.7, ~$0.10–0.30/run),
- * writes a ranked markdown report to .planning/i18n-benchmarks/<run-id>.md.
+ * writes a ranked markdown report to reports/i18n/benchmarks/<run-id>.md.
  *
  * Composite scoring: rules (0–70) + judge (0–30) = 0–100 per (provider × locale).
  *
@@ -160,7 +160,7 @@ if (missingKeys.length > 0) {
 
 // --- Output paths ---
 
-const REPORT_DIR = resolve(process.cwd(), ".planning/i18n-benchmarks")
+const REPORT_DIR = resolve(process.cwd(), "reports/i18n/benchmarks")
 mkdirSync(REPORT_DIR, { recursive: true })
 
 // --- Export file shape (mirrors i18n-translate.ts) ---
@@ -526,7 +526,7 @@ function printUsage(): void {
   console.log(`Usage: pnpm exec tsx scripts/i18n/benchmark.ts --export <path> --target <locale> [options]
 
 Run all selected providers on the same items, score with rules engine + LLM judge,
-write a ranked markdown report to .planning/i18n-benchmarks/<run-id>.md.
+write a ranked markdown report to reports/i18n/benchmarks/<run-id>.md.
 
 Required:
   --export <path>      Path to an export JSON written by i18n-export.ts

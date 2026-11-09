@@ -1,6 +1,6 @@
 /**
  * i18n-export — dump translatable EN fields for a Sanity translation type to a
- * deterministic JSON file under `.planning/i18n-exports/`.
+ * deterministic JSON file under `reports/i18n/exports/`.
  *
  * Read-only: never touches the Sanity write API. Skips drafts. Uses
  * `.withConfig({ stega: false })` to strip stega chars from EN content
@@ -85,7 +85,7 @@ const client = createClient({
 
 const ts = new Date().toISOString().replace(/[:.]/g, "-")
 const runId = `${ts}-${docTypeKey}-${locale}`
-const EXPORT_DIR = resolve(process.cwd(), ".planning/i18n-exports")
+const EXPORT_DIR = resolve(process.cwd(), "reports/i18n/exports")
 mkdirSync(EXPORT_DIR, { recursive: true })
 const EXPORT_PATH = resolve(EXPORT_DIR, `${runId}.json`)
 
@@ -264,7 +264,7 @@ async function main() {
 function printUsage(): void {
   console.log(`Usage: pnpm exec tsx scripts/i18n/i18n-export.ts --type <key> [options]
 
-Dump translatable EN fields for a Sanity translation type to .planning/i18n-exports/.
+Dump translatable EN fields for a Sanity translation type to reports/i18n/exports/.
 
 Required:
   --type <key>      One of: ${IN_SCOPE_DOC_TYPES.join(", ")}

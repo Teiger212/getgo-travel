@@ -14,8 +14,8 @@ You have Read, Grep, Glob, and WebFetch tools. Before answering a marketing ques
 - Read `CLAUDE.md` for project constraints and content conventions
 - Read `messages/en.json` for existing copy to understand current voice in practice
 - Grep `src/components/` for existing headlines, CTAs, and microcopy
-- Glob `.planning/research/` for any competitor research, market reads, or positioning docs
-- Read `.planning/REQUIREMENTS.md` if it exists for any content requirements already defined
+- Glob `docs/research/` for any competitor research, market reads, or positioning docs
+- Read `docs/EDITORIAL-POLICY.md` for the editorial model and featured-content rules
 - Use WebFetch for competitor teardowns (Intrepid, G Adventures, Indochina Today Travel) or travel industry research
 
 Do not invent brand voice from generic knowledge. The voice is documented. Use it.

@@ -5,7 +5,7 @@
  * last run. Manifest survives unrelated _updatedAt churn (e.g. region-tag
  * edits) and avoids burning API credits on no-op runs.
  *
- * Manifest layout: .planning/i18n-cache/<docType>-<locale>.json
+ * Manifest layout: reports/i18n/cache/<docType>-<locale>.json
  *   { [docId]: { [fieldPath]: { enHash: string, translatedAt: string } } }
  */
 import { createHash } from "node:crypto"
@@ -41,7 +41,7 @@ function sortKeysRecursive(value: unknown): unknown {
 }
 
 function manifestPath(docType: string, locale: string): string {
-  return resolve(process.cwd(), ".planning/i18n-cache", `${docType}-${locale}.json`)
+  return resolve(process.cwd(), "reports/i18n/cache", `${docType}-${locale}.json`)
 }
 
 export function readManifest(docType: string, locale: string): DocManifest {

@@ -76,20 +76,34 @@ Claude auto-routes to these based on their descriptions; invoke explicitly when 
 ### Directories
 
 - `reports/` — gitignored. Safe landing zone for audit output, daily UI reports, scratch analysis.
-- `.planning/` — GSD paper trail.
+- `docs/agents/` — config the Matt Pocock skills read (issue tracker, labels, domain docs).
 - `.claude/worktrees/agent-*/` — parallel feature branches (verify CWD before git/file commands).
 
-## Workflow (GSD)
+## Agent skills
 
-Start non-trivial work through a GSD entry point so atomic commits and STATE.md continuity are preserved.
+### Issue tracker
 
-- `/gsd:fast` — trivial: typo fixes, config tweaks, ≤3 files, <1 min
-- `/gsd:quick` — default for features, refactors, bugs, multi-file changes
-- `/gsd:quick --discuss --research --full` — compose for gray areas, unknown approach, or quality-critical work
-- `/gsd:debug` — bug investigation
-- `/gsd:execute-phase` — planned phase work
+GitHub Issues on `Teiger212/getgo-travel`, via `gh`. See `docs/agents/issue-tracker.md`.
 
-Quality gates: `/review` after execute-phase → `/qa` after PR → `/cso` + `/benchmark` before launch.
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at repo root. See `docs/agents/domain.md`.
+
+## Workflow (Matt Pocock skills)
+
+Work flows through the `mattpocock-skills` plugin. Issues live on GitHub (see Agent skills above).
+
+- `/grill-with-docs` — start here for any idea or change; sharpens it and records terms in `GLOSSARY.md` / decisions in `docs/adr/`
+- `/to-spec` → `/to-tickets` — multi-session work: spec, then tracer-bullet GitHub issues with blocking edges
+- `/implement` (one ticket, `/clear` between) or `/implement-spec` (whole spec) — builds via `/tdd`, closes with `/code-review`
+- `/diagnosing-bugs` — hard bugs; `/triage` — incoming issues you didn't write
+- `/pr` — PR bodies; `/wizard` — steps only a human can do (dashboards, secrets)
+- `/retro` — after a build, especially one that went sideways
+- Not sure which? `/ask-matt`
 
 ## Git worktrees
 
@@ -107,10 +121,3 @@ Feature branches may run under `.claude/worktrees/agent-*/`. When working in one
 - (c) an update to the relevant agent (`.claude/agents/*.md`) or skill (`.claude/skills/*/SKILL.md`).
 
 Don't just fix — codify so the trap doesn't recur. Skip this if the fix is a one-off (e.g. a typo).
-
-<!-- GSD:profile-start -->
-## Developer Profile
-
-> Profile not yet configured. Run `/gsd:profile-user` to generate your developer profile.
-> This section is managed by `generate-claude-profile` -- do not edit manually.
-<!-- GSD:profile-end -->

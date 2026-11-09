@@ -59,6 +59,10 @@ docs/*
 !docs/ARCHITECTURE.md
 !docs/ops/
 !docs/ops/**
+!docs/agents/
+!docs/adr/
+!docs/research/
+!docs/EDITORIAL-POLICY.md
 
 # MCP config
 .mcp.json
@@ -143,12 +147,7 @@ playwright-report/
 # Script output (audit reports, generated data)
 scripts/output/
 
-# i18n pipeline (generated, never commit)
-/.planning/i18n-exports/
-/.planning/i18n-cache/
-/.planning/i18n-patches/
-/.planning/sonnet-translate/
-/.planning/i18n-benchmarks/
+# i18n pipeline (generated output lands in reports/i18n/, already ignored)
 /scripts/output/i18n-*
 
 # Misc

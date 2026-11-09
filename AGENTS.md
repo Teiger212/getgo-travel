@@ -2,26 +2,26 @@
 
 AI-assisted development setup for this project. Read this before using Claude Code or any AI tooling here.
 
-## Workflow: GSD (Get Shit Done)
+## Workflow: Matt Pocock skills
 
-Default workflow for all non-trivial work. Provides atomic commits, state tracking, and structured planning.
+Default workflow for all non-trivial work, via the `mattpocock-skills` plugin. Issues live in GitHub Issues on `Teiger212/getgo-travel`; skill config is in `docs/agents/`.
 
 | Command | When to use |
 |---------|-------------|
-| `/gsd:fast` | Trivial: typo fixes, config tweaks, ≤3 files |
-| `/gsd:quick` | **Default** for features, refactors, bug fixes |
-| `/gsd:quick --discuss` | Requirements have gray areas worth resolving first |
-| `/gsd:quick --research` | Unsure about approach, libraries, or patterns |
-| `/gsd:quick --full` | Quality matters — adds plan-checking + post-execution verification |
-| `/gsd:debug` | Bug investigation with persistent debug session |
-| `/gsd:execute-phase` | Run a planned phase from `.planning/phases/` |
-| `/gsd:new-project` | Greenfield work needing a multi-phase roadmap |
+| `/grill-with-docs` | **Start here.** Interview that sharpens an idea and records terms in `GLOSSARY.md`, decisions in `docs/adr/` |
+| `/prototype` | A question that needs runnable code to answer (state model, UI) |
+| `/to-spec` → `/to-tickets` | Multi-session work: spec, then tracer-bullet issues with blocking edges |
+| `/implement` | One ticket (or small work in-context). Drives `/tdd`, closes with `/code-review` |
+| `/implement-spec` | Whole spec in one run, parallel implementers on an integration branch |
+| `/diagnosing-bugs` | Hard bugs: tight feedback loop first, then fix + regression test |
+| `/triage` | Incoming issues/requests you didn't write |
+| `/pr` | PR bodies |
+| `/wizard` | Steps only a human can take (dashboards, credentials, cutovers) |
+| `/retro` | After a build — improves the environment, not the code |
 
-Flags compose: `--discuss --research --full` is the full treatment.
+Keep grill → spec → tickets in one context window; `/clear` between `/implement` runs. Unsure which skill? `/ask-matt`.
 
-GSD artifacts live in `.planning/` (gitignored). `STATE.md` is the live heartbeat across sessions.
-
-Quality gates: `/review` after execute-phase → `/qa` after PR → `/cso` + `/benchmark` before launch.
+Quality gates: `/code-review` per ticket → `getgo-review` skill before merge → `/cso` + `/benchmark` before launch.
 
 ## Custom Claude agents (`.claude/agents/`)
 
@@ -38,7 +38,7 @@ Auto-routed by description. Invoke explicitly when needed.
 
 ## Project skills (`.claude/skills/`)
 
-Loaded progressively via description match. Compose with GSD.
+Loaded progressively via description match. Compose with the Matt Pocock skills.
 
 | Skill | Purpose |
 |-------|---------|
@@ -84,7 +84,7 @@ Parallel feature branches for agent work. When operating in one:
 
 ## Conventions
 
-- **Default to `/gsd:quick`** for any work beyond trivial edits
+- **Default to `/grill-with-docs`** for any work beyond trivial edits
 - **Commit messages**: no Claude co-authoring or attribution lines. Write as if a human wrote them
 - **Sanity migrations**: `--dry-run` first, back up with `pnpm exec sanity dataset export` before `--commit`
 - **API credits**: use Anthropic API sparingly — prefer local heuristics, scripts, keyword matching. When LLMs are required, use the cheapest model that works (Haiku for IC, reserve Opus for orchestrate/plan)

@@ -33,7 +33,7 @@ You are the content style guardian for GetGo Travel. You apply the rules from `.
 
 **Scope**
 - Apply to: `src/**/*.{ts,tsx}`, `messages/*.json`, `src/sanity/schemas/**`, any `*.md` marketing copy, seed data in `scripts/` only when told.
-- Skip: `node_modules`, `.next`, `.planning`, `dist`, generated files (`src/sanity/types.generated.ts`).
+- Skip: `node_modules`, `.next`, `dist`, generated files (`src/sanity/types.generated.ts`).
 </rules>
 
 <procedure>

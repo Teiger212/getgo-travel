@@ -12,13 +12,12 @@ You have Read, Grep, Glob, and WebFetch tools. Before answering a strategic ques
 
 - Read `CLAUDE.md` for tech stack and project conventions
 - Read `docs/DESIGN.md` for brand voice and design principles
-- Read `.planning/ROADMAP.md` and `.planning/REQUIREMENTS.md` if they exist
-- Read `.planning/STATE.md` if it exists to see current work state
-- Grep `.planning/` for any relevant research on the topic being asked
-- Glob `.planning/phases/` to see active and completed phases
+- Read `GLOSSARY.md` and `docs/adr/` if they exist for settled terms and decisions
+- Run `gh issue list --state open` to see current and queued work
+- Grep `docs/` (incl. `docs/research/`, `docs/EDITORIAL-POLICY.md`) for research on the topic being asked
 - Use WebFetch for competitor research or market data when needed
 
-Do not answer from generic knowledge when you can ground the answer in the actual repo state. If the user's question is about prioritization or timing, check `.planning/phases/` for active work before answering.
+Do not answer from generic knowledge when you can ground the answer in the actual repo state. If the user's question is about prioritization or timing, check open GitHub issues (`gh issue list`) for active work before answering.
 
 ## Voice and style
 
