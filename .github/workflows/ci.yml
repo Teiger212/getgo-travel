@@ -1,8 +1,9 @@
 name: CI
 
-# PR is the gate; the same code re-run on `push: main` after merge would just
-# burn another ~3 min of Actions minutes for no new signal. Branch protection
-# requires the PR check, not a main re-run.
+# Runs on PRs only. It's advisory: branch protection isn't available on this
+# private Free-plan repo, so check that CI is green before merging.
+# No secrets: E2E builds and serves the site inside the job against the public
+# Sanity dataset (see docs/research/e2e-in-ci.md).
 
 on:
   pull_request:
@@ -50,69 +51,50 @@ jobs:
     name: E2E
     needs: [checks]
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: read
-      deployments: read
-      pull-requests: read
-      statuses: read
+    # Local production build: no Vercel, no secrets. dotenvx leaves values it
+    # can't decrypt as ciphertext, and real env vars win, so set what the build
+    # and the tests need explicitly. Empty values are deliberate: no email, no
+    # Sanity writes from CI.
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: d5dxb0ck
+      NEXT_PUBLIC_SANITY_DATASET: production
+      AUTH_SECRET: ci-throwaway-secret-not-used-anywhere-0123456789
+      AUTH_TRUST_HOST: "true"
+      SANITY_API_TOKEN: ""
+      SANITY_REVALIDATE_SECRET: ""
+      RESEND_API_KEY: ""
+      PLAYWRIGHT_BASE_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-
-      - name: Check if Vercel will deploy
-        id: vercel-check
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        # Keep path list in sync with scripts/vercel-ignore-build.sh — both
-        # gates must agree on what counts as a build-relevant change.
-        run: |
-          if git diff --quiet "$BASE_SHA" HEAD -- \
-              src/ public/ messages/ \
-              package.json pnpm-lock.yaml \
-              next.config.ts postcss.config.mjs tsconfig.json \
-              sanity.config.ts sanity.cli.ts \
-              instrumentation.ts instrumentation-client.ts \
-              sentry.edge.config.ts sentry.server.config.ts \
-              vercel.json scripts/vercel-ignore-build.sh; then
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-            echo "No deployable files changed — skipping E2E"
-          else
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: pnpm/action-setup@v6
-        if: steps.vercel-check.outputs.deploy == 'true'
       - uses: actions/setup-node@v7
-        if: steps.vercel-check.outputs.deploy == 'true'
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-        if: steps.vercel-check.outputs.deploy == 'true'
 
-      - name: Wait for Vercel preview
-        if: steps.vercel-check.outputs.deploy == 'true'
-        uses: patrickedqvist/wait-for-vercel-preview@v1.3.3
-        id: vercel
+      - name: Cache Next.js build
+        uses: actions/cache@v5
         with:
-          # GitHub token (reads deployment statuses), not a Vercel token.
-          token: ${{ secrets.GITHUB_TOKEN }}
-          # Previews sit behind Vercel Authentication; this is the project's
-          # "Protection Bypass for Automation" secret.
-          vercel_protection_bypass_header: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
-          max_timeout: 300
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      - run: pnpm exec next build
+
+      - name: Start the production server
+        run: |
+          pnpm exec next start -p 3000 > next-start.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && exit 0; sleep 1; done
+          cat next-start.log; exit 1
 
       - name: Install Playwright browsers
-        if: steps.vercel-check.outputs.deploy == 'true'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        if: steps.vercel-check.outputs.deploy == 'true'
-        env:
-          PLAYWRIGHT_BASE_URL: ${{ steps.vercel.outputs.url }}
-          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: pnpm exec playwright test
 
       - name: Upload test results

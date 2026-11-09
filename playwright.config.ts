@@ -1,9 +1,12 @@
 import { defineConfig, devices } from "@playwright/test"
-import { BYPASS_STATE } from "./e2e/vercel-bypass.setup"
+import { QUARANTINED } from "./e2e/quarantine"
 
 export default defineConfig({
   testDir: "./e2e",
-  globalSetup: "./e2e/vercel-bypass.setup.ts",
+  // Stale specs tracked in #15 — see e2e/quarantine.ts.
+  grepInvert: QUARANTINED.length
+    ? new RegExp(QUARANTINED.map((q) => q.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"))
+    : undefined,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -13,9 +16,6 @@ export default defineConfig({
 
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000",
-    // Protected Vercel previews: reuse the host-scoped bypass cookie from
-    // e2e/vercel-bypass.setup.ts instead of sending the secret on every request.
-    ...(process.env.VERCEL_AUTOMATION_BYPASS_SECRET ? { storageState: BYPASS_STATE } : {}),
     trace: "on-first-retry",
     contextOptions: {
       reducedMotion: "reduce",
