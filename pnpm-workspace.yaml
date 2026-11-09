@@ -7,3 +7,9 @@ onlyBuiltDependencies:
   - "@parcel/watcher"
   - "@swc/core"
   - msw
+
+# Next's env loader can't decrypt dotenvx files, so at runtime on Vercel every
+# server secret was the literal `encrypted:…` string (#11). The dotenvx drop-in
+# decrypts .env.production using DOTENV_PRIVATE_KEY_PRODUCTION.
+overrides:
+  "@next/env": "npm:@dotenvx/next-env@^2.5.6"
