@@ -21,6 +21,7 @@ import {
   type ShortlistEmailItem,
   type ShortlistLocale,
 } from "@/lib/shortlist-email"
+import { isTwentyConfigured } from "@/lib/twenty/client"
 import {
   createShortlistNote,
   getOrCreatePersonForShortlist,
@@ -134,30 +135,35 @@ export async function sendShortlistEmailAction(
   // and not subsequently cancelled (cancel paths null out the idem key), bail
   // early. Twenty is the source of truth for both the dedupe key and the
   // pending Resend message ID.
+  // Without a CRM there is nowhere to keep the dedupe key, the Note or the
+  // pending Email 2 id, so the send degrades to Email 1 only (#9).
+  const crm = isTwentyConfigured()
   let priorPersonId: string | null = null
-  try {
-    const { person } = await getOrCreatePersonForShortlist({
-      email: input.email,
-      // Form doesn't collect name; create with empty name. Walk-in or future
-      // CRM updates fill it in. We never write name on the update path so an
-      // existing Person's name is preserved untouched.
-      firstName: "",
-      lastName: "",
-    })
-    priorPersonId = person.id
-    if (
-      person.lastShortlistIdempotencyKey === idempotencyKey &&
-      isWithinIdempotencyWindow(person)
-    ) {
-      return { success: true, delivered: true, personId: person.id }
+  if (crm) {
+    try {
+      const { person } = await getOrCreatePersonForShortlist({
+        email: input.email,
+        // Form doesn't collect name; create with empty name. Walk-in or future
+        // CRM updates fill it in. We never write name on the update path so an
+        // existing Person's name is preserved untouched.
+        firstName: "",
+        lastName: "",
+      })
+      priorPersonId = person.id
+      if (
+        person.lastShortlistIdempotencyKey === idempotencyKey &&
+        isWithinIdempotencyWindow(person)
+      ) {
+        return { success: true, delivered: true, personId: person.id }
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "unknown"
+      console.error("[shortlist] twenty getOrCreate failed", {
+        email: input.email,
+        message: message.slice(0, 300),
+      })
+      return { success: false, error: "crm_unavailable", code: "transient" }
     }
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "unknown"
-    console.error("[shortlist] twenty getOrCreate failed", {
-      email: input.email,
-      message: message.slice(0, 300),
-    })
-    return { success: false, error: "crm_unavailable", code: "transient" }
   }
 
   // Cancel any prior pending Email 2 for this address before scheduling a new
@@ -165,15 +171,17 @@ export async function sendShortlistEmailAction(
   // previously scheduled Email 2 would be stale. Awaited so the cancel
   // settles before the replacement, avoiding a stacked-send race. Also clears
   // the prior idempotency key so this fresh send isn't blocked by it.
-  try {
-    await cancelNurtureByEmail(input.email, "list_updated")
-  } catch (err) {
-    // Best-effort — a cancel failure shouldn't block a new legitimate send.
-    const message = err instanceof Error ? err.message : "unknown"
-    console.error("[shortlist] nurture cancel failed", {
-      email: input.email,
-      message: message.slice(0, 300),
-    })
+  if (crm) {
+    try {
+      await cancelNurtureByEmail(input.email, "list_updated")
+    } catch (err) {
+      // Best-effort — a cancel failure shouldn't block a new legitimate send.
+      const message = err instanceof Error ? err.message : "unknown"
+      console.error("[shortlist] nurture cancel failed", {
+        email: input.email,
+        message: message.slice(0, 300),
+      })
+    }
   }
 
   const items = await hydrateItems(
@@ -187,7 +195,13 @@ export async function sendShortlistEmailAction(
   const productType = determineProductType(items)
 
   const locale = input.locale
-  const unsubscribeUrl = getShortlistUnsubscribeUrl(priorPersonId)
+  const recipients = getShortlistRecipients()
+  // The one-click link is keyed by the CRM person; without one, fall back to a
+  // mailto the team handles by hand.
+  const mailtoUnsubscribe = `mailto:${recipients.replyTo}?subject=unsubscribe`
+  const unsubscribeUrl = priorPersonId
+    ? getShortlistUnsubscribeUrl(priorPersonId)
+    : mailtoUnsubscribe
   const trackUrl = (productSlug: string): string => {
     const item = items.find((i) => i.slug === productSlug)
     return buildShortlistTrackUrl(productSlug, item?.productType ?? "cruise", "email1", locale)
@@ -207,12 +221,13 @@ export async function sendShortlistEmailAction(
     ctaUrl: email2CtaUrl,
   })
 
-  const recipients = getShortlistRecipients()
   const resend = new Resend(process.env.RESEND_API_KEY ?? "")
-  const headers = {
-    "List-Unsubscribe": `<${unsubscribeUrl}>, <mailto:${recipients.replyTo}?subject=unsubscribe>`,
-    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-  }
+  const headers: Record<string, string> = priorPersonId
+    ? {
+        "List-Unsubscribe": `<${unsubscribeUrl}>, <${mailtoUnsubscribe}>`,
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      }
+    : { "List-Unsubscribe": `<${mailtoUnsubscribe}>` }
 
   // Email 1 with transient-status retry.
   let email1Id: string | null = null
@@ -255,6 +270,8 @@ export async function sendShortlistEmailAction(
         : "persistent"
     return { success: false, error: `email1_failed:${status ?? "unknown"}`, code }
   }
+
+  if (!priorPersonId) return { success: true, delivered: true }
 
   // Note + NoteTarget for the CRM audit trail. Created AFTER Email 1 confirms
   // so a persistent send failure doesn't leave an orphan "shortlist sent"

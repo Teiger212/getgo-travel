@@ -50,6 +50,11 @@ interface TwentyGraphQLResponse<T> {
   errors?: TwentyGraphQLError[]
 }
 
+/** True when both Twenty env vars are set. Callers skip CRM work when it's false. */
+export function isTwentyConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
+  return Boolean(env.TWENTY_API_URL?.trim() && env.TWENTY_API_TOKEN?.trim())
+}
+
 function getEndpoint(): string {
   const url = process.env.TWENTY_API_URL?.trim()
   if (!url) throw new TwentyError({ message: "TWENTY_API_URL not set", status: 0 })

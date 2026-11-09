@@ -151,6 +151,8 @@ function configureHappyPath() {
 
 beforeEach(() => {
   process.env.RESEND_API_KEY = "test-resend-key"
+  process.env.TWENTY_API_URL = "https://crm.example.com/graphql"
+  process.env.TWENTY_API_TOKEN = "test-twenty-token"
   resetRateLimitStore()
 
   for (const m of Object.values(mocks)) {
@@ -422,5 +424,38 @@ describe("sendShortlistEmailAction", () => {
 
     expect(result).toEqual({ success: true, delivered: true, personId: "person-1" })
     expect(mocks.resendSend).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe("sendShortlistEmailAction without a CRM (Twenty not configured)", () => {
+  beforeEach(() => {
+    delete process.env.TWENTY_API_URL
+    delete process.env.TWENTY_API_TOKEN
+  })
+
+  it("sends Email 1 and reports delivered without touching the CRM or scheduling Email 2", async () => {
+    configureHappyPath()
+
+    const result = await sendShortlistEmailAction(VALID_INPUT)
+
+    expect(result).toEqual({ success: true, delivered: true })
+    expect(mocks.resendSend).toHaveBeenCalledTimes(1)
+    expect(mocks.resendSend.mock.calls[0][0]).not.toHaveProperty("scheduledAt")
+    expect(mocks.getOrCreatePersonForShortlist).not.toHaveBeenCalled()
+    expect(mocks.cancelNurtureByEmail).not.toHaveBeenCalled()
+    expect(mocks.createShortlistNote).not.toHaveBeenCalled()
+    expect(mocks.updatePersonShortlistState).not.toHaveBeenCalled()
+  })
+
+  it("points unsubscribe at a mailto to the reply-to address, without one-click", async () => {
+    configureHappyPath()
+
+    await sendShortlistEmailAction(VALID_INPUT)
+
+    const mailto = "mailto:hello@getgotravel.com.vn?subject=unsubscribe"
+    expect(mocks.buildShortlistEmail1.mock.calls[0][0].unsubscribeUrl).toBe(mailto)
+    const sent = mocks.resendSend.mock.calls[0][0]
+    expect(sent.headers["List-Unsubscribe"]).toBe(`<${mailto}>`)
+    expect(sent.headers).not.toHaveProperty("List-Unsubscribe-Post")
   })
 })
