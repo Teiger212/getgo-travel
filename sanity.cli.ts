@@ -7,7 +7,7 @@ export default defineCliConfig({
   // as an external studio makes the sanity.io dashboard link here instead of a
   // Sanity-hosted copy: `pnpm exec sanity deploy --external`.
   studioHost: "https://www.getgotravel.com.vn/studio",
-  deployment: { appId: "w08zd7rruwfz6ujh24t6o77l" },
+  deployment: { appId: "kfcnhw8zdanc9kxwdnoqzsu1" },
   typegen: {
     path: "src/sanity/lib/queries.ts",
     schema: "schema.json",
