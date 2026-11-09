@@ -161,3 +161,6 @@ reports/
 
 # Video masters — multi-GB source footage, renditions live in public/videos/
 /assets/video/
+
+# Playwright auth/bypass state (contains cookies)
+/playwright/.auth/
