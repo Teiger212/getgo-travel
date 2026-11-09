@@ -41,6 +41,9 @@ jobs:
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
+      # next-env.d.ts (image-import + route types) is gitignored; generate it
+      # before tsc or static `@public/images/*` imports fail with TS2307.
+      - run: pnpm exec next typegen
       - run: pnpm exec tsc --noEmit
       - run: pnpm run test
 
