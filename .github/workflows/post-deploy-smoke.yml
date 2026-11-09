@@ -1,29 +1,34 @@
 name: Post-Deploy Smoke
 
-# Runs after Vercel reports a successful production deployment.
-# Preview deploys are covered by the E2E job in ci.yml; this workflow guards
-# the prod-only surface (env vars that only exist in prod, CDN/DNS glue, etc.).
+# Runs after Vercel finishes a production deployment of getgo-travel-blej.
+# Vercel→GitHub Deployments are disabled on purpose, so the trigger is Vercel's
+# repository_dispatch event (enabled via gitProviderOptions.
+# disableRepositoryDispatchEvents=false). See docs/research/e2e-in-ci.md.
 #
-# All Vercel-supplied values flow through `env:` (never interpolated inline in
-# run: scripts) to avoid shell injection via the deployment_status payload.
+# It checks the public custom domain, so it needs no secrets. Payload values are
+# only used in `if:` and never interpolated into run: scripts.
 
 on:
-  deployment_status:
+  repository_dispatch:
+    types: [vercel.deployment.success]
 
 concurrency:
-  group: post-deploy-smoke-${{ github.event.deployment.environment }}
+  group: post-deploy-smoke
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   smoke:
     name: Smoke test production
     if: |
-      github.event.deployment_status.state == 'success' &&
-      github.event.deployment.environment == 'Production'
+      github.event.client_payload.environment == 'production' &&
+      github.event.client_payload.project.name == 'getgo-travel-blej'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      SITE_URL: ${{ github.event.deployment_status.environment_url }}
+      SITE_URL: https://www.getgotravel.com.vn
     steps:
       - name: Let CDN / ISR settle
         run: sleep 15
