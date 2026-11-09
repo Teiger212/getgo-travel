@@ -65,6 +65,8 @@ const TRACKED_TYPES = [
   "siteSettings",
   "faqEntry",
   "faqEntryTranslation",
+  "externalReview",
+  "blogAuthor",
 ]
 const filter = `_type in [${TRACKED_TYPES.map((t) => `"${t}"`).join(", ")}]`
 
