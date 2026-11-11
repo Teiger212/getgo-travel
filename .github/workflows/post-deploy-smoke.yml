@@ -9,6 +9,13 @@ name: Post-Deploy Smoke
 #
 # It checks the public custom domain, so it needs no secrets. Payload values are
 # only used in `if:` and never interpolated into run: scripts.
+#
+# Alerting: every run's actor is vercel[bot], and GitHub only emails the user
+# who triggered a run, so a plain failure reaches nobody. On failure the job
+# opens (or comments on) a "Production smoke test failed" issue assigned to the
+# repo owner, using the automatic token — still no stored secret (ADR-0002).
+# Drill: set the repo variable SMOKE_DRILL=true to fail the next promoted run on
+# purpose (`gh variable set SMOKE_DRILL --body true`), then delete it.
 
 on:
   repository_dispatch:
@@ -29,9 +36,18 @@ jobs:
       github.event.client_payload.project.name == 'getgo-travel-blej'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
     env:
       SITE_URL: https://www.getgotravel.com.vn
     steps:
+      - name: "Drill: fail on purpose"
+        if: vars.SMOKE_DRILL == 'true'
+        run: |
+          echo "SMOKE_DRILL=true: failing on purpose to exercise the alert path." >&2
+          exit 1
+
       - name: Let CDN / ISR settle
         run: sleep 15
 
@@ -83,6 +99,31 @@ jobs:
           else
             echo "bad homepage missing 'GetGo Travel' — possible content regression" >&2
             exit 1
+          fi
+
+      # Not on cancel: a newer promotion cancels this run and smokes again.
+      - name: Alert the owner
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Production smoke test failed"
+          # Only reuse an issue this workflow opened, with the exact title.
+          existing=$(gh issue list --state open --author "app/github-actions" \
+            --search "\"${title}\" in:title" --json number,title \
+            --jq '[.[] | select(.title == "Production smoke test failed")][0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Failed again: ${RUN_URL}"
+          else
+            gh issue create --title "$title" --assignee "$OWNER" --body "Post-Deploy Smoke failed against ${SITE_URL} after a production promotion.
+
+          Run: ${RUN_URL}
+
+          If www is broken, follow the rollback runbook in CLAUDE.md (CI/CD › Rollback runbook). Close this issue once production is healthy."
           fi
 
       # Note: the OG-image and cruise-detail checks were removed after a few

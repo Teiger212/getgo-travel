@@ -34,6 +34,33 @@ See `docs/ARCHITECTURE.md` for the full request flow, routing map, and component
 9. **Translations:** every key used with `useTranslations`/`getTranslations` must exist in all 5 `messages/{en,vi,zh,ko,ja}.json`.
 10. **Dark mode:** forbidden. No `dark:` variants, no theme toggles in UI.
 
+## CI/CD — how a push reaches travelers
+
+Trunk-based, gated by Vercel ([ADR-0001](docs/adr/0001-trunk-based-delivery-gated-by-vercel-deployment-checks.md)). No secrets in GitHub or in non-production builds ([ADR-0002](docs/adr/0002-no-production-secrets-in-github-or-non-production-builds.md)). Detail and verification record: `docs/research/cicd-best-practice.md`.
+
+- **Small changes push straight to `main`; larger ones go through a PR** so `/code-review` has a diff. PR CI is advisory (no branch protection on this plan), so check it's green before merging.
+- **CI** (`.github/workflows/ci.yml`) runs on every push to `main` with **no path filters** — a skipped check would hold production forever. PRs skip docs/CI-only changes.
+- **Gate:** Vercel builds every `main` push, then **Deployment Checks** hold it until the GitHub check **`Lint, Typecheck, Test`** passes. A red push stays staged and www keeps serving the previous deployment. Vercel matches the check by display name: renaming that job holds every deploy until the dashboard setting is updated. E2E runs on push but is not in the gate yet (#28).
+- **After promotion**, `post-deploy-smoke.yml` curls key pages on www (Vercel's `vercel.deployment.promoted` dispatch; Vercel→GitHub Deployments stay off). On failure it opens or comments on a **"Production smoke test failed"** issue assigned to the owner → rollback runbook below.
+- **Secrets:** GitHub Actions holds none; CI builds with public values and a throwaway `AUTH_SECRET`. Previews don't get the production dotenvx key, so contact/shortlist email and Studio draft mode don't work there. Vercel doesn't build `dependabot/**` branches.
+- **Dependabot PRs are merged by hand** once CI is green. No auto-merge: a `GITHUB_TOKEN` merge doesn't trigger CI, and a merge token would be a secret.
+- **Staging** is an optional pre-flight for risky changes, built the first time one needs it. It doesn't exist yet.
+- Git hooks (pre-commit: Biome autofix on staged files; pre-push: `tsc` + Biome errors) are advisory — `--no-verify` skips them. CI is the backstop.
+
+### Rollback runbook
+
+Production broken (smoke-failure issue, error reports, a traveler)? Roll back first, fix second. Team scope: `teiger212s-projects`, project `getgo-travel-blej`.
+
+1. **Find the last good deployment:** `vercel ls getgo-travel-blej --environment production --scope teiger212s-projects`.
+2. **Roll back** (instant, no rebuild): `vercel rollback <last-good-url> --scope teiger212s-projects`, or dashboard → Deployments → ⋯ → Instant Rollback. Any deployment that was previously live in production and is still within retention is eligible.
+3. **Verify** www serves it: `vercel rollback status getgo-travel-blej --scope teiger212s-projects`, then load the broken page.
+4. **Fix forward on `main`** (revert or fix). CI runs and Vercel builds it, but **it will not go live**: a rollback turns off auto-assignment of the production domains.
+5. **Promote the fix** once `Lint, Typecheck, Test` is green: `vercel promote <fixed-deployment-url> --scope teiger212s-projects`. This turns auto-assignment back on. **Skip it and every later push to `main` silently stays staged.**
+6. Close the smoke-failure issue.
+
+- Sanity content isn't rolled back by any of this — revert bad content in Studio's document history.
+- A check stuck pending (not failing) on a fix you need live: dashboard → the deployment → **Force Promote**.
+
 ## Content rules
 
 - "Ha Long" (two words, both capitalized) — never "Halong" or "Ha long"

@@ -70,7 +70,18 @@ Global pre-tool hook blocks dangerous git commands before execution:
 
 Lives at `~/.claude/hooks/block-dangerous-git.sh`, registered in `~/.claude/settings.json`.
 
-Pre-commit hook runs Biome (errors only) + `tsc --noEmit` via lint-staged. Post-commit warns if CJK message files changed (rerun `subset-og-fonts.py`).
+Git hooks (husky): pre-commit runs `biome check --write` on staged files via lint-staged; pre-push runs `tsc --noEmit` + Biome errors on `src/`. Hooks are advisory (`--no-verify` skips them); CI on every push to `main` is the backstop.
+
+## CI/CD
+
+Trunk-based delivery gated by Vercel Deployment Checks ([ADR-0001](docs/adr/0001-trunk-based-delivery-gated-by-vercel-deployment-checks.md)); no secrets in GitHub or non-production builds ([ADR-0002](docs/adr/0002-no-production-secrets-in-github-or-non-production-builds.md)).
+
+- Every push to `main` runs CI (no path filters). Vercel builds it but holds production until the **`Lint, Typecheck, Test`** check passes; a red push never goes live. E2E isn't in the gate yet (#28).
+- After promotion, Post-Deploy Smoke checks www and opens a "Production smoke test failed" issue assigned to the owner on failure.
+- GitHub Actions holds no secrets. Previews don't get the production key; Vercel skips `dependabot/**` branches. Dependabot PRs are merged by hand.
+- Staging is an optional pre-flight, built when a risky change first needs it.
+
+The full pipeline notes and the **rollback runbook** live in `CLAUDE.md` (CI/CD section).
 
 ## Worktrees (`.claude/worktrees/agent-*`)
 
@@ -89,5 +100,5 @@ Parallel feature branches for agent work. When operating in one:
 - **Sanity migrations**: `--dry-run` first, back up with `pnpm exec sanity dataset export` before `--commit`
 - **API credits**: use Anthropic API sparingly — prefer local heuristics, scripts, keyword matching. When LLMs are required, use the cheapest model that works (Haiku for IC, reserve Opus for orchestrate/plan)
 - **Tours/Cruises in Sanity**: parent + `*Translation` child pattern. Structural fields go on the parent; localized fields go on the translation
-- **Branching**: every feature branches off `main`. No stacked PRs (skips CI gating, causes base-retarget friction)
+- **Branching**: small changes push straight to `main`; larger ones go through a PR off `main` so `/code-review` has a diff. No stacked PRs (skips CI gating, causes base-retarget friction)
 - **Image picks**: show preview URLs and let a human choose — don't auto-pick from filename/slug heuristics
