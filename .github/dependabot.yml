@@ -9,6 +9,10 @@ updates:
     # of N. Major bumps still arrive ungrouped so they can be reviewed
     # individually and not silently glob into a release.
     open-pull-requests-limit: 3
+    # Wait 7 days before proposing a new version, so most malicious releases
+    # are caught and pulled first (#18). Security updates ignore cooldown.
+    cooldown:
+      default-days: 7
     groups:
       prod-deps:
         dependency-type: "production"
@@ -26,6 +30,8 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:

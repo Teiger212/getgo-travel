@@ -114,13 +114,5 @@
       "limit": "4 MB",
       "gzip": true
     }
-  ],
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@parcel/watcher",
-      "@swc/core",
-      "esbuild",
-      "sharp"
-    ]
-  }
+  ]
 }
