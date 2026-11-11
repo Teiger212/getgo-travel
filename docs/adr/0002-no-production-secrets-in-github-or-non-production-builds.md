@@ -1,0 +1,5 @@
+# No secrets in GitHub; no production secrets in non-production builds
+
+GitHub Actions holds **no** secrets. CI, including E2E, builds the site without any key: the public Sanity id/dataset, a throwaway `AUTH_SECRET`, and empty email/Sanity tokens. Vercel previews don't get the production dotenvx key either, and Vercel doesn't build `dependabot/**` branches at all. This is because dependency-update builds run third-party install and build code (`next build` loads Sentry, PostCSS and every server module) with whatever secrets are in memory. GitHub already withholds secrets from Dependabot runs, and Vercel doesn't. The production key exists only on Vercel's Production environment, and in the owner's password manager as a backup. The team policy "Require separate values" stops it from spreading back.
+
+**Consequences:** no Dependabot auto-merge, since merges made with `GITHUB_TOKEN` don't trigger CI and a merge token would be a secret. Contact/shortlist email and Studio draft mode don't work on previews. Any future environment (`staging`) gets its own dotenvx file and key, never the production one. See `docs/research/preview-secret-isolation.md`.

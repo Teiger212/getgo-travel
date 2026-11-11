@@ -1,0 +1,5 @@
+# Trunk-based delivery, gated by Vercel Deployment Checks
+
+The owner (plus agents working on their behalf) pushes straight to `main`. A production deploy goes live only after the CI checks named in Vercel **Deployment Checks** pass on that push: `checks` first, and E2E once flaky tests are under control. We chose this over GitHub branch protection (needs GitHub Pro on a private repo; budget is $0) and over a mandatory `staging` → `main` promotion. With one committer, promotion adds friction, and Vercel rebuilds on promotion anyway, so a green staging run doesn't prove the production build. Vercel→GitHub Deployments stay **disabled** by owner choice. Vercel's `repository_dispatch` events drive post-deploy automation instead.
+
+**Consequences:** CI must run on `push: main` with no path filters there, because a skipped check would hold production forever. `staging` is an optional pre-flight environment for risky changes, built when first needed. See `docs/research/cicd-best-practice.md` (Decisions) and `docs/research/e2e-in-ci.md`.
