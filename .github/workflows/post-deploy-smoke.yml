@@ -1,6 +1,6 @@
 name: Post-Deploy Smoke
 
-# Runs after a getgo-travel-blej deployment is promoted to production.
+# Runs after a getgo-travel deployment is promoted to production.
 # Vercel→GitHub Deployments are disabled on purpose, so the trigger is Vercel's
 # repository_dispatch event (enabled via gitProviderOptions.
 # disableRepositoryDispatchEvents=false). See docs/research/e2e-in-ci.md.
@@ -33,7 +33,7 @@ jobs:
     name: Smoke test production
     if: |
       github.event.client_payload.environment == 'production' &&
-      github.event.client_payload.project.name == 'getgo-travel-blej'
+      github.event.client_payload.project.id == 'prj_ysA4I39TvySCbQQjSqeHd9d8sRWj'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

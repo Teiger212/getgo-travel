@@ -51,11 +51,11 @@ Trunk-based, gated by Vercel ([ADR-0001](docs/adr/0001-trunk-based-delivery-gate
 
 ### Rollback runbook
 
-Production broken (smoke-failure issue, error reports, a traveler)? Roll back first, fix second. Team scope: `teiger212s-projects`, project `getgo-travel-blej`.
+Production broken (smoke-failure issue, error reports, a traveler)? Roll back first, fix second. Team scope: `teiger212s-projects`, project `getgo-travel` (`prj_ysA4I39TvySCbQQjSqeHd9d8sRWj`; named `getgo-travel-blej` until 2026-11-11).
 
-1. **Find the last good deployment:** `vercel ls getgo-travel-blej --environment production --scope teiger212s-projects`.
+1. **Find the last good deployment:** `vercel ls getgo-travel --environment production --scope teiger212s-projects`.
 2. **Roll back** (instant, no rebuild): `vercel rollback <last-good-url> --scope teiger212s-projects`, or dashboard → Deployments → ⋯ → Instant Rollback. Any deployment that was previously live in production is eligible, within retention (30 days, last 10 kept; older ones return 410 until restored).
-3. **Verify** www serves it: `vercel rollback status getgo-travel-blej --scope teiger212s-projects`, then load the broken page. A rollback does not trigger Post-Deploy Smoke, so check the pages yourself.
+3. **Verify** www serves it: `vercel rollback status getgo-travel --scope teiger212s-projects`, then load the broken page. A rollback does not trigger Post-Deploy Smoke, so check the pages yourself.
 4. **Fix forward on `main`** (revert or fix). CI runs and Vercel builds it, but **it will not go live**: a rollback turns off auto-assignment of the production domains.
 5. **Promote the fix** once `Lint, Typecheck, Test` is green: `vercel promote <fixed-deployment-url> --scope teiger212s-projects`. This turns auto-assignment back on. **Skip it and every later push to `main` silently stays staged.**
 6. Close the smoke-failure issue.
