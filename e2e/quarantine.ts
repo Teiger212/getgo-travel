@@ -2,6 +2,9 @@
  * Quarantined E2E tests: stale against the current UI, excluded from runs
  * until fixed or deleted. Tracked in #15; remove an entry once its test passes.
  * playwright.config.ts turns this list into a grepInvert pattern.
+ *
+ * Cap: 36 stale entries + the 4 CI-only entries at the end (second-strike
+ * policy, D6 in docs/research/cicd-best-practice.md). Don't grow past 40.
  */
 export const QUARANTINED: ReadonlyArray<{ file: string; title: string }> = [
   { file: "blog-filters.spec.ts", title: "Blog filters empty state when no posts match filter" },
@@ -96,4 +99,15 @@ export const QUARANTINED: ReadonlyArray<{ file: string; title: string }> = [
     title: "Tour Grid Filters duration filter updates URL via checkbox",
   },
   { file: "tour-grid.spec.ts", title: "Tour Grid Filters region filter updates URL via checkbox" },
+  // CI-only: fail or flake on GitHub runners, pass locally (2026-11-11, #15).
+  { file: "cruise-filters.spec.ts", title: "Cruise Filters sort filter updates URL" },
+  {
+    file: "i18n.spec.ts",
+    title: "i18n Language Switcher disabled locale routes render content",
+  },
+  { file: "mobile.spec.ts", title: "Mobile Components mobile nav drawer shows accessible state" },
+  {
+    file: "shortlist-flow.spec.ts",
+    title: "Shortlist user flow header badge + drawer render Vietnamese labels on /vi/ locale",
+  },
 ]

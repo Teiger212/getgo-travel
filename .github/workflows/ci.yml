@@ -31,7 +31,7 @@ jobs:
   # are ~40% lower.
   checks:
     name: Lint, Typecheck, Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -50,7 +50,7 @@ jobs:
   e2e:
     name: E2E
     needs: [checks]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
       contents: read
@@ -91,6 +91,10 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && exit 0; sleep 1; done
           cat next-start.log; exit 1
 
+      # Not cached: Playwright advises against caching browsers, and the
+      # download is ~10s. The time is in --with-deps apt packages, which the
+      # 24.04 image mostly ships already (26.04 doesn't: Playwright <1.61
+      # refuses it and its apt step took 2m41s). Keep runners pinned.
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium
 
