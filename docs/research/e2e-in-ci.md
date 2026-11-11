@@ -219,3 +219,11 @@ None of the current 95 tests target those surfaces.
 - **Stale specs:** the failing and flaky specs are quarantined (skipped with an issue reference) until they're fixed or pruned.
 - **Gate:** CI is advisory. Branch protection isn't available on this private Free-plan repo.
 - **Revisit when** #14 makes the dataset private. The CI build will then need a read-only viewer token, kept away from Dependabot runs.
+
+## Update (2026-11-11)
+
+- **Push runs:** CI now also runs on every push to `main`, with no path filters on that trigger (#22, ADR-0001). It stays advisory until Vercel Deployment Checks require `checks` (#23).
+- **Open question 2, the second Vercel project `getgo-travel`:** it still builds this repo, though its dashboard shows `Teiger212/getgo-travel-legacy`.
+  - **Cause:** the original repo was renamed `getgo-travel-legacy` (repo ID `1181479538`), and the new `Teiger212/getgo-travel` (ID `1451069449`) was created on 2026-11-09. The old project's Git link keeps the legacy repo ID but still carries the name `Teiger212/getgo-travel`. Vercel evidently routes pushes by that name: deployment `getgo-travel-npzxa7509` records repo ID `1451069449`.
+  - **Effect:** every push and PR builds twice. The old project fails with `DECRYPTION_FAILED` (it has no dotenvx key) and posts a red `Vercel` status and PR comment. It serves no domain; `www` and the apex domain are on `getgo-travel-blej`.
+  - **Recommended:** **Disconnect** its Git link. That's reversible: the project and its `getgo-travel.vercel.app` alias stay. Deleting the project is the one-way alternative. Owner decision pending.
