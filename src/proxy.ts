@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import createMiddleware from "next-intl/middleware"
 import { auth } from "@/auth"
+import { hasStaffSession } from "@/lib/staff-auth"
 import { routing } from "./i18n/routing"
 
 const intlMiddleware = createMiddleware(routing)
@@ -13,7 +14,7 @@ export default auth((req) => {
 
   if (pathname.startsWith("/staff")) {
     const enforceAuth = process.env.VERCEL_ENV === "production"
-    if (enforceAuth && !req.auth && pathname !== "/staff/signin") {
+    if (enforceAuth && !hasStaffSession(req.auth) && pathname !== "/staff/signin") {
       const url = new URL("/staff/signin", req.url)
       url.searchParams.set("callbackUrl", pathname)
       return NextResponse.redirect(url)
