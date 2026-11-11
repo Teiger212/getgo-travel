@@ -17,3 +17,15 @@ export function isAllowedWorkspaceEmail(email: string | undefined | null): boole
   if (!email) return false
   return email.toLowerCase().endsWith(`@${STAFF_ALLOWED_DOMAIN}`)
 }
+
+/**
+ * Proxy gate for /staff/*. Takes the raw `req.auth` value and accepts only a
+ * session whose user email passes `isAllowedWorkspaceEmail`. Never treat a
+ * truthy `req.auth` as signed in: Auth.js can populate it with an error object
+ * on a configuration error.
+ */
+export function hasStaffSession(
+  session: { user?: { email?: string | null } | null } | null | undefined,
+): boolean {
+  return isAllowedWorkspaceEmail(session?.user?.email)
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { isAllowedWorkspaceEmail, STAFF_ALLOWED_DOMAIN } from "@/lib/staff-auth"
+import { hasStaffSession, isAllowedWorkspaceEmail, STAFF_ALLOWED_DOMAIN } from "@/lib/staff-auth"
 
 // This is the security gate for /staff/*. A regression here means anyone
 // with any Google account could sign in. Treat these tests as load-bearing.
@@ -77,5 +77,25 @@ describe("isAllowedWorkspaceEmail", () => {
 
   it("exposes the allowed domain as a constant for the OAuth `hd` param", () => {
     expect(STAFF_ALLOWED_DOMAIN).toBe("getgotravel.com.vn")
+  })
+})
+
+// The proxy's gate. Auth.js can populate `req.auth` with an error object on a
+// configuration error (GHSA fail-open advisory), so "truthy" must never count
+// as signed in: only a session carrying an allowed Workspace email does.
+describe("hasStaffSession", () => {
+  it("accepts a session with an allowed Workspace email", () => {
+    expect(hasStaffSession({ user: { email: "eyal@getgotravel.com.vn" } })).toBe(true)
+  })
+
+  it.each([
+    ["null", null],
+    ["undefined", undefined],
+    ["an error object", { error: "Configuration" }],
+    ["a session without a user", { expires: "2099-01-01" }],
+    ["a user without an email", { user: { name: "x" } }],
+    ["a foreign email", { user: { email: "someone@gmail.com" } }],
+  ])("rejects %s", (_label, session) => {
+    expect(hasStaffSession(session as never)).toBe(false)
   })
 })
