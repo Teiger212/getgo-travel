@@ -271,8 +271,8 @@ Ask in rounds. Each decision lists its options, the recommended answer **in bold
 | D3 | Direct pushes to `main` stay allowed. |
 | D4 | `staging` = optional pre-flight, built when a risky change first needs it. Not a promotion step. |
 | D5 | Pin runners to `ubuntu-24.04` and take Playwright 1.65 (#13). |
-| D6 | Flaky policy: quarantine on the second strike, cap 36, #15 burn-down by **2026-11-30**. |
-| D7 | E2E runs on `push: main` and on Dependabot PRs. Cache Chromium. PR path filters skip docs/CI-only changes. |
+| D6 | Flaky policy: quarantine on the second strike, cap 36 stale + 4 CI-only = **40** (amended 2026-11-11, #19), #15 burn-down by **2026-11-30**. |
+| D7 | E2E runs on `push: main` and on Dependabot PRs. **No browser cache** (amended 2026-11-11, #19): Playwright advises against it, the download is ~10s, and the old 3 min was apt deps on 26.04; the 24.04 pin brought the install step to 22s. PR path filters skip docs/CI-only changes. |
 | D8 | Deployment Checks wait on `checks` only, at first. Add E2E after D6 makes it trustworthy (it reads the live Sanity data). |
 | D9 | No path filters on `push: main`. Fix or delete `scripts/vercel-ignore-build.sh` (its merge-base lookup fails on Vercel, so it never skips). |
 | D10 | Dependabot PRs are merged manually; no auto-merge ([ADR-0002](../adr/0002-no-production-secrets-in-github-or-non-production-builds.md)). |
