@@ -10,22 +10,20 @@ import { productionOnly } from "./src/lib/env"
 const dsn = productionOnly(process.env.NEXT_PUBLIC_SENTRY_DSN, process.env.NEXT_PUBLIC_VERCEL_ENV)
 
 if (typeof window !== "undefined" && dsn) {
-  const isDev = process.env.NODE_ENV === "development"
-
   Sentry.init({
     dsn,
     environment: process.env.NEXT_PUBLIC_VERCEL_ENV,
     release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA,
 
-    // 100 % in dev, 10 % in prod. Vercel Speed Insights already covers Core Web
+    // 10 % of page loads. Vercel Speed Insights already covers Core Web
     // Vitals — Sentry tracing adds per-component / per-fetch spans that help
     // attribute slowness.
-    tracesSampleRate: isDev ? 1.0 : 0.1,
+    tracesSampleRate: 0.1,
 
     // Session Replay: record 10 % of all sessions + 100 % of sessions that hit
     // an error. Sentry masks text + inputs by default, so PII stays out of
     // recordings unless we explicitly unmask.
-    replaysSessionSampleRate: isDev ? 0 : 0.1,
+    replaysSessionSampleRate: 0.1,
     replaysOnErrorSampleRate: 1.0,
 
     // Include IP + request headers in events. Sentry scrubs known sensitive

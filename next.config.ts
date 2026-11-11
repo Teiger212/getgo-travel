@@ -91,9 +91,16 @@ const nextConfig: NextConfig = {
 
 // Sentry build-time options. Naming is bundler-agnostic — @sentry/nextjs v10
 // detects Turbopack vs Webpack automatically; these options apply to both.
+// Source maps and releases go to Sentry only from Vercel Production builds, the
+// only ones that can decrypt the token (#21). Blanking the token isn't enough:
+// the bundler plugin falls back to process.env.SENTRY_AUTH_TOKEN, which holds
+// the literal "encrypted:…" string on previews and CI, so switch the work off.
+const isProductionBuild = process.env.VERCEL_ENV === "production"
+
 const sentryBuildOptions: SentryBuildOptions = {
-  // Source maps upload only on Vercel Production builds, the only ones that can
-  // decrypt the token. Previews, CI and local builds have no token (#21).
+  sourcemaps: { disable: !isProductionBuild },
+  release: { create: isProductionBuild },
+  telemetry: false,
   // Org/project come from env so we never hard-code account identifiers in the repo.
   org: productionOnly(process.env.SENTRY_ORG, process.env.VERCEL_ENV),
   project: productionOnly(process.env.SENTRY_PROJECT, process.env.VERCEL_ENV),

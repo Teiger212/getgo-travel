@@ -17,7 +17,7 @@ if (dsn) {
     environment: process.env.VERCEL_ENV,
     release: process.env.VERCEL_GIT_COMMIT_SHA,
 
-    tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
+    tracesSampleRate: 0.1,
     sendDefaultPii: true,
     enableLogs: true,
 

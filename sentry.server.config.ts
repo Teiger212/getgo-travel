@@ -17,8 +17,8 @@ if (dsn) {
     environment: process.env.VERCEL_ENV,
     release: process.env.VERCEL_GIT_COMMIT_SHA,
 
-    // 100 % in dev, 10 % in prod. Revisit once we see real traffic + cost curve.
-    tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
+    // 10 % of requests. Revisit once we see real traffic + cost curve.
+    tracesSampleRate: 0.1,
 
     // Include IP + request headers in events. Sentry's server-side scrubbing still
     // redacts credit cards, auth tokens, and other default sensitive patterns. If
