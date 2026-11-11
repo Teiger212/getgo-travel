@@ -30,3 +30,8 @@ minimumReleaseAge: 4320
 # decrypts .env.production using DOTENV_PRIVATE_KEY_PRODUCTION.
 overrides:
   "@next/env": "npm:@dotenvx/next-env@^2.5.6"
+  # Security patches within the same major, for parents that pin an exact old
+  # version Dependabot can't move: js-yaml via @vercel/frameworks, postcss via
+  # styled-components (Sanity Studio). Drop each once its parent catches up.
+  "js-yaml@3": "^3.15.2"
+  "postcss@8": "^8.5.23"
