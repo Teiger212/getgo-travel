@@ -1,16 +1,18 @@
 name: Post-Deploy Smoke
 
-# Runs after Vercel finishes a production deployment of getgo-travel-blej.
+# Runs after a getgo-travel-blej deployment is promoted to production.
 # Vercel→GitHub Deployments are disabled on purpose, so the trigger is Vercel's
 # repository_dispatch event (enabled via gitProviderOptions.
 # disableRepositoryDispatchEvents=false). See docs/research/e2e-in-ci.md.
+# `promoted`, not `success`: Deployment Checks hold a ready build until CI
+# passes (ADR-0001), so on `success` www still serves the previous deployment.
 #
 # It checks the public custom domain, so it needs no secrets. Payload values are
 # only used in `if:` and never interpolated into run: scripts.
 
 on:
   repository_dispatch:
-    types: [vercel.deployment.success]
+    types: [vercel.deployment.promoted]
 
 concurrency:
   group: post-deploy-smoke

@@ -39,6 +39,8 @@ jobs:
   # of pure overhead. Wall time is ~13s slower than parallel; billed minutes
   # are ~40% lower.
   checks:
+    # Vercel Deployment Checks requires this check by its display name, so
+    # renaming it holds every production deploy until the setting is updated.
     name: Lint, Typecheck, Test
     runs-on: ubuntu-24.04
     steps:

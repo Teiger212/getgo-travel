@@ -287,3 +287,10 @@ Ask in rounds. Each decision lists its options, the recommended answer **in bold
 | — | Enable Dependabot alerts + security updates now (10 critical / 74 high in `pnpm audit --prod`). |
 | — | Preview isolation (Step 1 of `preview-secret-isolation.md`): drop the prod key from Preview, add public Sanity vars + a preview-only `AUTH_SECRET`, `git.deploymentEnabled` `dependabot/**: false`, delete old previews. |
 | — | pnpm `strictDepBuilds: true`, with `@google/genai`, `@sentry/cli`, `protobufjs` and `msw` ignored for now. |
+
+## Update (2026-11-11, #23)
+
+- **D9, ignore script: removed.** `scripts/vercel-ignore-build.sh` and `ignoreCommand` are gone. The project has no dashboard ignore command either (`commandForIgnoringBuildStep: null`). Branch-level skipping lives in `git.deploymentEnabled` (`dependabot/**`). Docs-only branches now get a preview build, which costs a few build minutes and nothing else.
+- **D2, Deployment Checks:** the setting isn't exposed through the project API, so it's set in the dashboard: Project Settings → Deployment Checks → the GitHub check **`Lint, Typecheck, Test`**. Vercel lists checks by the job's display name, not its id `checks`, so renaming that job holds production until the setting is updated (comment in `ci.yml`). Don't pick the legacy project's `Vercel` status.
+- **Post-deploy smoke** now triggers on `vercel.deployment.promoted` instead of `success`. With the gate, `success` fires while www still serves the previous deployment.
+- **Verification:** _pending the proof pushes (a failing push held, the next green push promoted)._
