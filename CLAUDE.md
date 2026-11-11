@@ -39,7 +39,7 @@ See `docs/ARCHITECTURE.md` for the full request flow, routing map, and component
 Trunk-based, gated by Vercel ([ADR-0001](docs/adr/0001-trunk-based-delivery-gated-by-vercel-deployment-checks.md)). No secrets in GitHub or in non-production builds ([ADR-0002](docs/adr/0002-no-production-secrets-in-github-or-non-production-builds.md)). Detail and verification record: `docs/research/cicd-best-practice.md`.
 
 - **Small changes push straight to `main`; larger ones go through a PR** so `/code-review` has a diff. PR CI is advisory (no branch protection on this plan), so check it's green before merging.
-- **CI** (`.github/workflows/ci.yml`) runs on every push to `main` with **no path filters** — a skipped check would hold production forever. PRs skip docs/CI-only changes.
+- **CI** (`.github/workflows/ci.yml`) runs on every push to `main` with **no path filters** — a skipped check would hold production forever. PRs that only touch markdown, `docs/` or `.claude/` skip it (workflow changes still run).
 - **Gate:** Vercel builds every `main` push, then **Deployment Checks** hold it until the GitHub check **`Lint, Typecheck, Test`** passes. A red push stays staged and www keeps serving the previous deployment. Vercel matches the check by display name: renaming that job holds every deploy until the dashboard setting is updated. E2E runs on push but is not in the gate yet (#28).
 - **After promotion**, `post-deploy-smoke.yml` curls key pages on www (Vercel's `vercel.deployment.promoted` dispatch; Vercel→GitHub Deployments stay off). On failure it opens or comments on a **"Production smoke test failed"** issue assigned to the owner → rollback runbook below.
 - **Secrets:** GitHub Actions holds none; CI builds with public values and a throwaway `AUTH_SECRET`. Previews don't get the production dotenvx key, so contact/shortlist email and Studio draft mode don't work there. Vercel doesn't build `dependabot/**` branches.
@@ -52,8 +52,8 @@ Trunk-based, gated by Vercel ([ADR-0001](docs/adr/0001-trunk-based-delivery-gate
 Production broken (smoke-failure issue, error reports, a traveler)? Roll back first, fix second. Team scope: `teiger212s-projects`, project `getgo-travel-blej`.
 
 1. **Find the last good deployment:** `vercel ls getgo-travel-blej --environment production --scope teiger212s-projects`.
-2. **Roll back** (instant, no rebuild): `vercel rollback <last-good-url> --scope teiger212s-projects`, or dashboard → Deployments → ⋯ → Instant Rollback. Any deployment that was previously live in production and is still within retention is eligible.
-3. **Verify** www serves it: `vercel rollback status getgo-travel-blej --scope teiger212s-projects`, then load the broken page.
+2. **Roll back** (instant, no rebuild): `vercel rollback <last-good-url> --scope teiger212s-projects`, or dashboard → Deployments → ⋯ → Instant Rollback. Any deployment that was previously live in production is eligible, within retention (30 days, last 10 kept; older ones return 410 until restored).
+3. **Verify** www serves it: `vercel rollback status getgo-travel-blej --scope teiger212s-projects`, then load the broken page. A rollback does not trigger Post-Deploy Smoke, so check the pages yourself.
 4. **Fix forward on `main`** (revert or fix). CI runs and Vercel builds it, but **it will not go live**: a rollback turns off auto-assignment of the production domains.
 5. **Promote the fix** once `Lint, Typecheck, Test` is green: `vercel promote <fixed-deployment-url> --scope teiger212s-projects`. This turns auto-assignment back on. **Skip it and every later push to `main` silently stays staged.**
 6. Close the smoke-failure issue.
