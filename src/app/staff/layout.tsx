@@ -3,6 +3,12 @@ import type { Metadata, Viewport } from "next"
 import { notFound } from "next/navigation"
 import { auth, signOut } from "@/auth"
 
+// Staff pages are per-request (session, VERCEL_ENV gate). Without this, a
+// preview build prerenders /staff as a static 404, and rendering that 404 at
+// runtime reads headers and crashes with a 500 (#29). Production hit the same
+// error on routes without a page.
+export const dynamic = "force-dynamic"
+
 export const viewport: Viewport = { width: "device-width", initialScale: 1 }
 export const metadata: Metadata = { robots: "noindex" }
 
