@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/nextjs"
+import { productionOnly } from "./src/lib/env"
 
 /**
  * Sentry edge runtime config.
@@ -7,10 +8,13 @@ import * as Sentry from "@sentry/nextjs"
  * middleware/proxy (next-intl's proxy.ts) and any edge route handlers.
  * Edge runtime is a subset of Node, so we keep this config minimal.
  */
-if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+// Production only: previews and CI read the undecrypted DSN.
+const dsn = productionOnly(process.env.NEXT_PUBLIC_SENTRY_DSN, process.env.VERCEL_ENV)
+
+if (dsn) {
   Sentry.init({
-    dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-    environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV,
+    dsn,
+    environment: process.env.VERCEL_ENV,
     release: process.env.VERCEL_GIT_COMMIT_SHA,
 
     tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,

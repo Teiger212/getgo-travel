@@ -1,6 +1,7 @@
-import { withSentryConfig } from "@sentry/nextjs"
+import { type SentryBuildOptions, withSentryConfig } from "@sentry/nextjs/config"
 import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
+import { productionOnly } from "./src/lib/env"
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts")
 
@@ -74,6 +75,8 @@ const nextConfig: NextConfig = {
               "img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://images.pexels.com https://www.google-analytics.com https://www.googletagmanager.com",
               "font-src 'self'",
               "connect-src 'self' https://*.sanity.io https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://stats.g.doubleclick.net https://va.vercel-scripts.com https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io",
+              // Session Replay compresses recordings in a blob: worker.
+              "worker-src 'self' blob:",
               "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
@@ -88,17 +91,17 @@ const nextConfig: NextConfig = {
 
 // Sentry build-time options. Naming is bundler-agnostic — @sentry/nextjs v10
 // detects Turbopack vs Webpack automatically; these options apply to both.
-const sentryBuildOptions = {
-  // Source-map upload — activates only when SENTRY_AUTH_TOKEN is set in CI (Vercel).
+const sentryBuildOptions: SentryBuildOptions = {
+  // Source maps upload only on Vercel Production builds, the only ones that can
+  // decrypt the token. Previews, CI and local builds have no token (#21).
   // Org/project come from env so we never hard-code account identifiers in the repo.
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-  authToken: process.env.SENTRY_AUTH_TOKEN,
+  org: productionOnly(process.env.SENTRY_ORG, process.env.VERCEL_ENV),
+  project: productionOnly(process.env.SENTRY_PROJECT, process.env.VERCEL_ENV),
+  authToken: productionOnly(process.env.SENTRY_AUTH_TOKEN, process.env.VERCEL_ENV),
   silent: !process.env.CI,
   widenClientFileUpload: true,
   // Tunnel Sentry requests through our own route to sidestep ad blockers.
   tunnelRoute: "/monitoring",
-  hideSourceMaps: true,
   // Webpack-specific options. Not used at runtime on Turbopack, but preserved
   // so any future fallback build keeps the same behavior.
   webpack: {

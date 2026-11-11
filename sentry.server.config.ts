@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/nextjs"
+import { productionOnly } from "./src/lib/env"
 
 /**
  * Sentry server-side config (Node.js runtime).
@@ -7,10 +8,13 @@ import * as Sentry from "@sentry/nextjs"
  * file to match Sentry's recommended Next.js SDK layout:
  *   https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
  */
-if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+// Production only: previews and CI read the undecrypted DSN.
+const dsn = productionOnly(process.env.NEXT_PUBLIC_SENTRY_DSN, process.env.VERCEL_ENV)
+
+if (dsn) {
   Sentry.init({
-    dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-    environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV,
+    dsn,
+    environment: process.env.VERCEL_ENV,
     release: process.env.VERCEL_GIT_COMMIT_SHA,
 
     // 100 % in dev, 10 % in prod. Revisit once we see real traffic + cost curve.

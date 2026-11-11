@@ -1,16 +1,20 @@
 import * as Sentry from "@sentry/nextjs"
+import { productionOnly } from "./src/lib/env"
 
 /**
  * Next.js 15.3+ client-side instrumentation — runs once when the browser
  * first loads the app shell.
  *   https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
  */
-if (typeof window !== "undefined" && process.env.NEXT_PUBLIC_SENTRY_DSN) {
+// Production only: previews and CI builds inline the undecrypted DSN.
+const dsn = productionOnly(process.env.NEXT_PUBLIC_SENTRY_DSN, process.env.NEXT_PUBLIC_VERCEL_ENV)
+
+if (typeof window !== "undefined" && dsn) {
   const isDev = process.env.NODE_ENV === "development"
 
   Sentry.init({
-    dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-    environment: process.env.NEXT_PUBLIC_VERCEL_ENV ?? "development",
+    dsn,
+    environment: process.env.NEXT_PUBLIC_VERCEL_ENV,
     release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA,
 
     // 100 % in dev, 10 % in prod. Vercel Speed Insights already covers Core Web

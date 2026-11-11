@@ -1,6 +1,9 @@
 import Script from "next/script"
+import { productionOnly } from "@/lib/env"
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+// Production only: previews and CI read the undecrypted ID, and must not
+// count visits against the production property anyway.
+const GA_ID = productionOnly(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, process.env.VERCEL_ENV)
 
 export function GoogleAnalytics() {
   if (!GA_ID) return null
