@@ -12,7 +12,7 @@ interface SignInPageProps {
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
   const { callbackUrl } = await searchParams
-  const redirectTo = callbackUrl ?? "/staff/walk-in"
+  const redirectTo = callbackUrl ?? "/staff"
 
   return (
     <main className="min-h-[calc(100vh-49px)] bg-neutral-50 px-4 py-16">

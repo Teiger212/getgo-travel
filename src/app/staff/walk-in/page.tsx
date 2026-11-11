@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
+import { isWalkInAvailable } from "@/lib/walk-in-availability"
 import { WalkInForm } from "./walk-in-form"
 
 export const metadata: Metadata = {
@@ -7,6 +9,10 @@ export const metadata: Metadata = {
 }
 
 export default function WalkInPage() {
+  if (!isWalkInAvailable()) {
+    redirect("/staff")
+  }
+
   return (
     <main className="min-h-screen bg-neutral-50 px-4 py-10">
       <div className="mx-auto max-w-lg">
