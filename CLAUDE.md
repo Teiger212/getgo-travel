@@ -46,7 +46,10 @@ Trunk-based, gated by Vercel ([ADR-0001](docs/adr/0001-trunk-based-delivery-gate
 - **Install scripts are allow-listed.** `strictDepBuilds` fails any install where a dependency has an install script not listed in `allowBuilds` (`pnpm-workspace.yaml`). After `pnpm add`, review the script and list the package as `true` or `false`. pnpm refuses to resolve versions under 3 days old (`minimumReleaseAge`), including a manual `pnpm add` of a fresh security fix, which needs a `minimumReleaseAgeExclude` entry. Dependabot security PRs aren't delayed.
 - **Actions are SHA-pinned and allow-listed** (#24). Every `uses:` is a full commit SHA with a `# vX.Y.Z` comment; the repo enforces it (`sha_pinning_required`) and only allows the five actions in use (`gh api repos/Teiger212/getgo-travel/actions/permissions/selected-actions`). Before adding a **new** action, add `owner/repo@*` to that list, or `Lint, Typecheck, Test` fails at startup and every production deploy stays held. Dependabot bumps of listed actions need nothing.
 - **Dependabot PRs are merged by hand** once CI is green. No auto-merge: a `GITHUB_TOKEN` merge doesn't trigger CI, and a merge token would be a secret.
-- **Staging** is an optional pre-flight for risky changes, built the first time one needs it. It doesn't exist yet.
+- **Staging** is an optional pre-flight for risky changes (ADR-0001), not a step every change takes.
+  - **Use:** `git push -f origin <branch>:staging`, check https://getgo-travel-git-staging-teiger212s-projects.vercel.app (Vercel login), then merge to `main`. Push to `staging` *before* `main`: Vercel skips a commit it has already deployed.
+  - **Setup:** Vercel custom environment `staging` (tracks branch `staging`) with three variables: public Sanity id, dataset `staging`, and its own `AUTH_SECRET`. No production key, so contact/shortlist email, `/staff`, Sentry and GA are all off there (`VERCEL_ENV` is `preview`).
+  - Use the branch URL. The environment's own `getgo-travel-env-staging-…` alias returns 502 `DNS_HOSTNAME_NOT_FOUND` on any page next-intl rewrites (`/`, `/cruises`).
 - Git hooks (pre-commit: Biome autofix on staged files; pre-push: `tsc` + Biome errors) are advisory — `--no-verify` skips them. CI is the backstop.
 
 ### Rollback runbook
