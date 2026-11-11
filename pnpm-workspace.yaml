@@ -21,7 +21,8 @@ allowBuilds:
 # Refuse to resolve versions published less than 3 days ago (minutes).
 # Dependabot bypasses this for security updates, and pnpm 10 doesn't recheck
 # versions already in the lockfile, so `--frozen-lockfile` installs of a
-# security-update PR still pass.
+# security-update PR still pass. pnpm 11 does recheck lockfile entries: revisit
+# this before upgrading, or CI will fail on young security fixes.
 minimumReleaseAge: 4320
 
 # Next's env loader can't decrypt dotenvx files, so at runtime on Vercel every
