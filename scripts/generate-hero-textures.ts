@@ -160,7 +160,9 @@ async function processAsset(spec: AssetSpec) {
   const raw = await generateImage(spec)
 
   // Resize to target size
-  let processed = await sharp(raw).resize(SIZE, SIZE).png().toBuffer()
+  // sharp 0.35 types toBuffer() as Buffer<ArrayBuffer>; widen so the
+  // post-processing helpers (Buffer<ArrayBufferLike>) can be assigned.
+  let processed: Buffer = await sharp(raw).resize(SIZE, SIZE).png().toBuffer()
 
   // Post-process if needed
   if (spec.postProcess === "heightmap") {

@@ -14,7 +14,7 @@
 import { GoogleGenAI } from "@google/genai"
 import { access, mkdir, readFile } from "fs/promises"
 import path from "path"
-import sharp from "sharp"
+import sharp, { type ResizeOptions } from "sharp"
 
 // ---------------------------------------------------------------------------
 // Config
@@ -227,7 +227,7 @@ async function processAsset(ai: GoogleGenAI, asset: AssetDef): Promise<boolean> 
   try {
     const buf = await generateImage(ai, asset.prompt)
 
-    const resizeOptions: sharp.ResizeOptions = { fit: asset.fit }
+    const resizeOptions: ResizeOptions = { fit: asset.fit }
     if (asset.background) {
       resizeOptions.background = asset.background
     }
