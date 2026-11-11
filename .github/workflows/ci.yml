@@ -103,11 +103,13 @@ jobs:
           cat next-start.log; exit 1
 
       # Not cached: Playwright advises against caching browsers, and the
-      # download is ~10s. The time is in --with-deps apt packages, which the
-      # 24.04 image mostly ships already (26.04 doesn't: Playwright <1.61
-      # refuses it and its apt step took 2m41s). Keep runners pinned.
+      # download is ~10s. No --with-deps: the 24.04 image ships Chrome's shared
+      # libraries, and the apt step only added an apt-get update against the
+      # Ubuntu mirrors, which failed E2E whenever runner DNS couldn't resolve
+      # them (2026-11-11). A missing library fails loudly at browser launch.
+      # Keep runners pinned (26.04 needs Playwright >=1.61 and its deps).
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install chromium
 
       - name: Run Playwright tests
         run: pnpm exec playwright test
