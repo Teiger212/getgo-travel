@@ -1,11 +1,18 @@
 name: CI
 
-# Runs on PRs only. It's advisory: branch protection isn't available on this
-# private Free-plan repo, so check that CI is green before merging.
+# Runs on every push to main and on PRs to main. On push runs, the `checks` job
+# is what Vercel Deployment Checks wait on before promoting to production
+# (ADR-0001; E2E joins once stable, D8 in docs/research/cicd-best-practice.md). PR runs
+# are advisory: branch protection isn't available on this private Free-plan
+# repo, so check that CI is green before merging.
 # No secrets: E2E builds and serves the site inside the job against the public
 # Sanity dataset (see docs/research/e2e-in-ci.md).
 
 on:
+  push:
+    # No path filters here: a skipped run would hold the production deploy
+    # forever once Deployment Checks require it (ADR-0001; research D9). Keep it that way.
+    branches: [main]
   pull_request:
     branches: [main]
     paths-ignore:
@@ -17,7 +24,9 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel superseded PR runs only. On main every commit gets a full run, so a
+  # quick follow-up push can't cancel the run its deploy is waiting on.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NODE_VERSION: "22"
