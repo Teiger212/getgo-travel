@@ -1,12 +1,28 @@
 packages: []
 
-onlyBuiltDependencies:
-  - sharp
-  - "@biomejs/biome"
-  - esbuild
-  - "@parcel/watcher"
-  - "@swc/core"
-  - msw
+# Supply-chain safeguards (#18). The one place install scripts are reviewed:
+# `true` runs the package's install script, `false` skips it on purpose.
+# strictDepBuilds fails the install when a dependency has an install script
+# that isn't listed here, instead of silently skipping it. A new dependency
+# with an install script must be reviewed and added before installs pass.
+strictDepBuilds: true
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true
+  sharp: true
+  # Skipped since before strict mode; kept off so installs behave as before.
+  "@google/genai": false
+  "@sentry/cli": false
+  protobufjs: false
+  # Transitive via vitest; its postinstall only copies a service worker we don't use.
+  msw: false
+
+# Refuse to resolve versions published less than 3 days ago (minutes).
+# Dependabot bypasses this for security updates, and pnpm 10 doesn't recheck
+# versions already in the lockfile, so `--frozen-lockfile` installs of a
+# security-update PR still pass.
+minimumReleaseAge: 4320
 
 # Next's env loader can't decrypt dotenvx files, so at runtime on Vercel every
 # server secret was the literal `encrypted:…` string (#11). The dotenvx drop-in
