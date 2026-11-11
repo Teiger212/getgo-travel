@@ -2,9 +2,6 @@
  * Quarantined E2E tests: stale against the current UI, excluded from runs
  * until fixed or deleted. Tracked in #15; remove an entry once its test passes.
  * playwright.config.ts turns this list into a grepInvert pattern.
- *
- * Cap: 36 stale entries + the 4 CI-only entries at the end (second-strike
- * policy, D6 in docs/research/cicd-best-practice.md). Don't grow past 40.
  */
 export const QUARANTINED: ReadonlyArray<{ file: string; title: string }> = [
   { file: "blog-filters.spec.ts", title: "Blog filters empty state when no posts match filter" },

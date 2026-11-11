@@ -97,7 +97,7 @@ Primary sources only. Everything was read-only: no setting, secret value or repo
 **Flaky and quarantine policy** (proposed):
 1. A test that goes flaky or fails outside quarantine twice in a week is quarantined the same day, with an issue reference.
 2. #15 sets a burn-down date. Entries older than it get fixed or **deleted**.
-3. No net growth: the list may not get longer than 36.
+3. ~~No net growth: the list may not get longer than 36.~~ Dropped 2026-11-11: no cap, the quarantine is being cleared this week instead.
 4. Keep `retries: 2` for now. Switch on `--fail-on-flaky-tests` once quarantine is below 10.
 
 PR #13's 2 failures and 2 flaky tests (`cruise-filters` sort, `shortlist-flow` vi, `i18n` disabled-locale, `mobile` nav) need triage before any gate means anything. Re-run them on `main`'s code with 1.65 first, to separate drift from bump regressions.
@@ -239,7 +239,7 @@ Ask in rounds. Each decision lists its options, the recommended answer **in bold
 - **D5. Runner and Playwright fix.** Pin 24.04 / bump Playwright / container image. **Bump plus pin.** Ask why `a202785` reverted the pin. → D6
 
 ### Round 2: what runs where
-- **D6. Flaky policy.** Tolerate retries / quarantine-on-second-strike with a cap / fail on flaky now. **Quarantine on the second strike, cap at 36, burn-down date on #15.** Depends on D5. → D8
+- **D6. Flaky policy.** Tolerate retries / quarantine-on-second-strike with a cap / fail on flaky now. **Quarantine on the second strike, burn-down date on #15.** (Cap dropped 2026-11-11.) Depends on D5. → D8
 - **D7. Where E2E runs.** PR only / PR + push `main` / staging only. **PR (Dependabot) + push `main`. Staging only for pre-flight.** Depends on D2, D4.
 - **D8. Which jobs are Deployment Checks?** `checks` only / `checks` + `E2E`. **Both, once D6 has made E2E trustworthy. `checks` alone until then.** E2E reads the *production* Sanity dataset, so a content edit could block a code deploy. Depends on D2, D6.
 - **D9. Path filtering on `main`.** Keep `paths-ignore` / none. **None on `push: main`.** A skipped check holds prod forever. Fix or delete the Vercel ignore script. Depends on D2.
@@ -271,7 +271,7 @@ Ask in rounds. Each decision lists its options, the recommended answer **in bold
 | D3 | Direct pushes to `main` stay allowed. |
 | D4 | `staging` = optional pre-flight, built when a risky change first needs it. Not a promotion step. |
 | D5 | Pin runners to `ubuntu-24.04` and take Playwright 1.65 (#13). |
-| D6 | Flaky policy: quarantine on the second strike, cap 36 stale + 4 CI-only = **40** (amended 2026-11-11, #19), #15 burn-down by **2026-11-30**. |
+| D6 | Flaky policy: quarantine on the second strike, no cap (dropped 2026-11-11), #15 burn-down by **2026-11-30**. |
 | D7 | E2E runs on `push: main` and on Dependabot PRs. **No browser cache** (amended 2026-11-11, #19): Playwright advises against it, the download is ~10s, and the old 3 min was apt deps on 26.04; the 24.04 pin brought the install step to 22s. PR path filters skip docs/CI-only changes. |
 | D8 | Deployment Checks wait on `checks` only, at first. Add E2E after D6 makes it trustworthy (it reads the live Sanity data). |
 | D9 | No path filters on `push: main`. Fix or delete `scripts/vercel-ignore-build.sh` (its merge-base lookup fails on Vercel, so it never skips). |
