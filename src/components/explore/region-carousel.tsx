@@ -90,6 +90,7 @@ export function RegionCarousel() {
         <div className="mt-4 flex items-center justify-center gap-1">
           {scrollSnaps.map((_, index) => (
             <button
+              // biome-ignore lint/suspicious/noArrayIndexKey: one dot per snap position; the index is the identity
               key={index}
               type="button"
               aria-label={`Go to slide ${index + 1}`}

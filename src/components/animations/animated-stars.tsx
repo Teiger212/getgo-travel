@@ -21,6 +21,7 @@ export function AnimatedStars({ count, size = "md", delay = 0 }: AnimatedStarsPr
     <div ref={ref} className="flex gap-0.5">
       {Array.from({ length: count }).map((_, i) => (
         <m.div
+          // biome-ignore lint/suspicious/noArrayIndexKey: a star's position is its identity
           key={i}
           initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.3 }}
           animate={

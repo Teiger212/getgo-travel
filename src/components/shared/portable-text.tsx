@@ -107,10 +107,15 @@ function buildComponents(idByKey?: Record<string, string>): PortableTextComponen
         return (
           <div className="my-8 grid grid-cols-2 gap-2 md:grid-cols-3">
             {value.images.map(
-              (img: { asset?: { _ref: string }; alt?: string; caption?: string }, i: number) => {
+              (img: {
+                _key?: string
+                asset?: { _ref: string }
+                alt?: string
+                caption?: string
+              }) => {
                 if (!img.asset) return null
                 return (
-                  <figure key={i}>
+                  <figure key={img._key ?? img.asset._ref}>
                     <Image
                       src={urlFor(img).width(400).auto("format").quality(80).url()}
                       alt={img.alt || ""}

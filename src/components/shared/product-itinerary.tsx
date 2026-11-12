@@ -36,6 +36,7 @@ function ActivityList({ activities }: { activities?: ItineraryActivity[] | null 
   return (
     <ul className="space-y-4 text-muted-foreground">
       {activities.map((activity, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: plain CMS strings that can repeat; the list never reorders
         <li key={i} className="flex items-start gap-3">
           <span className="mt-0.5 shrink-0 text-xs font-medium text-muted-foreground/60 tabular-nums">
             {activity.time}

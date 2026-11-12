@@ -164,6 +164,7 @@ export function ShortlistComparisonEmail({
               {tipsHeading}
             </Heading>
             {decisionTips.map((tip, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: static email markup, rendered once
               <Text key={`tip-${i}`} style={tipTextStyle}>
                 • {tip}
               </Text>

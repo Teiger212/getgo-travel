@@ -75,13 +75,18 @@ export function CruiseFilters({
     [setParam, locale, pathname],
   )
 
+  // Booleans, not the array: the `lockedFilters = []` default is a new array
+  // every render, which would recompute the sections every time.
+  const locationLocked = lockedFilters.includes("location")
+  const durationLocked = lockedFilters.includes("duration")
+
   const sections: FilterSection[] = useMemo(
     () => [
       {
         id: "location",
         label: t("location"),
         icon: MapPin,
-        disabled: lockedFilters.includes("location"),
+        disabled: locationLocked,
         options: [
           { value: "halong", label: t("locationHalong") },
           { value: "lanha", label: t("locationLanha") },
@@ -95,7 +100,7 @@ export function CruiseFilters({
         id: "duration",
         label: t("duration"),
         icon: Clock,
-        disabled: lockedFilters.includes("duration"),
+        disabled: durationLocked,
         options: [
           { value: "day", label: t("dayTrip") },
           { value: "overnight", label: t("overnight") },
@@ -113,7 +118,7 @@ export function CruiseFilters({
         onChange: (value, checked) => trackedHandleMultiChange("bestFor", value, checked),
       },
     ],
-    [t, tl, tc, getParamValues, trackedHandleMultiChange],
+    [t, tc, locationLocked, durationLocked, getParamValues, trackedHandleMultiChange],
   )
 
   const sortOptions: SortOptionConfig[] = useMemo(

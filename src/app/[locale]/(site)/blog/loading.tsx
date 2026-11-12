@@ -11,6 +11,7 @@ export default function BlogLoading() {
 
         <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length skeleton, never reorders
             <div key={i} className="space-y-3">
               <Skeleton className="aspect-[16/9] w-full rounded-xl" />
               <Skeleton className="h-4 w-20" />

@@ -89,13 +89,18 @@ export function TourFilters({
     [setParam, locale, pathname],
   )
 
+  // Booleans, not the array: the `lockedFilters = []` default is a new array
+  // every render, which would recompute the sections every time.
+  const regionLocked = lockedFilters.includes("region")
+  const durationLocked = lockedFilters.includes("duration")
+
   const sections: FilterSection[] = useMemo(
     () => [
       {
         id: "region",
         label: t("regionFilter"),
         icon: MapPin,
-        disabled: lockedFilters.includes("region"),
+        disabled: regionLocked,
         options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
         activeValues: getParamValues("region"),
         onChange: (value, checked) => trackedHandleMultiChange("region", value, checked),
@@ -104,7 +109,7 @@ export function TourFilters({
         id: "duration",
         label: t("duration"),
         icon: Clock,
-        disabled: lockedFilters.includes("duration"),
+        disabled: durationLocked,
         options: [
           { value: "day", label: t("dayTours") },
           { value: "short", label: t("shortDuration") },
@@ -123,7 +128,7 @@ export function TourFilters({
         onChange: (value, checked) => trackedHandleMultiChange("bestFor", value, checked),
       },
     ],
-    [t, tl, tc, getParamValues, trackedHandleMultiChange],
+    [t, tc, regionLocked, durationLocked, getParamValues, trackedHandleMultiChange],
   )
 
   const sortOptions: SortOptionConfig[] = useMemo(

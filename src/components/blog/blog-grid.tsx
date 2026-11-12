@@ -74,6 +74,7 @@ function BlogGridSkeleton() {
   return (
     <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
       {Array.from({ length: 6 }).map((_, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length skeleton, never reorders
         <div key={i}>
           <Skeleton className="aspect-video rounded-lg" />
           <Skeleton className="mt-4 h-4 w-3/4" />
