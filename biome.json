@@ -16,12 +16,7 @@
       "!**/node_modules",
       "!**/next-env.d.ts",
       "!src/sanity/types.generated.ts",
-      "!scripts/*.*",
-      "!scripts/data",
-      "!scripts/daily-ui",
-      "!scripts/lib",
-      "!scripts/prompts",
-      "!scripts/sonnet-translate",
+      "!scripts",
       "!**/*.md"
     ]
   },
