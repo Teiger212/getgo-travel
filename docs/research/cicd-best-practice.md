@@ -241,7 +241,7 @@ Ask in rounds. Each decision lists its options, the recommended answer **in bold
 ### Round 2: what runs where
 - **D6. Flaky policy.** Tolerate retries / quarantine-on-second-strike with a cap / fail on flaky now. **Quarantine on the second strike, burn-down date on #15.** (Cap dropped 2026-11-11.) Depends on D5. → D8
 - **D7. Where E2E runs.** PR only / PR + push `main` / staging only. **PR (Dependabot) + push `main`. Staging only for pre-flight.** Depends on D2, D4.
-- **D8. Which jobs are Deployment Checks?** `checks` only / `checks` + `E2E`. **Both, once D6 has made E2E trustworthy. `checks` alone until then.** E2E reads the *production* Sanity dataset, so a content edit could block a code deploy. Depends on D2, D6.
+- **D8. Which jobs are Deployment Checks?** `checks` only / `checks` + `E2E`. **`checks` only** (amended 2026-11-12, #28 not planned; was "both, once D6 has made E2E trustworthy"). E2E reads the *production* Sanity dataset, so a content edit could block a code deploy. Depends on D2, D6.
 - **D9. Path filtering on `main`.** Keep `paths-ignore` / none. **None on `push: main`.** A skipped check holds prod forever. Fix or delete the Vercel ignore script. Depends on D2.
 
 ### Round 3: dependencies
@@ -273,7 +273,7 @@ Ask in rounds. Each decision lists its options, the recommended answer **in bold
 | D5 | Pin runners to `ubuntu-24.04` and take Playwright 1.65 (#13). |
 | D6 | Flaky policy: quarantine on the second strike, no cap (dropped 2026-11-11), #15 burn-down by **2026-11-30**. |
 | D7 | E2E runs on `push: main` and on Dependabot PRs. **No browser cache** (amended 2026-11-11, #19): Playwright advises against it, the download is ~10s, and the old 3 min was apt deps on 26.04; the 24.04 pin brought the install step to 22s. PR path filters skip docs/CI-only changes. |
-| D8 | Deployment Checks wait on `checks` only, at first. Add E2E after D6 makes it trustworthy (it reads the live Sanity data). |
+| D8 | Deployment Checks wait on `checks` only. E2E stays advisory (amended 2026-11-12, #28): it reads the live Sanity data, and at one-person scale smoke tests plus instant rollback cover the gap. |
 | D9 | No path filters on `push: main`. Fix or delete `scripts/vercel-ignore-build.sh` (its merge-base lookup fails on Vercel, so it never skips). |
 | D10 | Dependabot PRs are merged manually; no auto-merge ([ADR-0002](../adr/0002-no-production-secrets-in-github-or-non-production-builds.md)). |
 | D11 | Dependabot cooldown 7 days; pnpm `minimumReleaseAge` 3 days. Security updates bypass both. Verify pnpm doesn't block security PRs. |

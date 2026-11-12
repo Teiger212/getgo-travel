@@ -2,7 +2,7 @@ name: CI
 
 # Runs on every push to main and on PRs to main. On push runs, the `checks` job
 # is what Vercel Deployment Checks wait on before promoting to production
-# (ADR-0001; E2E joins once stable, D8 in docs/research/cicd-best-practice.md). PR runs
+# (ADR-0001). E2E stays advisory (D8 in docs/research/cicd-best-practice.md). PR runs
 # are advisory: branch protection isn't available on this private Free-plan
 # repo, so check that CI is green before merging.
 # No secrets: E2E builds and serves the site inside the job against the public
