@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 import { Suspense, useMemo } from "react"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { EmptyState } from "@/components/shared/empty-state"
+import { SkeletonGrid } from "@/components/shared/skeleton-grid"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -72,16 +73,16 @@ interface BlogGridProps {
 
 function BlogGridSkeleton() {
   return (
-    <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
-      {Array.from({ length: 6 }).map((_, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length skeleton, never reorders
-        <div key={i}>
-          <Skeleton className="aspect-video rounded-lg" />
-          <Skeleton className="mt-4 h-4 w-3/4" />
-          <Skeleton className="mt-2 h-3 w-1/2" />
-        </div>
-      ))}
-    </div>
+    <SkeletonGrid
+      count={6}
+      className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10"
+    >
+      <div>
+        <Skeleton className="aspect-video rounded-lg" />
+        <Skeleton className="mt-4 h-4 w-3/4" />
+        <Skeleton className="mt-2 h-3 w-1/2" />
+      </div>
+    </SkeletonGrid>
   )
 }
 
