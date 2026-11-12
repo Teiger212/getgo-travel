@@ -16,15 +16,15 @@ test.describe("Image Gallery Lightbox", () => {
 
   test("opens lightbox from main image", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     const cardLink = page.locator("a[href*='/cruises/']").first()
     await expect(cardLink).toBeVisible()
     await cardLink.click()
     await page.waitForURL(/\/cruises\//)
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
-    const galleryButton = page.getByLabel("View full gallery")
+    const galleryButton = page.getByLabel("View full gallery").first()
     await expect(galleryButton).toBeVisible()
     await galleryButton.click()
 
@@ -36,14 +36,14 @@ test.describe("Image Gallery Lightbox", () => {
 
   test("navigates to next image", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     const cardLink = page.locator("a[href*='/cruises/']").first()
     await expect(cardLink).toBeVisible()
     await cardLink.click()
     await page.waitForURL(/\/cruises\//)
 
-    const galleryButton = page.getByLabel("View full gallery")
+    const galleryButton = page.getByLabel("View full gallery").first()
     await expect(galleryButton).toBeVisible()
     await galleryButton.click()
 
@@ -59,14 +59,14 @@ test.describe("Image Gallery Lightbox", () => {
 
   test("navigates to previous image", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     const cardLink = page.locator("a[href*='/cruises/']").first()
     await expect(cardLink).toBeVisible()
     await cardLink.click()
     await page.waitForURL(/\/cruises\//)
 
-    const galleryButton = page.getByLabel("View full gallery")
+    const galleryButton = page.getByLabel("View full gallery").first()
     await expect(galleryButton).toBeVisible()
     await galleryButton.click()
 
@@ -86,14 +86,14 @@ test.describe("Image Gallery Lightbox", () => {
 
   test("keyboard navigation works", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     const cardLink = page.locator("a[href*='/cruises/']").first()
     await expect(cardLink).toBeVisible()
     await cardLink.click()
     await page.waitForURL(/\/cruises\//)
 
-    const galleryButton = page.getByLabel("View full gallery")
+    const galleryButton = page.getByLabel("View full gallery").first()
     await expect(galleryButton).toBeVisible()
     await galleryButton.click()
 
@@ -109,14 +109,14 @@ test.describe("Image Gallery Lightbox", () => {
 
   test("closes lightbox", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     const cardLink = page.locator("a[href*='/cruises/']").first()
     await expect(cardLink).toBeVisible()
     await cardLink.click()
     await page.waitForURL(/\/cruises\//)
 
-    const galleryButton = page.getByLabel("View full gallery")
+    const galleryButton = page.getByLabel("View full gallery").first()
     await expect(galleryButton).toBeVisible()
     await galleryButton.click()
 

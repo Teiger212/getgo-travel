@@ -16,8 +16,6 @@ test.describe("Tour Grid Filters", () => {
 
   test("tour page loads with cards", async ({ page }) => {
     await page.goto("/tours")
-    await expect(page.locator("main")).toBeVisible()
-
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
     const count = await cards.count()
@@ -26,44 +24,26 @@ test.describe("Tour Grid Filters", () => {
 
   test("region filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/tours")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
 
-    const cards = page.locator("[data-slot='card']")
-    await expect(cards.first()).toBeVisible()
+    await page.getByRole("button", { name: /^Region/ }).click()
+    await page.getByRole("checkbox", { name: "Hanoi" }).click()
 
-    // The desktop sidebar uses accordion sections collapsed by default — expand
-    // Region before asserting on its checkbox, matching cruise-filters.spec.ts.
-    // The previous count()-then-skip pattern silently skipped every run because
-    // the accordion's children aren't queryable until the trigger is clicked.
-    const sidebar = page.locator(".hidden.lg\\:block")
-    await sidebar.getByRole("button", { name: /region/i }).click()
-    const firstRegion = sidebar.locator("[id^='region-']").first()
-    await expect(firstRegion).toBeVisible({ timeout: 10_000 })
-    await firstRegion.click()
-
-    await expect(page).toHaveURL(/region=/)
+    await expect(page).toHaveURL(/region=hanoi/)
   })
 
   test("duration filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/tours")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
 
-    const cards = page.locator("[data-slot='card']")
-    await expect(cards.first()).toBeVisible()
+    await page.getByRole("button", { name: /^Duration/ }).click()
+    await page.getByRole("checkbox", { name: "Short (2–7 days)" }).click()
 
-    const sidebar = page.locator(".hidden.lg\\:block")
-    await sidebar.getByRole("button", { name: /duration/i }).click()
-    const firstDuration = sidebar.locator("[id^='duration-']").first()
-    await expect(firstDuration).toBeVisible({ timeout: 10_000 })
-    await firstDuration.click()
-
-    await expect(page).toHaveURL(/duration=/)
+    await expect(page).toHaveURL(/duration=short/)
   })
 
   test("featured hero card visible with no filters", async ({ page }) => {
     await page.goto("/tours")
-    await expect(page.locator("main")).toBeVisible()
-
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
@@ -78,26 +58,17 @@ test.describe("Tour Grid Filters", () => {
 
   test("featured hero card hidden when filter is active", async ({ page }) => {
     await page.goto("/tours?duration=day")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     await expect(page.getByText("Editor's Pick")).toHaveCount(0)
   })
 
   test("sort filter updates URL", async ({ page }) => {
     await page.goto("/tours")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
 
-    const cards = page.locator("[data-slot='card']")
-    await expect(cards.first()).toBeVisible()
-
-    const sidebar = page.locator(".hidden.lg\\:block")
-    const sortTrigger = sidebar.locator("button[data-slot='select-trigger']").first()
-    await expect(sortTrigger).toBeVisible()
-    await sortTrigger.click()
-
-    const priceOption = page.getByRole("option", { name: /low.*high/i })
-    await expect(priceOption).toBeVisible()
-    await priceOption.click()
+    await page.getByRole("combobox").filter({ hasText: "Top rated" }).click()
+    await page.getByRole("option", { name: "Price: low to high" }).click()
 
     await expect(page).toHaveURL(/sort=price-asc/)
   })

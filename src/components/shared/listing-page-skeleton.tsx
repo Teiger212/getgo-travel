@@ -12,7 +12,7 @@ interface ListingPageSkeletonProps {
 export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeletonProps) {
   if (variant === "banner") {
     return (
-      <main className="pb-6 sm:pb-9">
+      <div className="pb-6 sm:pb-9">
         {/* Stands in for the photograph + parchment wash, at the banner's own height. */}
         <div className="relative isolate overflow-hidden bg-[#f5f0e8] lg:min-h-[540px]">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8 lg:pb-28">
@@ -62,13 +62,13 @@ export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeleton
             ))}
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
   if (variant === "banded") {
     return (
-      <main className="pb-6 sm:pb-9">
+      <div className="pb-6 sm:pb-9">
         <div className="border-b border-border/60 bg-[#f5f0e8]">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
             <Skeleton className="mb-6 h-4 w-40 bg-black/5" />
@@ -100,12 +100,12 @@ export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeleton
             ))}
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main className="py-6 sm:py-9">
+    <div className="py-6 sm:py-9">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Skeleton className="mb-6 h-4 w-40" />
 
@@ -150,6 +150,6 @@ export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeleton
           </div>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

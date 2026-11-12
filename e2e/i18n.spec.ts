@@ -55,7 +55,6 @@ test.describe("i18n Language Switcher", () => {
 
     // URL should change to /vi/cruises (path preserved)
     await page.waitForURL(/\/vi\/cruises/)
-    await page.waitForLoadState("networkidle")
     await expect(page.locator("html")).toHaveAttribute("lang", "vi")
 
     // Page content should still be visible
