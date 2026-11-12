@@ -1,4 +1,15 @@
+import { SkeletonGrid } from "@/components/shared/skeleton-grid"
 import { Skeleton } from "@/components/ui/skeleton"
+
+/** Placeholder for a product card, shared by every grid on this page. */
+const productCard = (
+  <div className="space-y-3">
+    <Skeleton className="aspect-[4/3] w-full rounded-xl" />
+    <Skeleton className="h-5 w-3/4" />
+    <Skeleton className="h-4 w-1/2" />
+    <Skeleton className="h-4 w-1/3" />
+  </div>
+)
 
 interface ListingPageSkeletonProps {
   /**
@@ -51,17 +62,12 @@ export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeleton
 
           <Skeleton className="mt-8 h-64 w-full rounded-xl lg:mt-10" />
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length skeleton, never reorders
-              <div key={i} className="space-y-3">
-                <Skeleton className="aspect-[4/3] w-full rounded-xl" />
-                <Skeleton className="h-5 w-3/4" />
-                <Skeleton className="h-4 w-1/2" />
-                <Skeleton className="h-4 w-1/3" />
-              </div>
-            ))}
-          </div>
+          <SkeletonGrid
+            count={8}
+            className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4"
+          >
+            {productCard}
+          </SkeletonGrid>
         </div>
       </div>
     )
@@ -90,17 +96,12 @@ export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeleton
 
           <Skeleton className="mt-8 h-64 w-full rounded-xl lg:mt-10" />
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length skeleton, never reorders
-              <div key={i} className="space-y-3">
-                <Skeleton className="aspect-[4/3] w-full rounded-xl" />
-                <Skeleton className="h-5 w-3/4" />
-                <Skeleton className="h-4 w-1/2" />
-                <Skeleton className="h-4 w-1/3" />
-              </div>
-            ))}
-          </div>
+          <SkeletonGrid
+            count={8}
+            className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4"
+          >
+            {productCard}
+          </SkeletonGrid>
         </div>
       </div>
     )
@@ -139,17 +140,12 @@ export function ListingPageSkeleton({ variant = "sidebar" }: ListingPageSkeleton
 
             <Skeleton className="h-52 w-full rounded-xl" />
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length skeleton, never reorders
-                <div key={i} className="space-y-3">
-                  <Skeleton className="aspect-[4/3] w-full rounded-xl" />
-                  <Skeleton className="h-5 w-3/4" />
-                  <Skeleton className="h-4 w-1/2" />
-                  <Skeleton className="h-4 w-1/3" />
-                </div>
-              ))}
-            </div>
+            <SkeletonGrid
+              count={6}
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {productCard}
+            </SkeletonGrid>
           </div>
         </div>
       </div>
