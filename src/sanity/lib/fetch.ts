@@ -8,6 +8,12 @@ import type {
   SanitySiteSettings,
   SanityTour,
 } from "../types"
+import {
+  BLOG_POST_DETAIL_TAGS,
+  type CacheTag,
+  CRUISE_DETAIL_TAGS,
+  TOUR_DETAIL_TAGS,
+} from "./cache-tags"
 import { client, isSanityConfigured } from "./client"
 import {
   BLOG_POST_BY_SLUG_QUERY,
@@ -34,7 +40,7 @@ export async function sanityFetchStatic<T>({
   query: string
   params?: Record<string, unknown>
   revalidate?: number | false
-  tags?: string[]
+  tags?: readonly CacheTag[]
 }): Promise<T | null> {
   if (!isSanityConfigured || !client) {
     return null
@@ -43,7 +49,7 @@ export async function sanityFetchStatic<T>({
   return client.fetch<T>(query, params, {
     next: {
       revalidate,
-      tags,
+      tags: [...tags],
     },
   })
 }
@@ -58,7 +64,7 @@ export async function sanityFetch<T>({
   query: string
   params?: Record<string, unknown>
   revalidate?: number | false
-  tags?: string[]
+  tags?: readonly CacheTag[]
   /** Set to false for metadata fetches to prevent invisible stega chars in title/description */
   stega?: boolean
 }): Promise<T | null> {
@@ -90,7 +96,7 @@ export async function sanityFetch<T>({
   return fetchClient.fetch<T>(query, params, {
     next: {
       revalidate,
-      tags,
+      tags: [...tags],
     },
   })
 }
@@ -116,7 +122,7 @@ export const getCachedCruise = cache(async (slug: string, locale: string) => {
   return sanityFetch<SanityCruise>({
     query: CRUISE_BY_SLUG_QUERY,
     params: { slug, language: locale },
-    tags: ["cruise"],
+    tags: CRUISE_DETAIL_TAGS,
   })
 })
 
@@ -124,7 +130,7 @@ export const getCachedTour = cache(async (slug: string, locale: string) => {
   return sanityFetch<SanityTour>({
     query: TOUR_BY_SLUG_QUERY,
     params: { slug, language: locale },
-    tags: ["tour"],
+    tags: TOUR_DETAIL_TAGS,
   })
 })
 
@@ -132,7 +138,7 @@ export const getCachedCruiseMeta = cache(async (slug: string, locale: string) =>
   return sanityFetch<SanityCruise>({
     query: CRUISE_BY_SLUG_QUERY,
     params: { slug, language: locale },
-    tags: ["cruise"],
+    tags: CRUISE_DETAIL_TAGS,
     stega: false,
   })
 })
@@ -141,7 +147,7 @@ export const getCachedTourMeta = cache(async (slug: string, locale: string) => {
   return sanityFetch<SanityTour>({
     query: TOUR_BY_SLUG_QUERY,
     params: { slug, language: locale },
-    tags: ["tour"],
+    tags: TOUR_DETAIL_TAGS,
     stega: false,
   })
 })
@@ -150,7 +156,7 @@ export const getCachedBlogPostStatic = cache(async (slug: string, locale: string
   return sanityFetchStatic<SanityBlogPost>({
     query: BLOG_POST_BY_SLUG_QUERY,
     params: { slug, language: locale },
-    tags: ["blogPost"],
+    tags: BLOG_POST_DETAIL_TAGS,
   })
 })
 
@@ -158,7 +164,7 @@ export const getCachedBlogPostMetaStatic = cache(async (slug: string, locale: st
   return sanityFetchStatic<SanityBlogPost>({
     query: BLOG_POST_BY_SLUG_QUERY,
     params: { slug, language: locale },
-    tags: ["blogPost"],
+    tags: BLOG_POST_DETAIL_TAGS,
   })
 })
 

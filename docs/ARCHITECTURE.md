@@ -87,7 +87,7 @@ Server vs. client:
 
 - Default `revalidate = 14400` (4 hour ISR)
 - `generateStaticParams()` cross-products locales × slugs for dynamic routes; English builds at deploy time, other locales build on first visit
-- Cache tags: `["cruise"]`, `["tour"]`, `["blogPost"]`
+- Cache tags: one per Document type, listed in `src/sanity/lib/cache-tags.ts` (`CacheTag`). A fetch tags every type its query reads, including dereferences (`author->`, `relatedGuides[]->`)
 - Webhook at `/api/revalidate` triggers tag-based revalidation
 - Draft mode: `/api/draft?secret=...` enables preview perspective (CDN off, `previewDrafts` perspective, stega chars on)
 - Static fetch helper `sanityFetchStatic<T>()` skips `draftMode()` for build-time use inside `generateStaticParams`

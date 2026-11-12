@@ -8,6 +8,7 @@ import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Link } from "@/i18n/navigation"
 import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
+import { BLOG_POST_LIST_TAGS } from "@/sanity/lib/cache-tags"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POSTS_QUERY } from "@/sanity/lib/queries"
@@ -39,7 +40,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     sanityFetch<SanityBlogPostListItem[]>({
       query: BLOG_POSTS_QUERY,
       params: { language: locale },
-      tags: ["blogPost"],
+      tags: BLOG_POST_LIST_TAGS,
     }),
   ])
 

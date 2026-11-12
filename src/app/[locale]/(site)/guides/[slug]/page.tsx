@@ -17,6 +17,7 @@ import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { extractHeadings } from "@/lib/portable-text-toc"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { cn, formatLongDate } from "@/lib/utils"
+import { GUIDE_DETAIL_TAGS } from "@/sanity/lib/cache-tags"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch, sanityFetchStatic } from "@/sanity/lib/fetch"
 import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
@@ -75,7 +76,7 @@ export async function generateMetadata({
   const guide = await sanityFetchStatic<GuideDetailDoc>({
     query: GUIDE_BY_SLUG_QUERY,
     params: { slug, language: locale },
-    tags: ["guide"],
+    tags: GUIDE_DETAIL_TAGS,
   })
 
   const path = `/guides/${slug}`
@@ -128,7 +129,7 @@ export default async function GuideDetailPage({
     sanityFetch<GuideDetailDoc>({
       query: GUIDE_BY_SLUG_QUERY,
       params: { slug, language: locale },
-      tags: ["guide"],
+      tags: GUIDE_DETAIL_TAGS,
     }),
   ])
   const brandName = BRAND_NAME

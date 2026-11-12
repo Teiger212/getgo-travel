@@ -25,7 +25,7 @@ Run through these in order. Flag anything that fails; don't auto-fix unless aske
 - [ ] Types prefixed with `Sanity*` (e.g. `SanityCruise`, not `Cruise`)
 - [ ] `import type` for type-only imports (Biome enforces)
 - [ ] After schema or query change: `pnpm typegen` run
-- [ ] Cache tags set on `sanityFetch` (`["cruise"]`, `["tour"]`, `["blogPost"]`)
+- [ ] Cache tags on `sanityFetch` cover every Document type the query reads, dereferences included (`src/sanity/lib/cache-tags.ts`)
 
 ## SEO
 
