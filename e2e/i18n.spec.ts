@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { SERVER_RENDER } from "./helpers"
 
 test.describe("i18n Language Switcher", () => {
   let pageErrors: Error[] = []
@@ -57,8 +58,9 @@ test.describe("i18n Language Switcher", () => {
     await page.waitForURL(/\/vi\/cruises/)
     await expect(page.locator("html")).toHaveAttribute("lang", "vi")
 
-    // Page content should still be visible
-    await expect(page.locator("main")).toBeVisible()
+    // Page content should still be visible. The URL commits while the loading
+    // skeleton shows; the page itself streams in after the server render.
+    await expect(page.locator("main")).toBeVisible(SERVER_RENDER)
     await expect(page.locator("h1")).toBeVisible()
   })
 

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { SERVER_RENDER } from "./helpers"
 
 test.describe("Guides section", () => {
   test("guides listing page loads with title and breadcrumb", async ({ page }) => {
@@ -33,11 +34,12 @@ test.describe("Guides section", () => {
     await firstTourLink.waitFor({ state: "visible" })
     await firstTourLink.click()
 
-    // CTA copy comes from the guides namespace ("Not sure where to book?")
+    // CTA copy comes from the guides namespace ("Not sure where to book?").
+    // The detail page streams in behind its loading skeleton.
     const ctaLink = page.getByRole("link", {
       name: /honest guide/i,
     })
-    await expect(ctaLink).toBeVisible()
+    await expect(ctaLink).toBeVisible(SERVER_RENDER)
     await expect(ctaLink).toHaveAttribute("href", /\/guides\/how-to-book-a-vietnam-tour/)
   })
 })

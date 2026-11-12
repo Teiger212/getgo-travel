@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test"
+import { expectUrl } from "./helpers"
 
 // The client grid has rendered once it shows the category pills (any posts) or
 // the empty state (none). Cards are no signal: up to 3 matches render as a
@@ -35,7 +36,7 @@ test.describe("Blog filters", () => {
     if (await travelTipsPill.isVisible()) {
       await travelTipsPill.click()
       // URL should update with ?category=travel-tips
-      await expect(page).toHaveURL(/category=travel-tips/)
+      await expectUrl(page, /category=travel-tips/)
     }
   })
 

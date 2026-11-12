@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { expectSortUpdatesUrl, waitForListing } from "./helpers"
+import { expectSortUpdatesUrl, expectUrl, SERVER_RENDER, waitForListing } from "./helpers"
 
 test.describe("Cruise Filters", () => {
   let pageErrors: Error[] = []
@@ -24,7 +24,7 @@ test.describe("Cruise Filters", () => {
     await page.getByRole("button", { name: /^Location/ }).click()
     await page.getByRole("checkbox", { name: "Ha Long Bay" }).click()
 
-    await expect(page).toHaveURL(/location=halong/)
+    await expectUrl(page, /location=halong/)
   })
 
   test("duration filter updates URL via checkbox", async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe("Cruise Filters", () => {
     await page.getByRole("button", { name: /^Duration/ }).click()
     await page.getByRole("checkbox", { name: "Overnight (2D/1N)" }).click()
 
-    await expect(page).toHaveURL(/duration=overnight/)
+    await expectUrl(page, /duration=overnight/)
   })
 
   test("sort filter updates URL", async ({ page }) => {
@@ -70,6 +70,6 @@ test.describe("Cruise Filters", () => {
     // The toolbar's "Clear all", not the empty state's "Clear filters" button.
     await page.getByRole("button", { name: "Clear all" }).click()
 
-    await expect(page).not.toHaveURL(/location=/)
+    await expect(page).not.toHaveURL(/location=/, SERVER_RENDER)
   })
 })

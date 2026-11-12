@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test"
+import { SERVER_RENDER } from "./helpers"
 
 test.describe("Image Gallery Lightbox", () => {
   let pageErrors: Error[] = []
@@ -22,7 +23,8 @@ test.describe("Image Gallery Lightbox", () => {
     const mainImage = page
       .getByRole("button", { name: "View full gallery" })
       .filter({ hasText: /\d+ photos/ })
-    await expect(mainImage).toBeVisible()
+    // The detail page streams in behind its loading skeleton.
+    await expect(mainImage).toBeVisible(SERVER_RENDER)
     await mainImage.click()
 
     // Scoped to the dialog so error overlays can't match the counter.

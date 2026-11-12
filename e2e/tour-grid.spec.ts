@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { expectSortUpdatesUrl, waitForListing } from "./helpers"
+import { expectSortUpdatesUrl, expectUrl, waitForListing } from "./helpers"
 
 test.describe("Tour Grid Filters", () => {
   let pageErrors: Error[] = []
@@ -30,7 +30,7 @@ test.describe("Tour Grid Filters", () => {
     await page.getByRole("button", { name: /^Region/ }).click()
     await page.getByRole("checkbox", { name: "Hanoi" }).click()
 
-    await expect(page).toHaveURL(/region=hanoi/)
+    await expectUrl(page, /region=hanoi/)
   })
 
   test("duration filter updates URL via checkbox", async ({ page }) => {
@@ -40,7 +40,7 @@ test.describe("Tour Grid Filters", () => {
     await page.getByRole("button", { name: /^Duration/ }).click()
     await page.getByRole("checkbox", { name: "Short (2–7 days)" }).click()
 
-    await expect(page).toHaveURL(/duration=short/)
+    await expectUrl(page, /duration=short/)
   })
 
   test("featured hero card visible with no filters", async ({ page }) => {
