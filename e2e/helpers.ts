@@ -1,10 +1,12 @@
 import { expect, type Page } from "@playwright/test"
 
 /**
- * For assertions that wait on a server render. Client navigations, including
- * `router.replace` from filters, commit the URL only once the RSC payload
- * arrives, and on-demand pages fetch live Sanity data. A slow CI runner can
- * take well over the default 5s (#46).
+ * For assertions that wait on a server render, which on-demand pages do against
+ * live Sanity data. A slow CI runner can take well over the default 5s (#46):
+ * - `router.replace` from filters and sort commits the URL only once the RSC
+ *   payload arrives.
+ * - A navigation to another route commits the URL on that route's loading.tsx
+ *   skeleton at once, and the page streams in after.
  */
 export const SERVER_RENDER = { timeout: 15_000 }
 

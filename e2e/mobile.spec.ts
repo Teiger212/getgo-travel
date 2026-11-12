@@ -104,8 +104,8 @@ test.describe("Mobile Components", () => {
     const drawer = page.getByRole("navigation", { name: "Mobile navigation" })
     await expect(async () => {
       if (!(await drawer.isVisible())) await hamburger.click()
-      await expect(drawer).toBeVisible({ timeout: 1_000 })
-    }).toPass()
+      await expect(drawer).toBeVisible({ timeout: 2_000 })
+    }).toPass({ timeout: 15_000 })
   })
 })
 
