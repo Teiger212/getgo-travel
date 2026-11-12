@@ -5,6 +5,7 @@ import { headers as getHeaders } from "next/headers"
 import { groq } from "next-sanity"
 import { Resend } from "resend"
 import { BASE_URL } from "@/lib/constants"
+import { submitContactEnquiryByEmail } from "@/lib/contact-email"
 import { isSpamSubmission } from "@/lib/contact-inquiry"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
@@ -79,6 +80,36 @@ async function hydrateItems(ids: string[], locale: ShortlistLocale): Promise<Sho
   return rows
     .filter((r) => r.productType === "cruise" || r.productType === "tour")
     .map((r) => ({ ...r, productType: r.productType as "cruise" | "tour" }))
+}
+
+/**
+ * A shortlist the traveler emails to themselves is a lead: their address plus
+ * the products they want. Copy it to the team inbox (the contact form's sender
+ * and `CONTACT_INBOX_EMAIL`), with the traveler as replyTo. Best-effort: Email 1
+ * has already gone out, so a failure here is logged, never surfaced.
+ */
+async function notifyTeamOfShortlist(
+  email: string,
+  locale: ShortlistLocale,
+  items: ShortlistEmailItem[],
+): Promise<void> {
+  const localePrefix = locale === "en" ? "" : `/${locale}`
+  const lines = items.map((item) => {
+    const path = item.productType === "cruise" ? "cruises" : "tours"
+    return `- ${item.name} — ${BASE_URL}${localePrefix}/${path}/${item.slug}`
+  })
+  const sent = await submitContactEnquiryByEmail({
+    name: email,
+    email,
+    message: ["The traveler emailed themselves this shortlist:", "", ...lines].join("\n"),
+    product: `Shortlist: ${items.map((item) => item.name).join(", ")}`,
+    type: "shortlist",
+    answers: [{ key: "locale", value: locale }],
+    utmSource: "shortlist",
+  })
+  if (!sent.ok) {
+    console.error("[shortlist] team notification failed", { reason: sent.reason })
+  }
 }
 
 export async function sendShortlistEmailAction(
@@ -270,6 +301,8 @@ export async function sendShortlistEmailAction(
         : "persistent"
     return { success: false, error: `email1_failed:${status ?? "unknown"}`, code }
   }
+
+  await notifyTeamOfShortlist(input.email, locale, items)
 
   if (!priorPersonId) return { success: true, delivered: true }
 

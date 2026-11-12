@@ -19,6 +19,11 @@ const mocks = vi.hoisted(() => ({
   getOrCreatePersonForShortlist: vi.fn(),
   createShortlistNote: vi.fn(),
   updatePersonShortlistState: vi.fn(),
+  notifyTeam: vi.fn(),
+}))
+
+vi.mock("@/lib/contact-email", () => ({
+  submitContactEnquiryByEmail: mocks.notifyTeam,
 }))
 
 vi.mock("@emailcheck/email-validator-js", () => ({
@@ -147,6 +152,7 @@ function configureHappyPath() {
   mocks.resendSend.mockResolvedValue({ data: { id: "resend-msg-1" }, error: null })
 
   mocks.cancelNurtureByEmail.mockResolvedValue({ cancelled: 0 })
+  mocks.notifyTeam.mockResolvedValue({ ok: true, messageId: "team-1" })
 }
 
 beforeEach(() => {
@@ -187,6 +193,7 @@ describe("sendShortlistEmailAction", () => {
     expect(result).toEqual({ success: true, delivered: false, ignoredAsSpam: true })
     expect(mocks.resendSend).not.toHaveBeenCalled()
     expect(mocks.getOrCreatePersonForShortlist).not.toHaveBeenCalled()
+    expect(mocks.notifyTeam).not.toHaveBeenCalled()
   })
 
   it("returns empty_shortlist when the items array is empty", async () => {
@@ -249,6 +256,8 @@ describe("sendShortlistEmailAction", () => {
       code: "persistent",
     })
     expect(mocks.resendSend).toHaveBeenCalledTimes(1)
+    // No lead goes to the team for a shortlist the traveler never received.
+    expect(mocks.notifyTeam).not.toHaveBeenCalled()
     // Critical: don't write the idempotency key on failure — leaving it unset
     // lets the user retry without being silently dropped on replay.
     expect(mocks.updatePersonShortlistState).not.toHaveBeenCalled()
@@ -445,6 +454,34 @@ describe("sendShortlistEmailAction without a CRM (Twenty not configured)", () =>
     expect(mocks.cancelNurtureByEmail).not.toHaveBeenCalled()
     expect(mocks.createShortlistNote).not.toHaveBeenCalled()
     expect(mocks.updatePersonShortlistState).not.toHaveBeenCalled()
+  })
+
+  it("notifies the team inbox of the shortlist lead, replying to the traveler", async () => {
+    configureHappyPath()
+
+    await sendShortlistEmailAction({ ...VALID_INPUT, locale: "vi" })
+
+    expect(mocks.notifyTeam).toHaveBeenCalledTimes(1)
+    const [lead] = mocks.notifyTeam.mock.calls[0]
+    expect(lead).toMatchObject({
+      name: "traveler@example.com",
+      email: "traveler@example.com",
+      product: "Shortlist: Halong Lux",
+      type: "shortlist",
+      utmSource: "shortlist",
+    })
+    expect(lead.message).toContain("Halong Lux")
+    expect(lead.message).toContain("https://www.getgotravel.com.vn/vi/cruises/halong-lux")
+    expect(lead.answers).toEqual(expect.arrayContaining([{ key: "locale", value: "vi" }]))
+  })
+
+  it("still reports success when the team notification fails", async () => {
+    configureHappyPath()
+    mocks.notifyTeam.mockResolvedValue({ ok: false, reason: "delivery_failed" })
+
+    const result = await sendShortlistEmailAction(VALID_INPUT)
+
+    expect(result).toEqual({ success: true, delivered: true })
   })
 
   it("points unsubscribe at a mailto to the reply-to address, without one-click", async () => {
