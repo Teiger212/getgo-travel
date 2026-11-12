@@ -1,10 +1,19 @@
-import { expect, test } from "@playwright/test"
+import { expect, type Page, test } from "@playwright/test"
+
+// The client grid has rendered once it shows the category pills (any posts) or
+// the empty state (none). Cards are no signal: up to 3 matches render as a
+// featured row without blog-card test ids.
+// (networkidle never settles here: analytics and prefetches keep the network busy.)
+async function waitForGrid(page: Page) {
+  await expect(
+    page.locator("[data-testid='category-pills'], [data-testid='empty-state']").first(),
+  ).toBeVisible()
+}
 
 test.describe("Blog filters", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/blog")
-    // Wait for page to fully hydrate
-    await page.waitForLoadState("networkidle")
+    await waitForGrid(page)
   })
 
   test("category pill filtering narrows blog grid", async ({ page }) => {
@@ -15,7 +24,7 @@ test.describe("Blog filters", () => {
     if (!hasPills) {
       // No posts in Sanity — empty state or empty blog page is shown
       // Verify the page still loads without errors
-      await expect(page.locator("main")).toBeVisible()
+      await expect(page.getByRole("main")).toBeVisible()
       await expect(page.locator("h1")).toBeVisible()
       return
     }
@@ -32,7 +41,7 @@ test.describe("Blog filters", () => {
 
   test("region pre-select from URL", async ({ page }) => {
     await page.goto("/blog?region=halong")
-    await page.waitForLoadState("networkidle")
+    await waitForGrid(page)
     // If region pills are visible, the Ha Long Bay pill should be active
     const regionPillsContainer = page.locator("[data-testid='region-pills']")
     const hasRegionPills = await regionPillsContainer.isVisible()
@@ -40,7 +49,7 @@ test.describe("Blog filters", () => {
     if (!hasRegionPills) {
       // No posts with region data — region pills won't appear
       // Verify the page still loads correctly
-      await expect(page.locator("main")).toBeVisible()
+      await expect(page.getByRole("main")).toBeVisible()
       return
     }
 
@@ -55,7 +64,7 @@ test.describe("Blog filters", () => {
 
     if (!hasCards) {
       // No posts — page should still load without errors
-      await expect(page.locator("main")).toBeVisible()
+      await expect(page.getByRole("main")).toBeVisible()
       return
     }
 
@@ -67,7 +76,7 @@ test.describe("Blog filters", () => {
     // Apply a filter combination that yields no results
     // Navigate to a category + region combo unlikely to have posts
     await page.goto("/blog?category=cruise-reviews&region=mekong")
-    await page.waitForLoadState("networkidle")
+    await waitForGrid(page)
     // Should show empty state or at least no blog cards
     const emptyState = page.locator("[data-testid='empty-state']")
     const blogCards = page.locator("[data-testid='blog-card']")

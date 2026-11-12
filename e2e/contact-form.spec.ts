@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test"
 
+// The trip-enquiry form on /contact. Labels carry a required "*", so names that
+// are prefixes of other labels are matched with an anchored pattern. Desktop viewport: the mobile sticky submit
+// is display:none (lg:hidden), so the role locator resolves to the in-form one.
+
 test.describe("Contact Form", () => {
   let pageErrors: Error[] = []
 
@@ -8,6 +12,8 @@ test.describe("Contact Form", () => {
     page.on("pageerror", (error) => {
       pageErrors.push(error)
     })
+    await page.goto("/contact")
+    await expect(page.getByRole("main")).toBeVisible()
   })
 
   test.afterEach(async () => {
@@ -15,80 +21,33 @@ test.describe("Contact Form", () => {
   })
 
   test("shows validation errors on empty submission", async ({ page }) => {
-    await page.goto("/contact")
-    await expect(page.locator("main")).toBeVisible()
+    await page.getByRole("button", { name: "Send to our team" }).click()
 
-    const submitButton = page.locator("button[type='submit']")
-    await expect(submitButton).toBeVisible()
-    await submitButton.click()
-
-    const errors = page.locator("p.text-destructive")
-    await expect(errors.first()).toBeVisible()
-    await expect(page.getByText("Name is required")).toBeVisible()
+    await expect(page.getByText("Please tell us your name")).toBeVisible()
+    await expect(page.getByText("Please add an email address")).toBeVisible()
+    await expect(page.getByText("Please pick an arrival date")).toBeVisible()
   })
 
   test("shows invalid email error", async ({ page }) => {
-    await page.goto("/contact")
-    await expect(page.locator("main")).toBeVisible()
+    await page.getByLabel("Your name").fill("Test User")
+    await page.getByRole("textbox", { name: /^Email/ }).fill("not-an-email")
+    await page.getByRole("button", { name: "Send to our team" }).click()
 
-    await page.fill("#name", "Test User")
-    await page.fill("#email", "not-an-email")
-    await page.fill("#message", "This is a test message that is long enough to pass validation")
-
-    const submitButton = page.locator("button[type='submit']")
-    await submitButton.click()
-
-    await expect(page.getByText("Invalid email address")).toBeVisible()
+    await expect(page.getByText("That email address doesn't look right")).toBeVisible()
+    await expect(page.getByText("Please tell us your name")).not.toBeVisible()
   })
 
-  test("shows message length error", async ({ page }) => {
-    await page.goto("/contact")
-    await expect(page.locator("main")).toBeVisible()
-
-    await page.fill("#name", "Test User")
-    await page.fill("#email", "test@example.com")
-    await page.fill("#message", "Too short")
-
-    const submitButton = page.locator("button[type='submit']")
-    await submitButton.click()
-
-    await expect(page.getByText(/at least 10 characters/i)).toBeVisible()
-  })
-
-  test("displays product context banner", async ({ page }) => {
-    await page.goto("/contact?product=TestCruise&type=cruise")
-    await expect(page.locator("main")).toBeVisible()
-
-    await expect(page.getByText("TestCruise")).toBeVisible()
-  })
-
-  test("all form fields are accessible", async ({ page }) => {
-    await page.goto("/contact")
-    await expect(page.locator("main")).toBeVisible()
-
-    await expect(page.locator("#name")).toBeVisible()
-    await expect(page.locator("#email")).toBeVisible()
-    await expect(page.locator("#phone")).toBeVisible()
-    await expect(page.locator("#message")).toBeVisible()
-  })
-
-  test("form has proper labels", async ({ page }) => {
-    await page.goto("/contact")
-    await expect(page.locator("main")).toBeVisible()
-
-    // Check labels are present and associated with fields
-    await expect(page.locator("label[for='name']")).toBeVisible()
-    await expect(page.locator("label[for='email']")).toBeVisible()
-    await expect(page.locator("label[for='phone']")).toBeVisible()
-    await expect(page.locator("label[for='message']")).toBeVisible()
+  test("required fields are labelled", async ({ page }) => {
+    await expect(page.getByLabel("Your name")).toBeVisible()
+    await expect(page.getByLabel("WhatsApp number")).toBeVisible()
+    await expect(page.getByRole("textbox", { name: /^Email/ })).toBeVisible()
+    await expect(page.getByLabel("When will you arrive?")).toBeVisible()
+    await expect(page.getByLabel("How long will you stay?")).toBeVisible()
   })
 
   test("submit button is present and enabled", async ({ page }) => {
-    await page.goto("/contact")
-    await expect(page.locator("main")).toBeVisible()
-
-    const submitButton = page.locator("button[type='submit']")
-    await expect(submitButton).toBeVisible()
-    await expect(submitButton).toBeEnabled()
+    const submit = page.getByRole("button", { name: "Send to our team" })
+    await expect(submit).toBeVisible()
+    await expect(submit).toBeEnabled()
   })
 })

@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export default function BlogLoading() {
   return (
-    <main className="py-6 sm:py-9">
+    <div className="py-6 sm:py-9">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Skeleton className="mb-6 h-4 w-40" />
 
@@ -22,6 +22,6 @@ export default function BlogLoading() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   )
 }

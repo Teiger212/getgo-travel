@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export default function TourDetailLoading() {
   return (
-    <main className="py-16 sm:py-24">
+    <div className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Skeleton className="mb-4 h-4 w-48" />
         <Skeleton className="h-[400px] w-full rounded-xl" />
@@ -12,6 +12,6 @@ export default function TourDetailLoading() {
           <Skeleton className="h-24 w-full" />
         </div>
       </div>
-    </main>
+    </div>
   )
 }

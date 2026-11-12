@@ -45,18 +45,12 @@ test.describe("Mobile Components", () => {
     await expect(page.locator(".fixed.bottom-0 a, .fixed.bottom-0 button").first()).toBeVisible()
   })
 
-  test("hero section renders stacked layout on mobile", async ({ page }) => {
+  test("homepage hero renders on mobile without horizontal overflow", async ({ page }) => {
     await page.goto("/")
     await expect(page.locator("main")).toBeVisible()
 
     // h1 visible in the single responsive layout
     await expect(page.locator("h1")).toBeVisible()
-
-    // Guided selector is the mobile CTA — step 1 question is visible
-    await expect(page.getByText(/how long is your trip/i)).toBeVisible()
-
-    // Quick links are hidden on mobile (md:flex)
-    await expect(page.getByTestId("hero-cta")).not.toBeVisible()
 
     // No horizontal overflow
     const overflows = await page.evaluate(

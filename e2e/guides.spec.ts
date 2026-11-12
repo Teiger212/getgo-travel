@@ -26,12 +26,12 @@ test.describe("Guides section", () => {
     expect(pageErrors).toHaveLength(0)
   })
 
-  test("cruise detail page shows the related-guides CTA linking to the hub", async ({ page }) => {
-    // Find any cruise to test against — fall back to the listing if no specific slug is known
-    await page.goto("/cruises")
-    const firstCruiseLink = page.locator("a[href^='/cruises/']").first()
-    await firstCruiseLink.waitFor({ state: "visible" })
-    await firstCruiseLink.click()
+  test("tour detail page shows the related-guides CTA linking to the hub", async ({ page }) => {
+    // Only tour detail pages render RelatedGuidesSection.
+    await page.goto("/tours")
+    const firstTourLink = page.locator("a[data-testid='product-card'][href^='/tours/']").first()
+    await firstTourLink.waitFor({ state: "visible" })
+    await firstTourLink.click()
 
     // CTA copy comes from the guides namespace ("Not sure where to book?")
     const ctaLink = page.getByRole("link", {
