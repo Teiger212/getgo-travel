@@ -1,105 +1,58 @@
-import { expect, test } from "@playwright/test"
+import { expect, type Locator, test } from "@playwright/test"
 
 test.describe("Image Gallery Lightbox", () => {
   let pageErrors: Error[] = []
+  let dialog: Locator
 
+  // Every test opens the lightbox from the first cruise's main image. The
+  // mosaic's other tiles and the itinerary share the "View full gallery" label;
+  // only the main image carries the "N photos" counter.
   test.beforeEach(async ({ page }) => {
     pageErrors = []
     page.on("pageerror", (error) => {
       pageErrors.push(error)
     })
+
+    await page.goto("/cruises")
+    const cardLink = page.locator("a[href*='/cruises/']").first()
+    await expect(cardLink).toBeVisible()
+    await cardLink.click()
+    await page.waitForURL(/\/cruises\//)
+
+    const mainImage = page
+      .getByRole("button", { name: "View full gallery" })
+      .filter({ hasText: /\d+ photos/ })
+    await expect(mainImage).toBeVisible()
+    await mainImage.click()
+
+    // Scoped to the dialog so error overlays can't match the counter.
+    dialog = page.locator("[data-slot='dialog-content']")
+    await expect(dialog.getByText(/1\s*\/\s*\d+/)).toBeVisible()
   })
 
   test.afterEach(async () => {
     expect(pageErrors, "Expected no uncaught JS errors").toHaveLength(0)
   })
 
-  test("opens lightbox from main image", async ({ page }) => {
-    await page.goto("/cruises")
-    await expect(page.getByRole("main")).toBeVisible()
-
-    const cardLink = page.locator("a[href*='/cruises/']").first()
-    await expect(cardLink).toBeVisible()
-    await cardLink.click()
-    await page.waitForURL(/\/cruises\//)
-    await expect(page.getByRole("main")).toBeVisible()
-
-    const galleryButton = page.getByLabel("View full gallery").first()
-    await expect(galleryButton).toBeVisible()
-    await galleryButton.click()
-
-    // Lightbox counter inside the dialog — scope to avoid matching error overlays
-    const dialog = page.locator("[data-slot='dialog-content']")
-    const counter = dialog.getByText(/1\s*\/\s*\d+/)
-    await expect(counter).toBeVisible()
+  test("opens lightbox from main image", async () => {
+    await expect(dialog).toBeVisible()
   })
 
   test("navigates to next image", async ({ page }) => {
-    await page.goto("/cruises")
-    await expect(page.getByRole("main")).toBeVisible()
-
-    const cardLink = page.locator("a[href*='/cruises/']").first()
-    await expect(cardLink).toBeVisible()
-    await cardLink.click()
-    await page.waitForURL(/\/cruises\//)
-
-    const galleryButton = page.getByLabel("View full gallery").first()
-    await expect(galleryButton).toBeVisible()
-    await galleryButton.click()
-
-    const dialog = page.locator("[data-slot='dialog-content']")
-    await expect(dialog.getByText(/1\s*\/\s*\d+/)).toBeVisible()
-
-    const nextButton = page.getByLabel("Next image")
-    await expect(nextButton).toBeVisible()
-    await nextButton.click()
+    await page.getByLabel("Next image").click()
 
     await expect(dialog.getByText(/2\s*\/\s*\d+/)).toBeVisible()
   })
 
   test("navigates to previous image", async ({ page }) => {
-    await page.goto("/cruises")
-    await expect(page.getByRole("main")).toBeVisible()
-
-    const cardLink = page.locator("a[href*='/cruises/']").first()
-    await expect(cardLink).toBeVisible()
-    await cardLink.click()
-    await page.waitForURL(/\/cruises\//)
-
-    const galleryButton = page.getByLabel("View full gallery").first()
-    await expect(galleryButton).toBeVisible()
-    await galleryButton.click()
-
-    const dialog = page.locator("[data-slot='dialog-content']")
-    await expect(dialog.getByText(/1\s*\/\s*\d+/)).toBeVisible()
-
-    const nextButton = page.getByLabel("Next image")
-    await expect(nextButton).toBeVisible()
-    await nextButton.click()
+    await page.getByLabel("Next image").click()
     await expect(dialog.getByText(/2\s*\/\s*\d+/)).toBeVisible()
 
-    const prevButton = page.getByLabel("Previous image")
-    await expect(prevButton).toBeVisible()
-    await prevButton.click()
+    await page.getByLabel("Previous image").click()
     await expect(dialog.getByText(/1\s*\/\s*\d+/)).toBeVisible()
   })
 
   test("keyboard navigation works", async ({ page }) => {
-    await page.goto("/cruises")
-    await expect(page.getByRole("main")).toBeVisible()
-
-    const cardLink = page.locator("a[href*='/cruises/']").first()
-    await expect(cardLink).toBeVisible()
-    await cardLink.click()
-    await page.waitForURL(/\/cruises\//)
-
-    const galleryButton = page.getByLabel("View full gallery").first()
-    await expect(galleryButton).toBeVisible()
-    await galleryButton.click()
-
-    const dialog = page.locator("[data-slot='dialog-content']")
-    await expect(dialog.getByText(/1\s*\/\s*\d+/)).toBeVisible()
-
     await page.keyboard.press("ArrowRight")
     await expect(dialog.getByText(/2\s*\/\s*\d+/)).toBeVisible()
 
@@ -108,24 +61,7 @@ test.describe("Image Gallery Lightbox", () => {
   })
 
   test("closes lightbox", async ({ page }) => {
-    await page.goto("/cruises")
-    await expect(page.getByRole("main")).toBeVisible()
-
-    const cardLink = page.locator("a[href*='/cruises/']").first()
-    await expect(cardLink).toBeVisible()
-    await cardLink.click()
-    await page.waitForURL(/\/cruises\//)
-
-    const galleryButton = page.getByLabel("View full gallery").first()
-    await expect(galleryButton).toBeVisible()
-    await galleryButton.click()
-
-    const dialog = page.locator("[data-slot='dialog-content']")
-    await expect(dialog.getByText(/1\s*\/\s*\d+/)).toBeVisible()
-
-    const closeButton = page.getByLabel("Close gallery")
-    await expect(closeButton).toBeVisible()
-    await closeButton.click()
+    await page.getByLabel("Close gallery").click()
 
     await expect(dialog).not.toBeVisible()
   })

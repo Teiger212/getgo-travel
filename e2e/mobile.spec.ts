@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { waitForListing } from "./helpers"
 
 test.describe("Mobile Components", () => {
   let pageErrors: Error[] = []
@@ -17,7 +18,7 @@ test.describe("Mobile Components", () => {
 
   test("StickyMobileCTA hidden before scroll, visible after scroll", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     // Navigate to first cruise detail page
     const firstCruiseLink = page.locator("a[href*='/cruises/']").first()
@@ -31,23 +32,23 @@ test.describe("Mobile Components", () => {
     // !isVisible and the previous guard silently skipped this test on every run.
     await expect(page.locator("#hero-sentinel")).toHaveCount(1)
 
-    // Pre-scroll assertion: CTA should NOT be visible before scrolling
-    // StickyMobileCTA returns null when not visible (no DOM element)
-    await expect(page.locator(".fixed.bottom-0")).not.toBeVisible()
+    // StickyMobileCTA renders nothing until the hero scrolls out of view.
+    const stickyCta = page.getByTestId("sticky-mobile-cta")
+    await expect(stickyCta).not.toBeVisible()
 
-    // Scroll past hero sentinel deterministically and wait for IntersectionObserver
+    // Scroll past the hero sentinel; the assertion retries while the
+    // IntersectionObserver fires and React re-renders.
     await page.evaluate(() => window.scrollTo(0, 800))
-    await page.waitForTimeout(500) // Allow IntersectionObserver callback to fire + React re-render
-
-    // Post-scroll assertion: CTA should now be visible
-    await expect(page.locator(".fixed.bottom-0").first()).toBeVisible({ timeout: 3000 })
-    // Assert it contains a link/button (the CTA action)
-    await expect(page.locator(".fixed.bottom-0 a, .fixed.bottom-0 button").first()).toBeVisible()
+    await expect(stickyCta).toBeVisible()
+    // The bar carries its call to action: a link, or a button that opens the picker sheet.
+    await expect(
+      stickyCta.getByRole("link").or(stickyCta.getByRole("button")).first(),
+    ).toBeVisible()
   })
 
   test("homepage hero renders on mobile without horizontal overflow", async ({ page }) => {
     await page.goto("/")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     // h1 visible in the single responsive layout
     await expect(page.locator("h1")).toBeVisible()
@@ -61,10 +62,9 @@ test.describe("Mobile Components", () => {
 
   test("cruise filter sheet opens on mobile", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
-    // Wait for cards to load
-    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
+    await waitForListing(page)
 
     // The SheetTrigger for mobile filter has data-slot="sheet-trigger" and aria-haspopup="dialog".
     // The mobile sticky bar uses `sticky top-16 lg:hidden` — at 375px it should be visible,
@@ -92,7 +92,7 @@ test.describe("Mobile Components", () => {
 
   test("mobile nav drawer shows accessible state", async ({ page }) => {
     await page.goto("/")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     // Assert hamburger is visible
     const hamburger = page.getByLabel("Open menu")
@@ -123,7 +123,7 @@ test.describe("Desktop Viewport Checks", () => {
   test("StickyMobileCTA hidden at desktop viewport", async ({ page }) => {
     // Default viewport is 1280x720 (Desktop Chrome from playwright.config.ts)
     await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.getByRole("main")).toBeVisible()
 
     // Navigate to first cruise detail
     const firstCruiseLink = page.locator("a[href*='/cruises/']").first()
@@ -131,11 +131,12 @@ test.describe("Desktop Viewport Checks", () => {
     await firstCruiseLink.click()
     await page.waitForURL(/\/cruises\//)
 
-    // Scroll past hero
+    // Scroll past the hero, so the bar mounts (it stays mounted at any width)
     await page.evaluate(() => window.scrollTo(0, 800))
-    await page.waitForTimeout(500)
+    const stickyCta = page.getByTestId("sticky-mobile-cta")
+    await expect(stickyCta).toHaveCount(1)
 
     // At desktop: StickyMobileCTA has lg:hidden — should not be visible
-    await expect(page.locator(".fixed.bottom-0")).not.toBeVisible()
+    await expect(stickyCta).not.toBeVisible()
   })
 })
