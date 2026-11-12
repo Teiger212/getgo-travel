@@ -10,7 +10,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 4 : undefined,
+  // One worker per core: GitHub's private-repo runners have 2 vCPUs, which the
+  // workers share with `next start`. At 4, slow runners starved the server and
+  // hydration, and those runs flaked (#46).
+  workers: process.env.CI ? 2 : undefined,
   reporter: "list",
   timeout: 30_000,
 
