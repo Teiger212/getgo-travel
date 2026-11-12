@@ -41,7 +41,7 @@ export function Breadcrumbs({ items, locale, currentPath, className }: Breadcrum
             the gallery, where muted-foreground reads washed out. */}
         <BreadcrumbList className="text-foreground/70">
           {items.map((item, index) => (
-            <Fragment key={index}>
+            <Fragment key={item.href ?? item.label}>
               {index > 0 && <BreadcrumbSeparator />}
               <BreadcrumbItem>
                 {index === items.length - 1 ? (

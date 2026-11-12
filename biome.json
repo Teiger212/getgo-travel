@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.8/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -15,8 +15,9 @@
       "!**/.sanity",
       "!**/node_modules",
       "!**/next-env.d.ts",
+      "!src/sanity/types.generated.ts",
       "!scripts/!(i18n)",
-      "!scripts/!(i18n)"
+      "!**/*.md"
     ]
   },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
@@ -46,7 +47,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
         "noUnusedImports": "warn",
         "noUnusedVariables": "warn",

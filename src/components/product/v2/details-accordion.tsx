@@ -428,6 +428,7 @@ export function DetailsAccordion({
 
         return (
           <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: open state is tracked by index, and titles can repeat
             key={`${item.kind}-${item.title}-${index}`}
             ref={(el) => {
               itemRefs.current[index] = el

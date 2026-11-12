@@ -19,6 +19,9 @@ function beforeSend(event: BeforeSendEvent) {
   return event
 }
 
+// Inlined at build time, so it never changes between renders.
+const isProduction = process.env.NODE_ENV === "production"
+
 interface AnalyticsProviderProps {
   locale: string
 }
@@ -28,7 +31,6 @@ export function AnalyticsProvider({ locale }: AnalyticsProviderProps) {
   const searchParams = useSearchParams()
   const search = searchParams.toString()
   const lastTrackedPage = useRef<string | null>(null)
-  const isProduction = process.env.NODE_ENV === "production"
 
   useEffect(() => {
     if (!isProduction) return
