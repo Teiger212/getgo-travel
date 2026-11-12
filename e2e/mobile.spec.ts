@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { waitForListing } from "./helpers"
+import { SERVER_RENDER, waitForListing } from "./helpers"
 
 test.describe("Mobile Components", () => {
   let pageErrors: Error[] = []
@@ -30,7 +30,8 @@ test.describe("Mobile Components", () => {
     // cruise detail page renders it (see src/app/[locale]/(site)/cruises/[slug]/page.tsx).
     // Check count instead of isVisible, since zero-size elements always report
     // !isVisible and the previous guard silently skipped this test on every run.
-    await expect(page.locator("#hero-sentinel")).toHaveCount(1)
+    // It also marks the end of the loading skeleton the detail page streams in behind.
+    await expect(page.locator("#hero-sentinel")).toHaveCount(1, SERVER_RENDER)
 
     // StickyMobileCTA renders nothing until the hero scrolls out of view.
     const stickyCta = page.getByTestId("sticky-mobile-cta")
@@ -98,11 +99,13 @@ test.describe("Mobile Components", () => {
     const hamburger = page.getByLabel("Open menu")
     await expect(hamburger).toBeVisible()
 
-    // Click to open
-    await hamburger.click()
-
-    // Assert mobile nav drawer is visible with accessible state
-    await expect(page.locator("nav[aria-label='Mobile navigation']")).toBeVisible()
+    // A click before hydration is lost (the button renders before its onClick
+    // is attached), so retry until the drawer opens. Never click it open-then-shut.
+    const drawer = page.getByRole("navigation", { name: "Mobile navigation" })
+    await expect(async () => {
+      if (!(await drawer.isVisible())) await hamburger.click()
+      await expect(drawer).toBeVisible({ timeout: 1_000 })
+    }).toPass()
   })
 })
 
@@ -130,6 +133,10 @@ test.describe("Desktop Viewport Checks", () => {
     await expect(firstCruiseLink).toBeVisible()
     await firstCruiseLink.click()
     await page.waitForURL(/\/cruises\//)
+
+    // Wait for the page behind the loading skeleton: scrolling the skeleton
+    // does nothing, and the page then renders at the top.
+    await expect(page.locator("#hero-sentinel")).toHaveCount(1, SERVER_RENDER)
 
     // Scroll past the hero, so the bar mounts (it stays mounted at any width)
     await page.evaluate(() => window.scrollTo(0, 800))

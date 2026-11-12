@@ -1,6 +1,19 @@
 import { expect, type Page } from "@playwright/test"
 
 /**
+ * For assertions that wait on a server render. Client navigations, including
+ * `router.replace` from filters, commit the URL only once the RSC payload
+ * arrives, and on-demand pages fetch live Sanity data. A slow CI runner can
+ * take well over the default 5s (#46).
+ */
+export const SERVER_RENDER = { timeout: 15_000 }
+
+/** The URL a client navigation lands on, allowing for a slow server render. */
+export async function expectUrl(page: Page, url: RegExp) {
+  await expect(page).toHaveURL(url, SERVER_RENDER)
+}
+
+/**
  * Waits until a cruise or tour listing has rendered its results: a card, or the
  * empty state when nothing matches. Either one counts, so emptying a listing in
  * Sanity can't fail an unrelated deploy. Works at any viewport, unlike the
@@ -20,5 +33,5 @@ export async function expectSortUpdatesUrl(page: Page, path: string) {
   await page.getByRole("combobox").filter({ hasText: "Top rated" }).click()
   await page.getByRole("option", { name: "Price: low to high" }).click()
 
-  await expect(page).toHaveURL(/sort=price-asc/)
+  await expectUrl(page, /sort=price-asc/)
 }
