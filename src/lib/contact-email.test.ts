@@ -91,6 +91,28 @@ describe("submitContactEnquiryByEmail", () => {
     expect(payload.text).toContain("Product: Heritage Line")
   })
 
+  it("sends without a replyTo when there is no email, and honours a subject override", async () => {
+    mocks.send.mockResolvedValue({ data: { id: "msg_3" }, error: null })
+
+    const result = await submitContactEnquiryByEmail(
+      {
+        name: "Walk-in Guest",
+        phone: "+84528983439",
+        message: "Asked about Heritage Line.",
+        subject: "Walk-in: Walk-in Guest — cruise",
+      },
+      ENV,
+    )
+
+    expect(result).toEqual({ ok: true, messageId: "msg_3" })
+    const payload = mocks.send.mock.calls[0][0]
+    expect(payload.replyTo).toBeUndefined()
+    expect(payload.subject).toBe("Walk-in: Walk-in Guest — cruise")
+    expect(payload.text).not.toContain("Email:")
+    expect(payload.text).toContain("Phone: +84528983439")
+    expect(payload.html).not.toContain("mailto:")
+  })
+
   it("falls back to the default inbox when CONTACT_INBOX_EMAIL is unset", async () => {
     mocks.send.mockResolvedValue({ data: { id: "msg_2" }, error: null })
 

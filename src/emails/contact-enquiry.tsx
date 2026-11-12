@@ -20,7 +20,7 @@ export interface ContactEnquiryDetail {
 
 interface Props {
   name: string
-  email: string
+  email?: string
   phone?: string
   message: string
   preheader: string
@@ -108,16 +108,16 @@ export function ContactEnquiryEmail({ name, email, phone, message, preheader, de
         <Container style={containerStyle}>
           <Heading style={headingStyle}>New enquiry from {name}</Heading>
           <Text style={subHeadingStyle}>
-            <Link href={`mailto:${email}`} style={linkStyle}>
-              {email}
-            </Link>
+            {email ? (
+              <Link href={`mailto:${email}`} style={linkStyle}>
+                {email}
+              </Link>
+            ) : null}
+            {email && phone ? " · " : null}
             {phone ? (
-              <>
-                {" · "}
-                <Link href={`tel:${phone}`} style={linkStyle}>
-                  {phone}
-                </Link>
-              </>
+              <Link href={`tel:${phone}`} style={linkStyle}>
+                {phone}
+              </Link>
             ) : null}
           </Text>
 

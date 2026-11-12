@@ -3,6 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
   verifyEmail: vi.fn(),
+  sendEmail: vi.fn(),
+}))
+
+vi.mock("@/lib/contact-email", () => ({
+  submitContactEnquiryByEmail: mocks.sendEmail,
 }))
 
 vi.mock("@/auth", () => ({
@@ -48,6 +53,7 @@ describe("createWalkInLead", () => {
     mocks.auth.mockResolvedValue(SIGNED_IN_SESSION)
     mocks.verifyEmail.mockReset()
     mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.sendEmail.mockReset()
   })
 
   afterEach(() => {
@@ -73,11 +79,55 @@ describe("createWalkInLead", () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it("returns crm_not_configured when N8N env vars are missing", async () => {
+  it("returns not_configured when neither n8n nor email delivery is configured", async () => {
     delete process.env.N8N_WALKIN_WEBHOOK_URL
+    mocks.sendEmail.mockResolvedValue({ ok: false, reason: "missing_config" })
     const result = await createWalkInLead(VALID_INPUT)
-    expect(result).toEqual({ success: false, error: "crm_not_configured" })
+    expect(result).toEqual({ success: false, error: "not_configured" })
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("emails the walk-in to the team inbox when n8n isn't configured", async () => {
+    delete process.env.N8N_WALKIN_WEBHOOK_URL
+    mocks.sendEmail.mockResolvedValue({ ok: true, messageId: "msg_1" })
+
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      contactChannels: ["phone", "messenger"],
+      messengerHandle: "fb.me/walkin",
+    })
+
+    expect(result).toEqual({ success: true })
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(mocks.sendEmail).toHaveBeenCalledTimes(1)
+    const [submission] = mocks.sendEmail.mock.calls[0]
+    expect(submission).toMatchObject({
+      name: "Walk-in Customer",
+      phone: "+84528983439",
+      message: "asked about Heritage Line",
+      subject: "Walk-in: Walk-in Customer — cruise",
+      type: "walk_in",
+      travelDates: "next month",
+      groupSize: "4",
+      utmSource: "walk_in",
+      utmMedium: "offline",
+    })
+    expect(submission.email).toBeUndefined()
+    expect(submission.answers).toEqual(
+      expect.arrayContaining([
+        { key: "interest", value: "cruise" },
+        { key: "contact_channels", value: "phone, messenger" },
+        { key: "messenger", value: "fb.me/walkin" },
+        { key: "recorded_by", value: "alice@getgotravel.com.vn" },
+      ]),
+    )
+  })
+
+  it("returns delivery_failed when the walk-in email can't be sent", async () => {
+    delete process.env.N8N_WALKIN_WEBHOOK_URL
+    mocks.sendEmail.mockResolvedValue({ ok: false, reason: "delivery_failed" })
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "delivery_failed" })
   })
 
   it("rejects schema when firstName is empty", async () => {
@@ -248,6 +298,8 @@ describe("createWalkInLead", () => {
 
     const result = await createWalkInLead(VALID_INPUT)
     expect(result).toEqual({ success: true, personId: "person_123" })
+    // n8n is the destination when configured; no email goes out.
+    expect(mocks.sendEmail).not.toHaveBeenCalled()
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
     const [url, init] = fetchMock.mock.calls[0]

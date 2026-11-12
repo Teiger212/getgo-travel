@@ -2,6 +2,7 @@
 
 import { verifyEmail } from "@emailcheck/email-validator-js"
 import { auth } from "@/auth"
+import { type ContactAnswerField, submitContactEnquiryByEmail } from "@/lib/contact-email"
 import { walkinWebhookPayloadSchema } from "@/lib/n8n-contracts"
 import { normalizePhone } from "@/lib/phone"
 import { walkInSchema } from "@/lib/schemas/walk-in"
@@ -73,9 +74,33 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
 
   const webhookUrl = process.env.N8N_WALKIN_WEBHOOK_URL?.trim()
   const webhookSecret = process.env.N8N_WALKIN_SECRET?.trim()
+  // No CRM backend: the walk-in goes to the team inbox, like a contact enquiry.
   if (!webhookUrl || !webhookSecret) {
-    console.error("[walk-in] missing N8N_WALKIN_WEBHOOK_URL or N8N_WALKIN_SECRET")
-    return { success: false, error: "crm_not_configured" }
+    const name = [firstName, lastName].filter(Boolean).join(" ")
+    const answers: ContactAnswerField[] = [
+      { key: "interest", value: interest },
+      { key: "contact_channels", value: contactChannels.join(", ") },
+      { key: "messenger", value: messengerHandle ?? "" },
+      { key: "recorded_by", value: actor },
+    ]
+    const sent = await submitContactEnquiryByEmail({
+      name,
+      email: email || undefined,
+      phone,
+      message: note || "(no note)",
+      subject: `Walk-in: ${name} — ${interest}`,
+      type: "walk_in",
+      travelDates,
+      groupSize: pax ? String(pax) : undefined,
+      answers,
+      utmSource: "walk_in",
+      utmMedium: "offline",
+    })
+    if (sent.ok) return { success: true }
+    return {
+      success: false,
+      error: sent.reason === "missing_config" ? "not_configured" : "delivery_failed",
+    }
   }
 
   // Wire shape is the source-of-truth zod contract in `@/lib/n8n-contracts`.

@@ -16,8 +16,11 @@ export interface ContactAnswerField {
 
 export interface ContactSubmission {
   name: string
-  email: string
+  /** Optional: a walk-in may leave only a phone number. Becomes the replyTo. */
+  email?: string
   message: string
+  /** Overrides the default "New enquiry…" subject line. */
+  subject?: string
   phone?: string
   travelDates?: string
   groupSize?: string
@@ -126,7 +129,7 @@ export function buildEnquiryDetails(data: ContactSubmission): ContactEnquiryDeta
 export function buildEnquiryText(data: ContactSubmission, details: ContactEnquiryDetail[]): string {
   const lines = [
     `New enquiry from ${data.name.trim()}`,
-    `Email: ${data.email.trim()}`,
+    ...(data.email?.trim() ? [`Email: ${data.email.trim()}`] : []),
     ...(data.phone?.trim() ? [`Phone: ${data.phone.trim()}`] : []),
     "",
     data.message.trim(),
@@ -138,6 +141,7 @@ export function buildEnquiryText(data: ContactSubmission, details: ContactEnquir
 }
 
 function buildSubject(data: ContactSubmission): string {
+  if (data.subject?.trim()) return data.subject.trim()
   const product = data.product?.trim()
   return product
     ? `New enquiry: ${product} — ${data.name.trim()}`
@@ -159,7 +163,7 @@ export async function submitContactEnquiryByEmail(
 
   const details = buildEnquiryDetails(data)
   const text = buildEnquiryText(data, details)
-  const replyTo = data.email.trim()
+  const replyTo = data.email?.trim() || undefined
   const preheader = data.message.trim().slice(0, 120)
 
   let html: string
@@ -188,7 +192,7 @@ export async function submitContactEnquiryByEmail(
     const { data: sent, error } = await resend.emails.send({
       from: cfg.from,
       to: cfg.to,
-      replyTo,
+      ...(replyTo ? { replyTo } : {}),
       subject: buildSubject(data),
       html,
       text,

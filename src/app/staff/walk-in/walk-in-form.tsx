@@ -66,8 +66,16 @@ export function WalkInForm() {
     if (!result.success) {
       if (result.error === "unauthorized") {
         setStatus({ type: "error", text: "You're signed out. Refresh and sign in again." })
-      } else if (result.error === "crm_not_configured") {
-        setStatus({ type: "error", text: "CRM is not configured. Contact your administrator." })
+      } else if (result.error === "not_configured") {
+        setStatus({
+          type: "error",
+          text: "Walk-ins can't be delivered: neither email nor CRM is configured. Contact your administrator.",
+        })
+      } else if (result.error === "delivery_failed") {
+        setStatus({
+          type: "error",
+          text: "The walk-in email didn't send. Try again; if it keeps failing, note the details by hand.",
+        })
       } else if (result.error === "INVALID_PHONE_NUMBER") {
         setStatus({
           type: "error",
@@ -98,7 +106,10 @@ export function WalkInForm() {
       return
     }
 
-    setStatus({ type: "success", text: "Walk-in saved to CRM." })
+    setStatus({
+      type: "success",
+      text: result.personId ? "Walk-in saved to CRM." : "Walk-in sent to the team inbox.",
+    })
     reset(DEFAULT_VALUES)
   }
 
