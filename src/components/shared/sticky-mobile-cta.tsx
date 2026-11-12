@@ -117,7 +117,10 @@ export function StickyMobileCTA({
   // twice is pure friction.
   if (enquiry) {
     return (
-      <div className="fixed right-0 bottom-0 left-0 z-40 flex min-h-16 items-center justify-between gap-3 border-t bg-background px-4 pb-safe lg:hidden">
+      <div
+        data-testid="sticky-mobile-cta"
+        className="fixed right-0 bottom-0 left-0 z-40 flex min-h-16 items-center justify-between gap-3 border-t bg-background px-4 pb-safe lg:hidden"
+      >
         {price > 0 ? (
           <div className="min-w-0">
             <span className="text-sm font-medium text-muted-foreground">{pricePrefix} </span>
@@ -148,7 +151,10 @@ export function StickyMobileCTA({
 
   if (!showPickers || !pickerLabels) {
     return (
-      <div className="fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden">
+      <div
+        data-testid="sticky-mobile-cta"
+        className="fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden"
+      >
         {price > 0 ? (
           <div>
             <span className="text-sm font-medium text-muted-foreground">{pricePrefix} </span>
@@ -183,7 +189,10 @@ export function StickyMobileCTA({
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden">
+    <div
+      data-testid="sticky-mobile-cta"
+      className="fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden"
+    >
       {price > 0 ? (
         <div>
           <span className="text-sm font-medium text-muted-foreground">{pricePrefix} </span>

@@ -313,7 +313,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
 
   if (posts.length === 0) {
     return (
-      <div data-testid="empty-state" className="mt-8">
+      <div className="mt-8">
         <EmptyState
           heading={t("storiesComingSoon")}
           body={t("storiesComingSoonBody")}
@@ -396,7 +396,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
       )}
 
       {filtered.length === 0 ? (
-        <div data-testid="empty-state" className="mt-8">
+        <div className="mt-8">
           <EmptyState
             heading={t("noMatchHeading")}
             body={t("noMatchBody")}

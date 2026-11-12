@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { expectSortUpdatesUrl, waitForListing } from "./helpers"
 
 test.describe("Cruise Filters", () => {
   let pageErrors: Error[] = []
@@ -18,7 +19,7 @@ test.describe("Cruise Filters", () => {
   // portal, so options are queried page-wide by their accessible name.
   test("location filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
+    await waitForListing(page)
 
     await page.getByRole("button", { name: /^Location/ }).click()
     await page.getByRole("checkbox", { name: "Ha Long Bay" }).click()
@@ -28,7 +29,7 @@ test.describe("Cruise Filters", () => {
 
   test("duration filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/cruises")
-    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
+    await waitForListing(page)
 
     await page.getByRole("button", { name: /^Duration/ }).click()
     await page.getByRole("checkbox", { name: "Overnight (2D/1N)" }).click()
@@ -37,19 +38,12 @@ test.describe("Cruise Filters", () => {
   })
 
   test("sort filter updates URL", async ({ page }) => {
-    await page.goto("/cruises")
-    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
-
-    await page.getByRole("combobox").filter({ hasText: "Top rated" }).click()
-    await page.getByRole("option", { name: "Price: low to high" }).click()
-
-    await expect(page).toHaveURL(/sort=price-asc/)
+    await expectSortUpdatesUrl(page, "/cruises")
   })
 
   test("featured hero card visible with no filters", async ({ page }) => {
     await page.goto("/cruises")
-    const cards = page.locator("[data-slot='card']")
-    await expect(cards.first()).toBeVisible()
+    await waitForListing(page)
 
     // Editor's Pick badge only renders when a featured item is present.
     // data-guarded: runs green once a featured cruise is set in Sanity.
@@ -63,8 +57,7 @@ test.describe("Cruise Filters", () => {
 
   test("featured hero card hidden when filter is active", async ({ page }) => {
     await page.goto("/cruises?location=halong")
-    const cards = page.locator("[data-slot='card']")
-    await expect(cards.first()).toBeVisible()
+    await waitForListing(page)
 
     // Featured hero card must not render when any filter is active
     await expect(page.getByText("Editor's Pick")).toHaveCount(0)
@@ -72,8 +65,9 @@ test.describe("Cruise Filters", () => {
 
   test("clear filters resets URL", async ({ page }) => {
     await page.goto("/cruises?location=halong")
-    await expect(page.locator("[data-slot='card']").first()).toBeVisible()
+    await waitForListing(page)
 
+    // The toolbar's "Clear all", not the empty state's "Clear filters" button.
     await page.getByRole("button", { name: "Clear all" }).click()
 
     await expect(page).not.toHaveURL(/location=/)

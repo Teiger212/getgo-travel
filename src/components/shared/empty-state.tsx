@@ -10,7 +10,10 @@ interface EmptyStateProps {
 
 export function EmptyState({ heading, body, clearLabel, showClear = true }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-24 gap-4">
+    <div
+      data-testid="empty-state"
+      className="flex flex-col items-center justify-center py-24 gap-4"
+    >
       <SearchX className="size-12 text-muted-foreground" />
       <h3 className="text-lg font-semibold">{heading}</h3>
       <p className="text-sm text-muted-foreground text-center max-w-sm">{body}</p>
