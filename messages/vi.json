@@ -185,6 +185,7 @@
     "departsFrom": "Khởi hành từ {city}",
     "departurePoint_hanoi": "Hà Nội",
     "departurePoint_haLong": "Hạ Long",
+    "departurePoint_sapa": "Sapa",
     "departurePoint_daNang": "Đà Nẵng",
     "departurePoint_hoChiMinhCity": "TP. Hồ Chí Minh"
   },
@@ -1096,7 +1097,6 @@
     "railPolicyHeading": "Chính sách hủy",
     "railPolicyBody": "Đổi lịch miễn phí trước ngày khởi hành 7 ngày. Trong vòng 7 ngày, điều kiện hủy tùy theo từng tàu — đội ngũ của chúng tôi sẽ nói rõ trước khi bạn thanh toán bất kỳ khoản nào.",
     "routeMap": "Bản đồ hải trình",
-    "pickupDropoff": "Đón và trả khách",
     "importantInfo": "Thông tin quan trọng"
   },
   "tourV2": {
@@ -1141,7 +1141,6 @@
     "railPolicyHeading": "Chính sách hủy",
     "railPolicyBody": "Đổi lịch miễn phí trước ngày khởi hành 7 ngày. Trong vòng 7 ngày, điều kiện hủy tùy theo khách sạn và phương tiện đã giữ chỗ — đội ngũ của chúng tôi sẽ nói rõ trước khi bạn thanh toán bất kỳ khoản nào.",
     "railUnitLabel": "Mỗi khách",
-    "pickupDropoff": "Đón và trả khách",
     "importantInfo": "Thông tin quan trọng"
   },
   "search": {

@@ -185,6 +185,7 @@
     "departsFrom": "Departs from {city}",
     "departurePoint_hanoi": "Hanoi",
     "departurePoint_haLong": "Ha Long",
+    "departurePoint_sapa": "Sapa",
     "departurePoint_daNang": "Da Nang",
     "departurePoint_hoChiMinhCity": "Ho Chi Minh City"
   },
@@ -1096,7 +1097,6 @@
     "railPolicyHeading": "Cancellation",
     "railPolicyBody": "Free changes up to 7 days before departure. Inside 7 days, cancellation terms depend on the ship — our team tells you the exact terms before you pay anything.",
     "routeMap": "Route map",
-    "pickupDropoff": "Pickup and drop-off",
     "importantInfo": "Important information"
   },
   "tourV2": {
@@ -1141,7 +1141,6 @@
     "railPolicyHeading": "Cancellation",
     "railPolicyBody": "Free changes up to 7 days before departure. Inside 7 days, cancellation terms depend on the hotels and transport already held — our team tells you the exact terms before you pay anything.",
     "railUnitLabel": "Per traveler",
-    "pickupDropoff": "Pickup and drop-off",
     "importantInfo": "Important information"
   },
   "search": {

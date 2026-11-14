@@ -185,6 +185,7 @@
     "departsFrom": "{city}出发",
     "departurePoint_hanoi": "河内",
     "departurePoint_haLong": "下龙",
+    "departurePoint_sapa": "沙巴",
     "departurePoint_daNang": "岘港",
     "departurePoint_hoChiMinhCity": "胡志明市"
   },
@@ -1097,7 +1098,6 @@
     "railPolicyHeading": "取消政策",
     "railPolicyBody": "出发前 7 天可免费更改。7 天以内的取消条款视船只而定——付款前我们团队会先告知确切条款。",
     "routeMap": "航线地图",
-    "pickupDropoff": "接送安排",
     "importantInfo": "重要信息"
   },
   "tourV2": {
@@ -1142,7 +1142,6 @@
     "railPolicyHeading": "取消政策",
     "railPolicyBody": "出发前 7 天可免费更改。7 天以内的取消条款视已预留的酒店与交通而定——付款前我们团队会先告知确切条款。",
     "railUnitLabel": "每位旅客",
-    "pickupDropoff": "接送安排",
     "importantInfo": "重要信息"
   },
   "search": {

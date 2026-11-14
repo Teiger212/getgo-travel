@@ -21,7 +21,6 @@ import { DayByDay, type DayByDayDay } from "@/components/product/v2/day-by-day"
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
-import { PickupDropoff } from "@/components/product/v2/pickup-dropoff"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
 import { TripMap } from "@/components/product/v2/trip-map"
 import { TrustBar } from "@/components/product/v2/trust-bar"
@@ -46,7 +45,7 @@ import {
 } from "@/lib/constants"
 import { formatDuration } from "@/lib/format-duration"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
-import { contentLines, firstDeparturePoint, ownTextOr } from "@/lib/product-content"
+import { contentLines, knownCities, ownTextOr } from "@/lib/product-content"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
@@ -160,8 +159,10 @@ export default async function TourDetailPage({
   const hasInclusions = Boolean(
     tour.includes?.length || tour.excludes?.length || contentLines(tour.importantInfo).length,
   )
-  const hasPickup = Boolean(tour.pickupDropoff?.trim())
-  const departurePoint = firstDeparturePoint(tour.departurePoints)
+  // "Hanoi or Sapa" — a trip picked up in either city lists both.
+  const departureCities = new Intl.ListFormat(toBcp47(locale), { type: "disjunction" }).format(
+    knownCities(tour.departurePoints).map((city) => tc(`departurePoint_${city.i18nKey}`)),
+  )
 
   const contactHref = `/contact?product=${encodeURIComponent(tour.name)}&type=tour`
 
@@ -189,7 +190,7 @@ export default async function TourDetailPage({
 
   const sectionTabs: ProductSectionTab[] = [
     { id: "overview", label: tv("tabOverview") },
-    ...(hasItinerary || hasPickup ? [{ id: "details", label: tv("tabDetails") }] : []),
+    ...(hasItinerary ? [{ id: "details", label: tv("tabDetails") }] : []),
     ...(hasInclusions ? [{ id: "included", label: tv("tabIncluded") }] : []),
     ...(hasReviews ? [{ id: "reviews", label: tv("tabReviews") }] : []),
   ]
@@ -322,7 +323,7 @@ export default async function TourDetailPage({
                       ) : null}
                     </div>
 
-                    {(durationLabel || tour.groupSize || departurePoint) && (
+                    {(durationLabel || tour.groupSize || departureCities) && (
                       <div className="mt-4 flex flex-wrap gap-2">
                         {durationLabel ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
@@ -336,12 +337,10 @@ export default async function TourDetailPage({
                             {tour.groupSize}
                           </span>
                         ) : null}
-                        {departurePoint ? (
+                        {departureCities ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
                             <Signpost className="size-3.5 shrink-0" />
-                            {tc("departsFrom", {
-                              city: tc(`departurePoint_${departurePoint.i18nKey}`),
-                            })}
+                            {tc("departsFrom", { city: departureCities })}
                           </span>
                         ) : null}
                       </div>
@@ -434,9 +433,8 @@ export default async function TourDetailPage({
                     ) : null}
                   </section>
 
-                  {hasItinerary || hasPickup ? (
+                  {hasItinerary ? (
                     <section id="details" className="mt-7 scroll-mt-[126px]">
-                      <PickupDropoff heading={tv("pickupDropoff")} text={tour.pickupDropoff} />
                       <DayByDay
                         days={itineraryDays}
                         labels={{

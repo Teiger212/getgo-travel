@@ -7,24 +7,30 @@ export interface DeparturePoint {
   /** Studio option title. */
   title: string
   /** Key suffix in the `common` namespace: `departurePoint_<i18nKey>`. */
-  i18nKey: "hanoi" | "haLong" | "daNang" | "hoChiMinhCity"
+  i18nKey: "hanoi" | "haLong" | "sapa" | "daNang" | "hoChiMinhCity"
 }
 
 // Closed list, like cruise area: editors pick, they do not invent values.
 export const DEPARTURE_POINTS: DeparturePoint[] = [
   { value: "hanoi", title: "Hanoi", i18nKey: "hanoi" },
   { value: "ha-long", title: "Ha Long", i18nKey: "haLong" },
+  { value: "sapa", title: "Sapa", i18nKey: "sapa" },
   { value: "da-nang", title: "Da Nang", i18nKey: "daNang" },
   { value: "ho-chi-minh-city", title: "Ho Chi Minh City", i18nKey: "hoChiMinhCity" },
 ]
 
-/** The detail page shows the first city only. */
-export function firstDeparturePoint(values?: string[] | null): DeparturePoint | undefined {
+/**
+ * The cities a product departs from, in the editor's order. A trip can offer
+ * more than one (a Ha Giang loop picked up in Hanoi or Sapa). Values off the
+ * closed list and repeats are dropped.
+ */
+export function knownCities(values?: string[] | null): DeparturePoint[] {
+  const cities: DeparturePoint[] = []
   for (const value of values ?? []) {
-    const point = DEPARTURE_POINTS.find((candidate) => candidate.value === value)
-    if (point) return point
+    const city = DEPARTURE_POINTS.find((candidate) => candidate.value === value)
+    if (city && !cities.includes(city)) cities.push(city)
   }
-  return undefined
+  return cities
 }
 
 /**

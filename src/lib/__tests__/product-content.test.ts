@@ -1,22 +1,18 @@
 import { describe, expect, it } from "vitest"
-import { contentLines, firstDeparturePoint, ownTextOr } from "../product-content"
+import { contentLines, knownCities, ownTextOr } from "../product-content"
 
-describe("firstDeparturePoint", () => {
-  it("resolves the first city of a product with several departure points", () => {
-    expect(firstDeparturePoint(["ha-long", "hanoi"])).toEqual({
-      value: "ha-long",
-      title: "Ha Long",
-      i18nKey: "haLong",
-    })
+describe("knownCities", () => {
+  it("resolves every city a trip can depart from, in the editor's order", () => {
+    expect(knownCities(["sapa", "hanoi"]).map((city) => city.i18nKey)).toEqual(["sapa", "hanoi"])
   })
 
-  it("skips a value that is not on the closed list", () => {
-    expect(firstDeparturePoint(["atlantis", "hanoi"])?.value).toBe("hanoi")
+  it("skips a value that is not on the closed list and a repeated city", () => {
+    expect(knownCities(["atlantis", "hanoi", "hanoi"]).map((city) => city.value)).toEqual(["hanoi"])
   })
 
-  it("is undefined for a product with no departure point", () => {
-    expect(firstDeparturePoint(null)).toBeUndefined()
-    expect(firstDeparturePoint([])).toBeUndefined()
+  it("is empty for a product with no departure point", () => {
+    expect(knownCities(null)).toEqual([])
+    expect(knownCities([])).toEqual([])
   })
 })
 

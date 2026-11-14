@@ -185,6 +185,7 @@
     "departsFrom": "{city}発",
     "departurePoint_hanoi": "ハノイ",
     "departurePoint_haLong": "ハロン",
+    "departurePoint_sapa": "サパ",
     "departurePoint_daNang": "ダナン",
     "departurePoint_hoChiMinhCity": "ホーチミン市"
   },
@@ -1097,7 +1098,6 @@
     "railPolicyHeading": "キャンセル規定",
     "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は船によって異なり、お支払い前にチームが正確な条件をお伝えします。",
     "routeMap": "航路マップ",
-    "pickupDropoff": "送迎について",
     "importantInfo": "重要なお知らせ"
   },
   "tourV2": {
@@ -1142,7 +1142,6 @@
     "railPolicyHeading": "キャンセル規定",
     "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は確保済みのホテルや交通機関により異なり、お支払い前にチームが正確な条件をお伝えします。",
     "railUnitLabel": "お一人あたり",
-    "pickupDropoff": "送迎について",
     "importantInfo": "重要なお知らせ"
   },
   "search": {

@@ -15,7 +15,6 @@ import {
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
-import { PickupDropoff } from "@/components/product/v2/pickup-dropoff"
 import { type PlaceChip, PlaceChips } from "@/components/product/v2/place-chips"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
 import { TripMap } from "@/components/product/v2/trip-map"
@@ -41,7 +40,7 @@ import {
 import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
 import { formatDuration } from "@/lib/format-duration"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
-import { contentLines, firstDeparturePoint, ownTextOr } from "@/lib/product-content"
+import { contentLines, knownCities, ownTextOr } from "@/lib/product-content"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
@@ -167,9 +166,11 @@ export default async function CruiseDetailPage({
   const hasInclusions = Boolean(
     cruise.includes?.length || cruise.excludes?.length || contentLines(cruise.importantInfo).length,
   )
-  const hasPickup = Boolean(cruise.pickupDropoff?.trim())
-  const departurePoint = firstDeparturePoint(cruise.departurePoints)
-  const hasDetails = hasItinerary || hasCabins || hasPickup
+  // "Hanoi or Sapa" — a trip picked up in either city lists both.
+  const departureCities = new Intl.ListFormat(toBcp47(locale), { type: "disjunction" }).format(
+    knownCities(cruise.departurePoints).map((city) => tc(`departurePoint_${city.i18nKey}`)),
+  )
+  const hasDetails = hasItinerary || hasCabins
 
   const contactHref = `/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`
 
@@ -347,7 +348,7 @@ export default async function CruiseDetailPage({
                       ) : null}
                     </div>
 
-                    {(durationLabel || cruise.groupSize || departurePoint) && (
+                    {(durationLabel || cruise.groupSize || departureCities) && (
                       <div className="mt-4 flex flex-wrap gap-2">
                         {durationLabel ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
@@ -361,12 +362,10 @@ export default async function CruiseDetailPage({
                             {cruise.groupSize}
                           </span>
                         ) : null}
-                        {departurePoint ? (
+                        {departureCities ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
                             <Signpost className="size-3.5 shrink-0" />
-                            {tc("departsFrom", {
-                              city: tc(`departurePoint_${departurePoint.i18nKey}`),
-                            })}
+                            {tc("departsFrom", { city: departureCities })}
                           </span>
                         ) : null}
                       </div>
@@ -444,7 +443,6 @@ export default async function CruiseDetailPage({
 
                   {hasDetails ? (
                     <section id="details" className="mt-7 scroll-mt-[126px]">
-                      <PickupDropoff heading={tv("pickupDropoff")} text={cruise.pickupDropoff} />
                       <Suspense fallback={null}>
                         <DetailsAccordion
                           itinerary={

@@ -9,7 +9,7 @@ export const departurePointsField = defineField({
   type: "array",
   group: "details",
   description:
-    "Thành phố nơi chuyến đi bắt đầu (ví dụ: Hà Nội cho cruise Ha Long có xe đưa đón). Chọn từ danh sách có sẵn; trang chi tiết chỉ hiển thị thành phố đầu tiên. Bỏ trống → ẩn. · City where the trip begins (e.g. Hanoi for a Ha Long Bay cruise reached by transfer). Pick from the known list; the detail page shows the first city only. Leave empty → hidden.",
+    "Thành phố nơi chuyến đi bắt đầu (ví dụ: Hà Nội cho cruise Ha Long có xe đưa đón). Chọn từ danh sách có sẵn; chọn nhiều nếu khách có thể được đón ở nhiều nơi (ví dụ: Hà Nội hoặc Sapa). Bỏ trống → ẩn. · City where the trip begins (e.g. Hanoi for a Ha Long Bay cruise reached by transfer). Pick from the known list; tick several when guests can be picked up in more than one (e.g. Hanoi or Sapa). Leave empty → hidden.",
   of: [
     defineArrayMember({
       type: "string",
@@ -22,21 +22,12 @@ export const departurePointsField = defineField({
 // Per-Translation fields shared by cruises and tours.
 export const productContentFields = [
   defineField({
-    name: "pickupDropoff",
-    title: "Pickup and Drop-off",
-    type: "text",
-    group: "content",
-    rows: 4,
-    description:
-      "Điểm đón, giờ đón và điểm trả khách. Hiển thị trong tab Details, phía trên lịch trình. Bỏ trống → ẩn. · Where and when guests are picked up and dropped off. Shown in the Details tab, above the itinerary. Leave empty → hidden.",
-  }),
-  defineField({
     name: "importantInfo",
     title: "Important Information",
     type: "array",
     group: "content",
     description:
-      'Các lưu ý ngắn, mỗi dòng một ý (giấy tờ, hành lý, số đêm đã bao gồm, đổi hướng dẫn viên hoặc xe với tour ghép nhiều ngày...). Hiển thị trong tab Included, sau "Not included". Bỏ trống → ẩn. · Short practical lines, one point each (documents, luggage, nights included, guide or vehicle changes on multi-day join tours...). Shown in the Included tab, after "Not included". Leave empty → hidden.',
+      'Các lưu ý ngắn, mỗi dòng một ý (giấy tờ, hành lý, giờ và điểm đón, số đêm đã bao gồm, đổi hướng dẫn viên hoặc xe với tour ghép nhiều ngày...). Hiển thị trong tab Included, sau "Not included". Bỏ trống → ẩn. · Short practical lines, one point each (documents, luggage, pickup times and meeting points, nights included, guide or vehicle changes on multi-day join tours...). Shown in the Included tab, after "Not included". Leave empty → hidden.',
     of: [defineArrayMember({ type: "string" })],
   }),
   defineField({

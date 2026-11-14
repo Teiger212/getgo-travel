@@ -185,6 +185,7 @@
     "departsFrom": "{city} 출발",
     "departurePoint_hanoi": "하노이",
     "departurePoint_haLong": "하롱",
+    "departurePoint_sapa": "사파",
     "departurePoint_daNang": "다낭",
     "departurePoint_hoChiMinhCity": "호찌민시"
   },
@@ -1097,7 +1098,6 @@
     "railPolicyHeading": "취소 규정",
     "railPolicyBody": "출발 7일 전까지 무료로 변경할 수 있습니다. 7일 이내 취소 조건은 선박마다 다르며, 결제 전에 저희 팀이 정확한 조건을 안내해 드립니다.",
     "routeMap": "항로 지도",
-    "pickupDropoff": "픽업 및 드롭오프",
     "importantInfo": "중요 안내"
   },
   "tourV2": {
@@ -1142,7 +1142,6 @@
     "railPolicyHeading": "취소 규정",
     "railPolicyBody": "출발 7일 전까지 무료로 변경할 수 있습니다. 7일 이내 취소 조건은 이미 확보한 호텔과 교통편에 따라 달라지며, 결제 전에 저희 팀이 정확한 조건을 안내해 드립니다.",
     "railUnitLabel": "1인 기준",
-    "pickupDropoff": "픽업 및 드롭오프",
     "importantInfo": "중요 안내"
   },
   "search": {

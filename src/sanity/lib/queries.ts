@@ -11,12 +11,12 @@ const CRUISE_DETAIL_TRANSLATION_FIELDS = `
   itinerary[]{ dayNumber, title, description, meals, activities },
   bookingFeatures,
   amenities[]{ category, items },
-  includes, excludes, importantInfo, pickupDropoff, childPolicy, cancellationTerms,
+  includes, excludes, importantInfo, childPolicy, cancellationTerms,
   cabinTypes[]{ ..., bedType, viewType, hasBalcony, "imageLqip": image.asset->metadata.lqip }, seo
 `
 
 const TOUR_DETAIL_TRANSLATION_FIELDS =
-  "name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, importantInfo, pickupDropoff, childPolicy, cancellationTerms, itinerary, seo"
+  "name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, importantInfo, childPolicy, cancellationTerms, itinerary, seo"
 
 const BLOG_LIST_TRANSLATION_FIELDS = "title, excerpt, readTime"
 
