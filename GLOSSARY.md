@@ -23,3 +23,17 @@ _Avoid_: Save, push, deploy
 **Publish lag**:
 The time between a **Publish** and the moment travelers loading an affected page see the change.
 _Avoid_: Cache delay, propagation time
+
+## Products
+
+**Departure point**:
+The city where a traveler's trip begins, such as Hanoi for a Ha Long Bay cruise reached by transfer. Not the **Cruise area**.
+_Avoid_: Origin, starting point, embarkation
+
+**Cruise area**:
+The bay or waterway a cruise sails, such as Ha Long Bay or Lan Ha Bay.
+_Avoid_: Departure point, destination, region
+
+**Child**:
+A traveler under 12, unless a product's own child policy says otherwise.
+_Avoid_: Kid, minor, infant
