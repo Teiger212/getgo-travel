@@ -23,7 +23,7 @@
   },
   "home": {
     "heroImageAlt": "Cảnh đẹp Vịnh Hạ Long, Việt Nam",
-    "exploreCruises": "Compare Ha Long Bay cruises",
+    "exploreCruises": "So sánh du thuyền vịnh Hạ Long",
     "watchOurStory": "Tìm hiểu về chúng tôi",
     "favoriteExperiencesTitle": "Trải nghiệm du khách yêu thích nhất",
     "experiencesNorthTitle": "Trải nghiệm hay nhất tại miền Bắc",
@@ -46,8 +46,8 @@
     "testimonialsGoToSlide": "Tới đánh giá {number}",
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
+    "findYourCruise": "Bắt đầu lên kế hoạch chuyến đi",
+    "exploreTheMap": "Khám phá điểm đến",
     "talkToOurTeam": "Trò chuyện cùng đội ngũ",
     "viewAllTours": "Xem tất cả tour",
     "travelGuidesTitle": "Cẩm nang du lịch Việt Nam của {brandName}",
@@ -83,7 +83,7 @@
     "subCopy": "Tour chọn lọc, du thuyền đáng tin cậy và hành trình thiết kế riêng — do đội ngũ địa phương của chúng tôi tại Hà Nội lên kế hoạch.",
     "primaryCta": "Khám phá tour của chúng tôi",
     "secondaryCta": "Lên kế hoạch chuyến đi Việt Nam",
-    "exploreTours": "Browse Vietnam tours",
+    "exploreTours": "Xem các tour Việt Nam",
     "searchPlaceholder": "Bạn muốn đi đâu?",
     "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
     "searchButton": "Tìm kiếm",
@@ -129,7 +129,7 @@
       "title": "Khám phá theo vùng",
       "description": "Duyệt điểm đến qua bản đồ tương tác"
     },
-    "cta": "Compare options"
+    "cta": "So sánh các lựa chọn"
   },
   "common": {
     "priceOnRequest": "Liên hệ để biết giá",
@@ -148,7 +148,7 @@
     "emptyStateBody": "Bạn hãy thử điều chỉnh bộ lọc để xem thêm lựa chọn nhé.",
     "clearFilters": "Xóa bộ lọc",
     "youMightAlsoLike": "Bạn có thể thích",
-    "inquireNow": "Ask about this trip",
+    "inquireNow": "Hỏi về chuyến đi này",
     "bestFor": "Phù hợp với",
     "bestFor_couples": "Cặp đôi",
     "bestFor_families": "Gia đình",
@@ -167,9 +167,9 @@
     "previousImage": "Ảnh trước",
     "nextImage": "Ảnh tiếp theo",
     "goToImage": "Đi đến ảnh {number}",
-    "editorsPick": "Editor's Pick",
-    "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour",
+    "editorsPick": "Biên tập viên chọn",
+    "viewThisCruise": "Xem du thuyền này",
+    "viewThisTour": "Xem tour này",
     "share": "Chia sẻ",
     "linkCopied": "Đã sao chép liên kết",
     "shareAria": "Chia sẻ {name}",
@@ -425,8 +425,8 @@
     },
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Từ du thuyền Vịnh Hạ Long đến các tour du lịch khắp đất nước, chúng tôi giúp bạn tìm trải nghiệm hoàn hảo.",
-    "ctaCruises": "Compare cruises",
-    "ctaTours": "Browse Vietnam tours"
+    "ctaCruises": "So sánh du thuyền",
+    "ctaTours": "Xem các tour Việt Nam"
   },
   "blogDetail": {
     "breadcrumbHome": "Trang chủ",
@@ -434,7 +434,7 @@
     "featuredArticleImage": "Ảnh bài viết nổi bật",
     "readyToPlan": "Sẵn sàng khám phá Việt Nam?",
     "readyToPlanDescription": "Đội ngũ chúng tôi đã đích thân khám phá mọi điểm đến mà chúng tôi giới thiệu. Hãy cho chúng tôi biết điều gì quan trọng nhất với bạn và chúng tôi sẽ gợi ý trải nghiệm phù hợp.",
-    "browseCruises": "Compare cruises",
+    "browseCruises": "So sánh du thuyền",
     "talkToOurTeam": "Trò chuyện cùng đội ngũ",
     "noContent": "Bài viết chưa có nội dung.",
     "authorLabel": "Viết bởi",
@@ -752,14 +752,14 @@
     "handpickedCruises": "Du thuyền Vịnh Hạ Long nổi bật",
     "toursLabel": "Tour",
     "handpickedTours": "Tour Việt Nam phổ biến",
-    "viewAll": "See all options →",
-    "seeTours": "Browse tours in this region",
+    "viewAll": "Xem tất cả lựa chọn →",
+    "seeTours": "Xem tour trong vùng này",
     "seeBlogPosts": "Đọc bài viết",
     "regionsCarouselLabel": "Băng chuyền vùng du lịch Việt Nam",
     "ctaTitle": "Chưa biết bắt đầu từ đâu?",
     "ctaDescription": "Đội ngũ của chúng tôi đã trực tiếp khám phá mọi điểm đến mà chúng tôi giới thiệu. Hãy cho chúng tôi biết bạn đang tìm kiếm gì và chúng tôi sẽ giúp bạn tìm trải nghiệm hoàn hảo nhé.",
-    "ctaCruises": "Compare cruises",
-    "ctaTours": "Browse Vietnam tours"
+    "ctaCruises": "So sánh du thuyền",
+    "ctaTours": "Xem các tour Việt Nam"
   },
   "error": {
     "title": "Đã xảy ra lỗi",
@@ -779,7 +779,7 @@
     "heading": "Bạn đã đi lạc đường rồi",
     "description": "Trang bạn đang tìm không tồn tại — có thể đã bị di chuyển hoặc liên kết đã hết hạn. Hãy để chúng tôi giúp bạn tìm đường quay lại.",
     "backHome": "Về Trang Chủ",
-    "browseCruises": "Compare cruises",
+    "browseCruises": "So sánh du thuyền",
     "metaTitle": "Không Tìm Thấy Trang | {brandName}",
     "metaDescription": "Trang bạn đang tìm không tồn tại hoặc đã bị di chuyển."
   },
