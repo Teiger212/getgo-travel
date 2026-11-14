@@ -107,6 +107,8 @@ export type EnquiryLabels = {
   totalLabel: string
   totalNote: string
   childNote: string
+  /** Listed prices exclude VAT and the payment-provider fee. */
+  taxNote: string
   budgetQuestion: string
   budgetHigherTitle: string
   budgetHigherBody: string
@@ -762,6 +764,9 @@ export function EnquiryProvider({
                       <p className="mt-1 text-[11px] leading-relaxed text-white/65">
                         {labels.totalNote}
                         {childCount > 0 ? ` ${labels.childNote}` : ""}
+                      </p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-white/65">
+                        {labels.taxNote}
                       </p>
                     </div>
                   )}

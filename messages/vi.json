@@ -181,7 +181,12 @@
     "adultCount": "{count} người lớn",
     "childCount": "{count} trẻ em",
     "railCabinsShowMore": "Xem thêm {count} loại phòng",
-    "railCabinsShowLess": "Thu gọn"
+    "railCabinsShowLess": "Thu gọn",
+    "departsFrom": "Khởi hành từ {city}",
+    "departurePoint_hanoi": "Hà Nội",
+    "departurePoint_haLong": "Hạ Long",
+    "departurePoint_daNang": "Đà Nẵng",
+    "departurePoint_hoChiMinhCity": "TP. Hồ Chí Minh"
   },
   "cruises": {
     "pageTitle": "Du thuyền Vịnh Hạ Long",
@@ -599,7 +604,7 @@
     "adultsDecrease": "Bớt một người lớn",
     "adultsIncrease": "Thêm một người lớn",
     "childrenLabel": "Trẻ em",
-    "childrenHint": "0–11 tuổi",
+    "childrenHint": "Dưới 12 tuổi",
     "childrenDecrease": "Bớt một trẻ em",
     "childrenIncrease": "Thêm một trẻ em",
     "totalLabel": "Khoảng",
@@ -640,7 +645,8 @@
       "browseTours": "Xem tour có hướng dẫn khắp Việt Nam",
       "emptyTitle": "Chưa có gì để xem ở đây",
       "emptyBody": "Trang này hiển thị tóm tắt yêu cầu ngay sau khi bạn gửi. Hãy bắt đầu từ một du thuyền hoặc một tour, đội của chúng tôi sẽ lo phần còn lại."
-    }
+    },
+    "taxNote": "Ước tính chưa gồm 8% VAT và phí thanh toán thẻ 3–4%."
   },
   "footer": {
     "company": "Công ty",
@@ -1088,7 +1094,10 @@
     "railCta": "Hỏi về du thuyền này",
     "railFootnote": "Hỏi thông tin không cần thanh toán.",
     "railPolicyHeading": "Chính sách hủy",
-    "railPolicyBody": "Đổi lịch miễn phí trước ngày khởi hành 7 ngày. Trong vòng 7 ngày, điều kiện hủy tùy theo từng tàu — đội ngũ của chúng tôi sẽ nói rõ trước khi bạn thanh toán bất kỳ khoản nào."
+    "railPolicyBody": "Đổi lịch miễn phí trước ngày khởi hành 7 ngày. Trong vòng 7 ngày, điều kiện hủy tùy theo từng tàu — đội ngũ của chúng tôi sẽ nói rõ trước khi bạn thanh toán bất kỳ khoản nào.",
+    "routeMap": "Bản đồ hải trình",
+    "pickupDropoff": "Đón và trả khách",
+    "importantInfo": "Thông tin quan trọng"
   },
   "tourV2": {
     "sectionNav": "Các phần của tour",
@@ -1131,7 +1140,9 @@
     "railFootnote": "Hỏi thông tin không cần thanh toán.",
     "railPolicyHeading": "Chính sách hủy",
     "railPolicyBody": "Đổi lịch miễn phí trước ngày khởi hành 7 ngày. Trong vòng 7 ngày, điều kiện hủy tùy theo khách sạn và phương tiện đã giữ chỗ — đội ngũ của chúng tôi sẽ nói rõ trước khi bạn thanh toán bất kỳ khoản nào.",
-    "railUnitLabel": "Mỗi khách"
+    "railUnitLabel": "Mỗi khách",
+    "pickupDropoff": "Đón và trả khách",
+    "importantInfo": "Thông tin quan trọng"
   },
   "search": {
     "metaTitle": "Tìm kiếm",

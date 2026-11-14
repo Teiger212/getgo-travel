@@ -181,7 +181,12 @@
     "adultCount": "大人{count}名",
     "childCount": "子ども{count}名",
     "railCabinsShowMore": "他の客室を{count}件表示",
-    "railCabinsShowLess": "閉じる"
+    "railCabinsShowLess": "閉じる",
+    "departsFrom": "{city}発",
+    "departurePoint_hanoi": "ハノイ",
+    "departurePoint_haLong": "ハロン",
+    "departurePoint_daNang": "ダナン",
+    "departurePoint_hoChiMinhCity": "ホーチミン市"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",
@@ -599,7 +604,7 @@
     "adultsDecrease": "大人を1名減らす",
     "adultsIncrease": "大人を1名増やす",
     "childrenLabel": "子ども",
-    "childrenHint": "0〜11歳",
+    "childrenHint": "12歳未満",
     "childrenDecrease": "子どもを1名減らす",
     "childrenIncrease": "子どもを1名増やす",
     "totalLabel": "概算",
@@ -640,7 +645,8 @@
       "browseTours": "ベトナム各地のガイドツアーを見る",
       "emptyTitle": "まだ表示できる内容がありません",
       "emptyBody": "このページは、問い合わせを送信した直後にその内容を表示します。クルーズかツアーから始めていただければ、あとはスタッフが引き継ぎます。"
-    }
+    },
+    "taxNote": "概算には8%の付加価値税と3〜4%のカード決済手数料は含まれていません。"
   },
   "footer": {
     "company": "会社情報",
@@ -1089,7 +1095,10 @@
     "railCta": "このクルーズについて問い合わせる",
     "railFootnote": "問い合わせに支払いは不要です。",
     "railPolicyHeading": "キャンセル規定",
-    "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は船によって異なり、お支払い前にチームが正確な条件をお伝えします。"
+    "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は船によって異なり、お支払い前にチームが正確な条件をお伝えします。",
+    "routeMap": "航路マップ",
+    "pickupDropoff": "送迎について",
+    "importantInfo": "重要なお知らせ"
   },
   "tourV2": {
     "sectionNav": "ツアーのセクション",
@@ -1132,7 +1141,9 @@
     "railFootnote": "問い合わせに支払いは不要です。",
     "railPolicyHeading": "キャンセル規定",
     "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は確保済みのホテルや交通機関により異なり、お支払い前にチームが正確な条件をお伝えします。",
-    "railUnitLabel": "お一人あたり"
+    "railUnitLabel": "お一人あたり",
+    "pickupDropoff": "送迎について",
+    "importantInfo": "重要なお知らせ"
   },
   "search": {
     "metaTitle": "検索",

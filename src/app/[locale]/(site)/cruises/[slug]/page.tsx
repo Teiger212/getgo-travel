@@ -1,4 +1,4 @@
-import { BadgeCheck, Clock, MapPin, ShieldCheck, Star, Users } from "lucide-react"
+import { BadgeCheck, Clock, MapPin, ShieldCheck, Signpost, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -15,8 +15,10 @@ import {
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
+import { PickupDropoff } from "@/components/product/v2/pickup-dropoff"
 import { type PlaceChip, PlaceChips } from "@/components/product/v2/place-chips"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
+import { TripMap } from "@/components/product/v2/trip-map"
 import { TrustBar } from "@/components/product/v2/trust-bar"
 import { BestForBadge } from "@/components/shared/best-for-badge"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -39,6 +41,7 @@ import {
 import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
 import { formatDuration } from "@/lib/format-duration"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
+import { contentLines, firstDeparturePoint, ownTextOr } from "@/lib/product-content"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
@@ -161,8 +164,12 @@ export default async function CruiseDetailPage({
   const cabinTypes = cruise.cabinTypes ?? []
   const hasItinerary = itinerary.length > 0
   const hasCabins = cabinTypes.length > 0
-  const hasInclusions = Boolean(cruise.includes?.length || cruise.excludes?.length)
-  const hasDetails = hasItinerary || hasCabins
+  const hasInclusions = Boolean(
+    cruise.includes?.length || cruise.excludes?.length || contentLines(cruise.importantInfo).length,
+  )
+  const hasPickup = Boolean(cruise.pickupDropoff?.trim())
+  const departurePoint = firstDeparturePoint(cruise.departurePoints)
+  const hasDetails = hasItinerary || hasCabins || hasPickup
 
   const contactHref = `/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`
 
@@ -340,7 +347,7 @@ export default async function CruiseDetailPage({
                       ) : null}
                     </div>
 
-                    {(durationLabel || cruise.groupSize) && (
+                    {(durationLabel || cruise.groupSize || departurePoint) && (
                       <div className="mt-4 flex flex-wrap gap-2">
                         {durationLabel ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
@@ -352,6 +359,14 @@ export default async function CruiseDetailPage({
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
                             <Users className="size-3.5 shrink-0" />
                             {cruise.groupSize}
+                          </span>
+                        ) : null}
+                        {departurePoint ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
+                            <Signpost className="size-3.5 shrink-0" />
+                            {tc("departsFrom", {
+                              city: tc(`departurePoint_${departurePoint.i18nKey}`),
+                            })}
                           </span>
                         ) : null}
                       </div>
@@ -405,6 +420,14 @@ export default async function CruiseDetailPage({
                       <PlaceChips places={places} />
                     </div>
 
+                    {cruise.routeMap ? (
+                      <TripMap
+                        map={cruise.routeMap}
+                        heading={tv("routeMap")}
+                        fallbackAlt={`${tv("routeMap")} – ${cruise.name}`}
+                      />
+                    ) : null}
+
                     <h2 className="mt-8 font-serif text-2xl font-semibold tracking-tight text-foreground">
                       {tv("overview")}
                     </h2>
@@ -421,6 +444,7 @@ export default async function CruiseDetailPage({
 
                   {hasDetails ? (
                     <section id="details" className="mt-7 scroll-mt-[126px]">
+                      <PickupDropoff heading={tv("pickupDropoff")} text={cruise.pickupDropoff} />
                       <Suspense fallback={null}>
                         <DetailsAccordion
                           itinerary={
@@ -478,6 +502,8 @@ export default async function CruiseDetailPage({
                         <InclusionsExclusions
                           includes={cruise.includes ?? undefined}
                           excludes={cruise.excludes ?? undefined}
+                          importantInfo={cruise.importantInfo}
+                          importantInfoLabel={tv("importantInfo")}
                           heading={tv("whatsIncluded")}
                           description={tv("inclusionsIntro")}
                           includesLabel={tv("included")}
@@ -531,6 +557,7 @@ export default async function CruiseDetailPage({
                 labels={{
                   from: tc("from"),
                   perGuest: tc("perGuest"),
+                  priceNote: cruise.priceNote?.trim() || undefined,
                   cabinHeading: tv("railCabinHeading"),
                   datesHeading: tv("railDatesHeading"),
                   selectDate: tb("selectDate"),
@@ -549,14 +576,14 @@ export default async function CruiseDetailPage({
                     te("railNotice1"),
                     te("railNotice2"),
                     te("railNotice3"),
-                    te("railNotice4"),
+                    ownTextOr(cruise.childPolicy, te("railNotice4")),
                   ],
                   trustNoCharge: te("railTrustNoCharge"),
                   trustLicence: TOUR_OPERATOR_LICENCE
                     ? te("railTrustLicence", { number: TOUR_OPERATOR_LICENCE })
                     : undefined,
                   policyHeading: tv("railPolicyHeading"),
-                  policyBody: tv("railPolicyBody"),
+                  policyBody: ownTextOr(cruise.cancellationTerms, tv("railPolicyBody")),
                 }}
               />
             </Suspense>

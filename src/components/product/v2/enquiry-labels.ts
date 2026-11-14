@@ -42,6 +42,7 @@ export async function getEnquiryLabels(locale: string): Promise<EnquiryLabels> {
     totalLabel: t("totalLabel"),
     totalNote: t("totalNote"),
     childNote: t("childNote"),
+    taxNote: t("taxNote"),
     budgetQuestion: t("budgetQuestion"),
     budgetHigherTitle: t("budgetHigherTitle"),
     budgetHigherBody: t("budgetHigherBody"),

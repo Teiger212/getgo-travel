@@ -181,7 +181,12 @@
     "adultCount": "성인 {count}명",
     "childCount": "아동 {count}명",
     "railCabinsShowMore": "객실 {count}개 더 보기",
-    "railCabinsShowLess": "접기"
+    "railCabinsShowLess": "접기",
+    "departsFrom": "{city} 출발",
+    "departurePoint_hanoi": "하노이",
+    "departurePoint_haLong": "하롱",
+    "departurePoint_daNang": "다낭",
+    "departurePoint_hoChiMinhCity": "호찌민시"
   },
   "cruises": {
     "pageTitle": "하롱베이 크루즈",
@@ -599,7 +604,7 @@
     "adultsDecrease": "성인 한 명 줄이기",
     "adultsIncrease": "성인 한 명 늘리기",
     "childrenLabel": "아동",
-    "childrenHint": "만 0–11세",
+    "childrenHint": "만 12세 미만",
     "childrenDecrease": "아동 한 명 줄이기",
     "childrenIncrease": "아동 한 명 늘리기",
     "totalLabel": "약",
@@ -640,7 +645,8 @@
       "browseTours": "베트남 전역의 가이드 투어 보기",
       "emptyTitle": "아직 보여드릴 내용이 없습니다",
       "emptyBody": "이 페이지는 문의를 보낸 직후 그 내용을 요약해 보여줍니다. 크루즈나 투어에서 시작하시면 나머지는 저희 팀이 맡습니다."
-    }
+    },
+    "taxNote": "예상 금액에는 부가세 8%와 카드 결제 수수료 3–4%가 포함되지 않습니다."
   },
   "footer": {
     "company": "회사 소개",
@@ -1089,7 +1095,10 @@
     "railCta": "이 크루즈 문의하기",
     "railFootnote": "문의에는 결제가 필요 없습니다.",
     "railPolicyHeading": "취소 규정",
-    "railPolicyBody": "출발 7일 전까지 무료로 변경할 수 있습니다. 7일 이내 취소 조건은 선박마다 다르며, 결제 전에 저희 팀이 정확한 조건을 안내해 드립니다."
+    "railPolicyBody": "출발 7일 전까지 무료로 변경할 수 있습니다. 7일 이내 취소 조건은 선박마다 다르며, 결제 전에 저희 팀이 정확한 조건을 안내해 드립니다.",
+    "routeMap": "항로 지도",
+    "pickupDropoff": "픽업 및 드롭오프",
+    "importantInfo": "중요 안내"
   },
   "tourV2": {
     "sectionNav": "투어 섹션",
@@ -1132,7 +1141,9 @@
     "railFootnote": "문의에는 결제가 필요 없습니다.",
     "railPolicyHeading": "취소 규정",
     "railPolicyBody": "출발 7일 전까지 무료로 변경할 수 있습니다. 7일 이내 취소 조건은 이미 확보한 호텔과 교통편에 따라 달라지며, 결제 전에 저희 팀이 정확한 조건을 안내해 드립니다.",
-    "railUnitLabel": "1인 기준"
+    "railUnitLabel": "1인 기준",
+    "pickupDropoff": "픽업 및 드롭오프",
+    "importantInfo": "중요 안내"
   },
   "search": {
     "metaTitle": "검색",

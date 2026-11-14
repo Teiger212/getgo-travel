@@ -7,16 +7,16 @@ import { defineQuery } from "next-sanity"
 const PRODUCT_LIST_TRANSLATION_FIELDS = "name, description, groupSize, highlights"
 
 const CRUISE_DETAIL_TRANSLATION_FIELDS = `
-  name, description, groupSize, highlights, fullDescription,
-  itinerary[]{ title, description, activities },
+  name, description, groupSize, priceNote, highlights, fullDescription,
+  itinerary[]{ dayNumber, title, description, meals, activities },
   bookingFeatures,
   amenities[]{ category, items },
-  includes, excludes,
+  includes, excludes, importantInfo, pickupDropoff, childPolicy, cancellationTerms,
   cabinTypes[]{ ..., bedType, viewType, hasBalcony, "imageLqip": image.asset->metadata.lqip }, seo
 `
 
 const TOUR_DETAIL_TRANSLATION_FIELDS =
-  "name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo"
+  "name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, importantInfo, pickupDropoff, childPolicy, cancellationTerms, itinerary, seo"
 
 const BLOG_LIST_TRANSLATION_FIELDS = "title, excerpt, readTime"
 
@@ -57,7 +57,8 @@ export const FEATURED_CRUISES_QUERY =
 export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   gallery[]{ ..., "lqip": asset->metadata.lqip },
-  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, badge, bestFor,
+  cruiseArea, regions, departurePoints, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, badge, bestFor,
+  routeMap{ ..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
   relatedGuides[]->{ _id, "slug": slug.current,
     ...coalesce(
       *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title },
@@ -256,7 +257,7 @@ export const HOME_FEATURED_CRUISES_QUERY =
 
 export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
-  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, departurePoints, countries, tourType, badge, bestFor,
   tripMap{ ..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
   relatedGuides[]->{ _id, "slug": slug.current,
     ...coalesce(

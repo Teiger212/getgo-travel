@@ -2,6 +2,7 @@ import { defineArrayMember, defineField } from "sanity"
 import { BADGE_OPTIONS } from "./badge"
 import { BEST_FOR_OPTIONS } from "./best-for"
 import { mediaFields } from "./media"
+import { departurePointsField } from "./product-content"
 import { regionsField } from "./regions"
 import { searchKeywordsField } from "./search-keywords"
 import { slugField } from "./slug"
@@ -21,6 +22,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
     }),
     slugField(docType),
     regionsField,
+    departurePointsField,
     defineField({
       name: "durationDays",
       title: "Duration (Days)",
