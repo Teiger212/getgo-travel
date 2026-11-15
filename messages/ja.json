@@ -23,7 +23,7 @@
   },
   "home": {
     "heroImageAlt": "ベトナム・ハロン湾の景色",
-    "exploreCruises": "Compare Ha Long Bay cruises",
+    "exploreCruises": "ハロン湾クルーズを比較する",
     "watchOurStory": "私たちのストーリーを見る",
     "favoriteExperiencesTitle": "旅行者に選ばれた体験",
     "experiencesNorthTitle": "ベトナム北部のおすすめ体験",
@@ -46,8 +46,8 @@
     "testimonialsGoToSlide": "{number} 番目のレビューへ移動",
     "ctaTitle": "ベトナムを旅する準備はできましたか？",
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
+    "findYourCruise": "旅の計画を始める",
+    "exploreTheMap": "目的地を見る",
     "talkToOurTeam": "スタッフに相談する",
     "viewAllTours": "すべてのツアーを見る",
     "travelGuidesTitle": "{brandName}のベトナム旅行ガイド",
@@ -83,7 +83,7 @@
     "subCopy": "厳選したツアー、信頼できるクルーズ、オーダーメイドの旅 — ハノイの現地チームが計画します。",
     "primaryCta": "ツアーを見る",
     "secondaryCta": "ベトナム旅行を計画する",
-    "exploreTours": "Browse Vietnam tours",
+    "exploreTours": "ベトナムツアーを見る",
     "searchPlaceholder": "どこに行きたいですか？",
     "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
     "searchButton": "検索",
@@ -129,7 +129,7 @@
       "title": "地域別に探す",
       "description": "インタラクティブマップで目的地を探索"
     },
-    "cta": "Compare options"
+    "cta": "選択肢を比較する"
   },
   "common": {
     "priceOnRequest": "料金はお問い合わせ",
@@ -145,10 +145,10 @@
     "allRightsReserved": "全著作権所有。",
     "reviews": "件のレビュー",
     "verified": "認証済み",
-    "emptyStateBody": "Try adjusting your filters to see more options.",
+    "emptyStateBody": "フィルターを調整して、ほかの選択肢もご覧ください。",
     "clearFilters": "フィルターをクリア",
-    "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Ask about this trip",
+    "youMightAlsoLike": "こちらもおすすめ",
+    "inquireNow": "この旅について問い合わせる",
     "bestFor": "おすすめ",
     "bestFor_couples": "カップル",
     "bestFor_families": "ファミリー",
@@ -167,9 +167,9 @@
     "previousImage": "前の画像",
     "nextImage": "次の画像",
     "goToImage": "{number}番目の画像へ",
-    "editorsPick": "Editor's Pick",
-    "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour",
+    "editorsPick": "編集部のおすすめ",
+    "viewThisCruise": "このクルーズを見る",
+    "viewThisTour": "このツアーを見る",
     "share": "シェア",
     "linkCopied": "リンクをコピーしました",
     "shareAria": "{name} をシェア",
@@ -181,7 +181,13 @@
     "adultCount": "大人{count}名",
     "childCount": "子ども{count}名",
     "railCabinsShowMore": "他の客室を{count}件表示",
-    "railCabinsShowLess": "閉じる"
+    "railCabinsShowLess": "閉じる",
+    "departsFrom": "{city}発",
+    "departurePoint_hanoi": "ハノイ",
+    "departurePoint_haLong": "ハロン",
+    "departurePoint_sapa": "サパ",
+    "departurePoint_daNang": "ダナン",
+    "departurePoint_hoChiMinhCity": "ホーチミン市"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",
@@ -211,7 +217,7 @@
     "filtersAndSort": "フィルター＆並び替え",
     "cruisesCount": "{count}件のクルーズ",
     "cruisesFiltered": "{total}件中{filtered}件のクルーズ",
-    "noResults": "No matching experiences found",
+    "noResults": "条件に合う体験が見つかりませんでした",
     "cabinsCount": "キャビン{count}室",
     "headerEyebrow": "私たちのチームが厳選",
     "learnMore": "Ha Long 湾についてもっと知る",
@@ -257,7 +263,7 @@
     "loadMore": "もっと見る",
     "loadingMore": "読み込み中...",
     "showingOf": "{total}件中{loaded}件を表示",
-    "noResults": "No matching experiences found",
+    "noResults": "条件に合う体験が見つかりませんでした",
     "destinations": "か所の目的地",
     "tourHighlights": "ツアーのハイライト",
     "itinerary": "日程表",
@@ -420,8 +426,8 @@
     },
     "ctaTitle": "ベトナムを探検する準備はできましたか？",
     "ctaDescription": "ハロン湾クルーズから全国のガイドツアーまで、最高の体験をお探しします。",
-    "ctaCruises": "Compare cruises",
-    "ctaTours": "Browse Vietnam tours"
+    "ctaCruises": "クルーズを比較する",
+    "ctaTours": "ベトナムツアーを見る"
   },
   "blogDetail": {
     "breadcrumbHome": "ホーム",
@@ -429,7 +435,7 @@
     "featuredArticleImage": "注目記事の画像",
     "readyToPlan": "ハロン湾クルーズを計画しませんか？",
     "readyToPlanDescription": "私たちのチームは、おすすめするすべてのクルーズに実際に乗船しています。ご希望をお聞かせいただければ、ぴったりの体験をご提案いたします。",
-    "browseCruises": "Compare cruises",
+    "browseCruises": "クルーズを比較する",
     "talkToOurTeam": "スタッフに相談する",
     "noContent": "この記事にはまだ内容がありません。",
     "authorLabel": "著者",
@@ -599,7 +605,7 @@
     "adultsDecrease": "大人を1名減らす",
     "adultsIncrease": "大人を1名増やす",
     "childrenLabel": "子ども",
-    "childrenHint": "0〜11歳",
+    "childrenHint": "12歳未満",
     "childrenDecrease": "子どもを1名減らす",
     "childrenIncrease": "子どもを1名増やす",
     "totalLabel": "概算",
@@ -640,7 +646,8 @@
       "browseTours": "ベトナム各地のガイドツアーを見る",
       "emptyTitle": "まだ表示できる内容がありません",
       "emptyBody": "このページは、問い合わせを送信した直後にその内容を表示します。クルーズかツアーから始めていただければ、あとはスタッフが引き継ぎます。"
-    }
+    },
+    "taxNote": "概算には8%の付加価値税と3〜4%のカード決済手数料は含まれていません。"
   },
   "footer": {
     "company": "会社情報",
@@ -746,14 +753,14 @@
     "handpickedCruises": "人気のハロン湾クルーズ",
     "toursLabel": "ツアー",
     "handpickedTours": "人気のベトナムツアー",
-    "viewAll": "See all options →",
-    "seeTours": "Browse tours in this region",
+    "viewAll": "すべての選択肢を見る →",
+    "seeTours": "この地域のツアーを見る",
     "seeBlogPosts": "ブログ記事を読む",
     "regionsCarouselLabel": "ベトナム地域カルーセル",
     "ctaTitle": "どこから始めればいいか分からない？",
     "ctaDescription": "私たちのチームはおすすめするすべての目的地を実際に訪れています。お探しのものを教えてください。最適な体験をお探しします。",
-    "ctaCruises": "Compare cruises",
-    "ctaTours": "Browse Vietnam tours"
+    "ctaCruises": "クルーズを比較する",
+    "ctaTours": "ベトナムツアーを見る"
   },
   "error": {
     "title": "問題が発生しました",
@@ -773,7 +780,7 @@
     "heading": "ページが見つかりません",
     "description": "お探しのページは存在しません — 移動されたか、リンクが期限切れの可能性があります。正しい方向をお探しするお手伝いをいたします。",
     "backHome": "ホームページに戻る",
-    "browseCruises": "Compare cruises",
+    "browseCruises": "クルーズを比較する",
     "metaTitle": "ページが見つかりません | {brandName}",
     "metaDescription": "お探しのページは存在しないか、移動されています。"
   },
@@ -784,8 +791,8 @@
     "goToImage": "{number}枚目の写真へ移動"
   },
   "legal": {
-    "privacyTitle": "Privacy Policy",
-    "termsTitle": "Terms of Service",
+    "privacyTitle": "プライバシーポリシー",
+    "termsTitle": "利用規約",
     "privacyBody": "最終更新：2026年4月\n\nお客様のプライバシーを大切にしています。本ポリシーでは、収集する情報、その使用方法、および情報に関するお客様の権利について説明します。\n\nお問い合わせフォームを送信される際、お名前、メールアドレス、電話番号（任意）を収集します。お気に入り機能をご利用の場合、比較結果を受け取るために提供されたメールアドレスを収集します。ユーザーアカウントの作成は行わず、本ウェブサイトでの決済処理も行いません。\n\nご提供いただいた情報は、旅行に関するお問い合わせへの回答、ご依頼いただいたお気に入り比較メールの送信、ウェブサイトの改善に使用します。お客様の情報を第三者に販売したり、未承諾のマーケティングメールを送信することは一切ありません。\n\n本ウェブサイトでは、以下のサービスのCookieおよび類似技術を使用しています：訪問者のサイト利用状況を把握するためのGoogle Analytics (GA4)、ウェブサイトのパフォーマンス監視のためのVercel AnalyticsおよびVercel Speed Insights。これらのサービスは、訪問ページ、滞在時間、おおよその地理的位置などの匿名化された利用データを収集する場合があります。ブラウザの設定でCookieを管理できます。\n\nお問い合わせデータ（お名前、メールアドレス、メッセージ）は、コンテンツ管理システム（Sanity）に保存され、メール配信サービス（Resend）を通じて処理されます。継続的な旅行計画のサポートのため、お問い合わせデータを最大24か月間保管します。お気に入りメールはトランザクションメールであり、配信後は保存されません。\n\nお客様は、当社が保有する個人情報へのアクセス、訂正、削除を請求する権利があります。データのコピーの請求や処理の停止を求めることもできます。これらの権利を行使するには、<email></email> までご連絡ください。30日以内に対応いたします。\n\n本ポリシーは随時更新される場合があります。重要な変更がある場合は、ページ上部の日付を更新します。プライバシーに関するご質問は、<email></email> までお問い合わせください。",
     "termsBody": "最終更新：2026年4月\n\n本ウェブサイトへようこそ。本サイトをご利用いただくことにより、以下の利用規約に同意したものとみなされます。よくお読みください。\n\n私たちは、旅行者がベトナム各地のクルーズ、ツアー、旅行体験を発見・比較できるようサポートする旅行会社です。本ウェブサイトは情報提供とお問い合わせを目的としています — 信頼できるクルーズ・ツアー運営会社とお客様をつなぎますが、旅行サービスの直接販売や運営は行いません。お問い合わせいただくと、私たちのチームが最適な体験を見つけ、パートナー運営会社を通じて予約手続きをサポートします。\n\n本ウェブサイトでは決済処理を行いません。旅行予約に関する金銭的な取引は、お客様とクルーズまたはツアー運営会社との間で直接行われます。料金、空き状況、予約条件は運営会社が設定しており、本ウェブサイト上で予告なく変更される場合があります。\n\n私たちは推奨する運営会社と体験を慎重に審査し、ウェブサイト上のすべての情報を正確かつ最新に保つよう努めています。ただし、運営会社は商品、行程、料金、またはポリシーをいつでも変更する可能性があります。お問い合わせ後に運営会社が行った変更や、第三者運営会社が提供するサービスの品質または履行について、当社は責任を負いません。私たちの役割は推奨と橋渡しであり、旅行体験の提供は運営会社が責任を負います。\n\n本ウェブサイト上のすべてのコンテンツ — テキスト、写真、デザイン、グラフィックスを含む — は当社の知的財産であるか、許可を得て使用しています。書面による同意なしに、商業目的でコンテンツを複製、配布、または使用することはできません。\n\n当社は、本ウェブサイトの一部をいつでも変更または停止する権利を有します。本ウェブサイトの使用またはコンテンツへの依存から生じる間接的、付随的、または結果的な損害について、当社は責任を負いません。\n\n本規約はシンガポールの法律に準拠します。紛争はシンガポールの裁判所で解決されます。\n\n本規約についてご質問がある場合は、<email></email> までお問い合わせください。"
   },
@@ -1089,7 +1096,9 @@
     "railCta": "このクルーズについて問い合わせる",
     "railFootnote": "問い合わせに支払いは不要です。",
     "railPolicyHeading": "キャンセル規定",
-    "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は船によって異なり、お支払い前にチームが正確な条件をお伝えします。"
+    "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は船によって異なり、お支払い前にチームが正確な条件をお伝えします。",
+    "routeMap": "航路マップ",
+    "importantInfo": "重要なお知らせ"
   },
   "tourV2": {
     "sectionNav": "ツアーのセクション",
@@ -1132,7 +1141,8 @@
     "railFootnote": "問い合わせに支払いは不要です。",
     "railPolicyHeading": "キャンセル規定",
     "railPolicyBody": "出発の7日前まで無料で変更できます。7日以内のキャンセル条件は確保済みのホテルや交通機関により異なり、お支払い前にチームが正確な条件をお伝えします。",
-    "railUnitLabel": "お一人あたり"
+    "railUnitLabel": "お一人あたり",
+    "importantInfo": "重要なお知らせ"
   },
   "search": {
     "metaTitle": "検索",

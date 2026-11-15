@@ -29,6 +29,8 @@ export type RailOption = {
 export type BookingRailLabels = {
   from: string
   perGuest: string
+  /** Pricing basis under the price (guests per cabin, single supplement). */
+  priceNote?: string
   /** Variant picker legend — only needed when `cabins` is non-empty. */
   cabinHeading?: string
   datesHeading: string
@@ -295,6 +297,11 @@ export function BookingRail({
                 ${estimate}
               </span>
             </div>
+            {labels.priceNote ? (
+              <p className="mt-2 text-xs leading-relaxed whitespace-pre-line text-muted-foreground">
+                {labels.priceNote}
+              </p>
+            ) : null}
             {/* The caveat block under the CTA already says this in full. */}
             {labels.noticeItems?.length ? null : (
               <p className="mt-2 text-xs text-muted-foreground">{labels.estimateNote}</p>
@@ -306,6 +313,11 @@ export function BookingRail({
             {labels.priceOnRequestNote ? (
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                 {labels.priceOnRequestNote}
+              </p>
+            ) : null}
+            {labels.priceNote ? (
+              <p className="mt-1.5 text-xs leading-relaxed whitespace-pre-line text-muted-foreground">
+                {labels.priceNote}
               </p>
             ) : null}
           </div>
@@ -347,7 +359,7 @@ export function BookingRail({
                     <span aria-hidden className="select-none">
                       &middot;
                     </span>
-                    <span className="min-w-0">{item}</span>
+                    <span className="min-w-0 whitespace-pre-line">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -399,7 +411,7 @@ export function BookingRail({
             />
           </button>
           {policyOpen && (
-            <p className="mt-2.5 text-xs leading-[1.5] text-muted-foreground">
+            <p className="mt-2.5 text-xs leading-[1.5] whitespace-pre-line text-muted-foreground">
               {labels.policyBody}
             </p>
           )}

@@ -1,6 +1,15 @@
-import { BadgeCheck, Check, Clock, Globe, MapPin, ShieldCheck, Star, Users } from "lucide-react"
+import {
+  BadgeCheck,
+  Check,
+  Clock,
+  Globe,
+  MapPin,
+  ShieldCheck,
+  Signpost,
+  Star,
+  Users,
+} from "lucide-react"
 import type { Metadata } from "next"
-import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
@@ -13,6 +22,7 @@ import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
+import { TripMap } from "@/components/product/v2/trip-map"
 import { TrustBar } from "@/components/product/v2/trust-bar"
 import { BestForBadge } from "@/components/shared/best-for-badge"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -35,10 +45,11 @@ import {
 } from "@/lib/constants"
 import { formatDuration } from "@/lib/format-duration"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
+import { contentLines, knownCities, ownTextOr } from "@/lib/product-content"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
-import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl } from "@/sanity/lib/image"
 import { FEATURED_EXTERNAL_REVIEWS_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityExternalReview, SanityTour } from "@/sanity/types"
 
@@ -145,7 +156,13 @@ export default async function TourDetailPage({
 
   const itinerary = tour.itinerary ?? []
   const hasItinerary = itinerary.length > 0
-  const hasInclusions = Boolean(tour.includes?.length || tour.excludes?.length)
+  const hasInclusions = Boolean(
+    tour.includes?.length || tour.excludes?.length || contentLines(tour.importantInfo).length,
+  )
+  // "Hanoi or Sapa" — a trip picked up in either city lists both.
+  const departureCities = new Intl.ListFormat(toBcp47(locale), { type: "disjunction" }).format(
+    knownCities(tour.departurePoints).map((city) => tc(`departurePoint_${city.i18nKey}`)),
+  )
 
   const contactHref = `/contact?product=${encodeURIComponent(tour.name)}&type=tour`
 
@@ -306,7 +323,7 @@ export default async function TourDetailPage({
                       ) : null}
                     </div>
 
-                    {(durationLabel || tour.groupSize) && (
+                    {(durationLabel || tour.groupSize || departureCities) && (
                       <div className="mt-4 flex flex-wrap gap-2">
                         {durationLabel ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
@@ -318,6 +335,12 @@ export default async function TourDetailPage({
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
                             <Users className="size-3.5 shrink-0" />
                             {tour.groupSize}
+                          </span>
+                        ) : null}
+                        {departureCities ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
+                            <Signpost className="size-3.5 shrink-0" />
+                            {tc("departsFrom", { city: departureCities })}
                           </span>
                         ) : null}
                       </div>
@@ -366,22 +389,12 @@ export default async function TourDetailPage({
                       </div>
                     ) : null}
 
-                    {tour.tripMap?.asset ? (
-                      <>
-                        <h2 className="mt-8 font-serif text-2xl font-semibold tracking-tight text-foreground">
-                          {tv("tripMap")}
-                        </h2>
-                        <Image
-                          src={urlFor(tour.tripMap).width(1600).auto("format").quality(80).url()}
-                          alt={tour.tripMap.alt || `${tv("tripMap")} – ${tour.name}`}
-                          width={tour.tripMap.dimensions?.width ?? 1600}
-                          height={tour.tripMap.dimensions?.height ?? 1100}
-                          placeholder={tour.tripMap.lqip ? "blur" : "empty"}
-                          blurDataURL={tour.tripMap.lqip as string | undefined}
-                          sizes="(max-width: 1024px) 100vw, 780px"
-                          className="mt-4 h-auto w-full rounded-xl border"
-                        />
-                      </>
+                    {tour.tripMap ? (
+                      <TripMap
+                        map={tour.tripMap}
+                        heading={tv("tripMap")}
+                        fallbackAlt={`${tv("tripMap")} – ${tour.name}`}
+                      />
                     ) : null}
 
                     <h2 className="mt-8 font-serif text-2xl font-semibold tracking-tight text-foreground">
@@ -450,6 +463,8 @@ export default async function TourDetailPage({
                         <InclusionsExclusions
                           includes={tour.includes ?? undefined}
                           excludes={tour.excludes ?? undefined}
+                          importantInfo={tour.importantInfo}
+                          importantInfoLabel={tv("importantInfo")}
                           heading={tv("whatsIncluded")}
                           description={tv("inclusionsIntro")}
                           includesLabel={tv("included")}
@@ -520,14 +535,14 @@ export default async function TourDetailPage({
                     te("railNotice1"),
                     te("railNotice2"),
                     te("railNotice3"),
-                    te("railNotice4"),
+                    ownTextOr(tour.childPolicy, te("railNotice4")),
                   ],
                   trustNoCharge: te("railTrustNoCharge"),
                   trustLicence: TOUR_OPERATOR_LICENCE
                     ? te("railTrustLicence", { number: TOUR_OPERATOR_LICENCE })
                     : undefined,
                   policyHeading: tv("railPolicyHeading"),
-                  policyBody: tv("railPolicyBody"),
+                  policyBody: ownTextOr(tour.cancellationTerms, tv("railPolicyBody")),
                 }}
               />
             </Suspense>

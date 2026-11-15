@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
 import { inclusionFields } from "./fields/inclusions"
 import { languageField } from "./fields/language"
+import { productContentFields } from "./fields/product-content"
 import { seoFields } from "./fields/seo"
 
 export default defineType({
@@ -74,6 +75,7 @@ export default defineType({
       of: [defineArrayMember({ type: "string" })],
     }),
     ...inclusionFields,
+    ...productContentFields,
     defineField({
       name: "itinerary",
       title: "Itinerary",

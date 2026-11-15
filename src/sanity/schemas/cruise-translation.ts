@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
 import { inclusionFields } from "./fields/inclusions"
 import { languageField } from "./fields/language"
+import { productContentFields } from "./fields/product-content"
 import { seoFields } from "./fields/seo"
 
 export default defineType({
@@ -49,6 +50,15 @@ export default defineType({
         'Sức chứa khách. Ví dụ: "Max 40 guests", "2-15 travelers". · Guest capacity. Example: "Max 40 guests", "2-15 travelers".',
     }),
     defineField({
+      name: "priceNote",
+      title: "Price Note",
+      type: "text",
+      group: "content",
+      rows: 2,
+      description:
+        'Ghi chú giá hiển thị dưới giá trong khung đặt chỗ: giá tính theo mấy khách một cabin, phụ thu phòng đơn. Ví dụ: "Per guest, based on 2 guests sharing a cabin. Single supplement: +70%." Bỏ trống → ẩn. · Pricing note shown under the price in the booking box: guests-per-cabin basis and single supplement. Example: "Per guest, based on 2 guests sharing a cabin. Single supplement: +70%." Leave empty → hidden.',
+    }),
+    defineField({
       name: "highlights",
       title: "Cruise Highlights",
       type: "array",
@@ -79,6 +89,13 @@ export default defineType({
           title: "Day",
           fields: [
             defineField({
+              name: "dayNumber",
+              title: "Day Number",
+              type: "number",
+              description:
+                "Số thứ tự ngày trong lịch trình (1, 2, 3...). Bỏ trống → tính theo thứ tự. · Day number in the itinerary (1, 2, 3...). Leave empty → follows the list order.",
+            }),
+            defineField({
               name: "title",
               title: "Day Title",
               type: "string",
@@ -90,6 +107,13 @@ export default defineType({
               title: "Day Description",
               type: "string",
               description: "Tóm tắt ngắn về ngày này. · Short summary of this day.",
+            }),
+            defineField({
+              name: "meals",
+              title: "Meals",
+              type: "string",
+              description:
+                'Các bữa ăn đã bao gồm. Ví dụ: "Lunch, Dinner". · Meals included. Example: "Lunch, Dinner".',
             }),
             defineField({
               name: "activities",
@@ -126,7 +150,10 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { title: "title" },
+            select: { title: "title", dayNumber: "dayNumber" },
+            prepare({ title, dayNumber }) {
+              return { title: dayNumber ? `Day ${dayNumber}: ${title || ""}` : title || "Day" }
+            },
           },
         }),
       ],
@@ -182,6 +209,7 @@ export default defineType({
       ],
     }),
     ...inclusionFields,
+    ...productContentFields,
     defineField({
       name: "cabinTypes",
       title: "Cabin Types",

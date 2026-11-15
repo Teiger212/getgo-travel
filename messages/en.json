@@ -181,7 +181,13 @@
     "adultCount": "{count, plural, =1 {# adult} other {# adults}}",
     "childCount": "{count, plural, =1 {# child} other {# children}}",
     "railCabinsShowMore": "{count, plural, =1 {Show # more cabin} other {Show # more cabins}}",
-    "railCabinsShowLess": "Show fewer"
+    "railCabinsShowLess": "Show fewer",
+    "departsFrom": "Departs from {city}",
+    "departurePoint_hanoi": "Hanoi",
+    "departurePoint_haLong": "Ha Long",
+    "departurePoint_sapa": "Sapa",
+    "departurePoint_daNang": "Da Nang",
+    "departurePoint_hoChiMinhCity": "Ho Chi Minh City"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
@@ -599,7 +605,7 @@
     "adultsDecrease": "One fewer adult",
     "adultsIncrease": "One more adult",
     "childrenLabel": "Children",
-    "childrenHint": "Age 0–11",
+    "childrenHint": "Under 12",
     "childrenDecrease": "One fewer child",
     "childrenIncrease": "One more child",
     "totalLabel": "Around",
@@ -640,7 +646,8 @@
       "browseTours": "See guided tours across Vietnam",
       "emptyTitle": "Nothing to show here yet",
       "emptyBody": "This page shows the recap of an enquiry right after you send one. Start from a cruise or a tour and our team will take it from there."
-    }
+    },
+    "taxNote": "Estimate excludes 8% VAT and a 3–4% card payment fee."
   },
   "footer": {
     "company": "Company",
@@ -1088,7 +1095,9 @@
     "railCta": "Ask about this cruise",
     "railFootnote": "No payment required to ask.",
     "railPolicyHeading": "Cancellation",
-    "railPolicyBody": "Free changes up to 7 days before departure. Inside 7 days, cancellation terms depend on the ship — our team tells you the exact terms before you pay anything."
+    "railPolicyBody": "Free changes up to 7 days before departure. Inside 7 days, cancellation terms depend on the ship — our team tells you the exact terms before you pay anything.",
+    "routeMap": "Route map",
+    "importantInfo": "Important information"
   },
   "tourV2": {
     "sectionNav": "Tour sections",
@@ -1131,7 +1140,8 @@
     "railFootnote": "No payment required to ask.",
     "railPolicyHeading": "Cancellation",
     "railPolicyBody": "Free changes up to 7 days before departure. Inside 7 days, cancellation terms depend on the hotels and transport already held — our team tells you the exact terms before you pay anything.",
-    "railUnitLabel": "Per traveler"
+    "railUnitLabel": "Per traveler",
+    "importantInfo": "Important information"
   },
   "search": {
     "metaTitle": "Search",

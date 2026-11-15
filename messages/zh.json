@@ -23,7 +23,7 @@
   },
   "home": {
     "heroImageAlt": "越南下龙湾风景",
-    "exploreCruises": "Compare Ha Long Bay cruises",
+    "exploreCruises": "比较下龙湾邮轮",
     "watchOurStory": "观看我们的故事",
     "favoriteExperiencesTitle": "旅行者最喜爱的体验",
     "experiencesNorthTitle": "越南北部最佳体验",
@@ -46,8 +46,8 @@
     "testimonialsGoToSlide": "跳转到第 {number} 条评价",
     "ctaTitle": "准备好探索越南了吗？",
     "ctaDescription": "告诉我们您的出行日期、团队人数和预算，我们的旅行顾问将为您量身定制完美行程——无需预付，没有任何压力。",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
+    "findYourCruise": "开始规划您的行程",
+    "exploreTheMap": "浏览目的地",
     "talkToOurTeam": "联系我们的团队",
     "viewAllTours": "查看全部路线",
     "travelGuidesTitle": "{brandName} 越南旅行指南",
@@ -83,7 +83,7 @@
     "subCopy": "精选路线、可靠邮轮与量身定制的行程 — 由我们河内的本地团队为您规划。",
     "primaryCta": "浏览我们的路线",
     "secondaryCta": "定制越南之旅",
-    "exploreTours": "Browse Vietnam tours",
+    "exploreTours": "浏览越南旅游线路",
     "searchPlaceholder": "你想去哪里？",
     "searchHint": "试试'家庭游轮'或'沙坝徒步'",
     "searchButton": "搜索",
@@ -129,7 +129,7 @@
       "title": "按地区探索",
       "description": "通过互动地图浏览目的地"
     },
-    "cta": "Compare options"
+    "cta": "比较选项"
   },
   "common": {
     "priceOnRequest": "价格需咨询",
@@ -145,10 +145,10 @@
     "allRightsReserved": "版权所有。",
     "reviews": "条评价",
     "verified": "已认证",
-    "emptyStateBody": "Try adjusting your filters to see more options.",
+    "emptyStateBody": "试着调整筛选条件，查看更多选择。",
     "clearFilters": "清除筛选",
-    "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Ask about this trip",
+    "youMightAlsoLike": "您可能也喜欢",
+    "inquireNow": "咨询这趟旅程",
     "bestFor": "适合人群",
     "bestFor_couples": "情侣",
     "bestFor_families": "家庭",
@@ -167,9 +167,9 @@
     "previousImage": "上一张",
     "nextImage": "下一张",
     "goToImage": "转到第 {number} 张",
-    "editorsPick": "Editor's Pick",
-    "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour",
+    "editorsPick": "编辑精选",
+    "viewThisCruise": "查看这艘邮轮",
+    "viewThisTour": "查看这趟行程",
     "share": "分享",
     "linkCopied": "链接已复制",
     "shareAria": "分享 {name}",
@@ -181,7 +181,13 @@
     "adultCount": "{count} 位成人",
     "childCount": "{count} 位儿童",
     "railCabinsShowMore": "再显示 {count} 种客舱",
-    "railCabinsShowLess": "收起"
+    "railCabinsShowLess": "收起",
+    "departsFrom": "{city}出发",
+    "departurePoint_hanoi": "河内",
+    "departurePoint_haLong": "下龙",
+    "departurePoint_sapa": "沙巴",
+    "departurePoint_daNang": "岘港",
+    "departurePoint_hoChiMinhCity": "胡志明市"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
@@ -211,7 +217,7 @@
     "filtersAndSort": "筛选与排序",
     "cruisesCount": "{count} 艘邮轮",
     "cruisesFiltered": "{total} 艘邮轮中的 {filtered} 艘",
-    "noResults": "No matching experiences found",
+    "noResults": "没有找到符合条件的体验",
     "cabinsCount": "{count} 间客房",
     "headerEyebrow": "我们团队精选",
     "learnMore": "了解更多关于 Ha Long 湾的信息",
@@ -257,7 +263,7 @@
     "loadMore": "加载更多线路",
     "loadingMore": "加载中...",
     "showingOf": "显示 {loaded} / {total}",
-    "noResults": "No matching experiences found",
+    "noResults": "没有找到符合条件的体验",
     "destinations": "个目的地",
     "tourHighlights": "线路亮点",
     "itinerary": "逐日行程",
@@ -420,8 +426,8 @@
     },
     "ctaTitle": "准备探索越南了吗？",
     "ctaDescription": "从下龙湾游船到全国各地的导游之旅，我们帮您找到完美的体验。",
-    "ctaCruises": "Compare cruises",
-    "ctaTours": "Browse Vietnam tours"
+    "ctaCruises": "比较邮轮",
+    "ctaTours": "浏览越南旅游线路"
   },
   "blogDetail": {
     "breadcrumbHome": "首页",
@@ -429,7 +435,7 @@
     "featuredArticleImage": "精选文章图片",
     "readyToPlan": "准备好规划您的下龙湾邮轮之旅了吗？",
     "readyToPlanDescription": "我们的团队亲自体验过每一条推荐航线。告诉我们您最看重什么，我们将为您匹配最合适的体验。",
-    "browseCruises": "Compare cruises",
+    "browseCruises": "比较邮轮",
     "talkToOurTeam": "联系我们的团队",
     "noContent": "本文暂无内容。",
     "authorLabel": "作者",
@@ -599,7 +605,7 @@
     "adultsDecrease": "减少一位成人",
     "adultsIncrease": "增加一位成人",
     "childrenLabel": "儿童",
-    "childrenHint": "0–11 岁",
+    "childrenHint": "12 岁以下",
     "childrenDecrease": "减少一位儿童",
     "childrenIncrease": "增加一位儿童",
     "totalLabel": "约",
@@ -640,7 +646,8 @@
       "browseTours": "看看越南各地的向导行程",
       "emptyTitle": "这里还没有内容",
       "emptyBody": "发送咨询后，这个页面会显示内容摘要。从一艘游船或一趟行程开始，其余的交给我们的团队。"
-    }
+    },
+    "taxNote": "估算金额不含 8% 增值税和 3–4% 的刷卡手续费。"
   },
   "footer": {
     "company": "公司",
@@ -746,14 +753,14 @@
     "handpickedCruises": "精选下龙湾邮轮",
     "toursLabel": "旅游线路",
     "handpickedTours": "热门越南线路",
-    "viewAll": "See all options →",
-    "seeTours": "Browse tours in this region",
+    "viewAll": "查看全部选项 →",
+    "seeTours": "浏览该地区的旅游线路",
     "seeBlogPosts": "阅读博客文章",
     "regionsCarouselLabel": "越南地区轮播",
     "ctaTitle": "不确定从哪里开始？",
     "ctaDescription": "我们的团队亲自探索了我们推荐的每一个目的地。告诉我们您在寻找什么，我们将帮您找到完美的体验。",
-    "ctaCruises": "Compare cruises",
-    "ctaTours": "Browse Vietnam tours"
+    "ctaCruises": "比较邮轮",
+    "ctaTours": "浏览越南旅游线路"
   },
   "error": {
     "title": "出现了问题",
@@ -773,7 +780,7 @@
     "heading": "页面未找到",
     "description": "您正在寻找的页面不存在——可能已被移动或链接已过期。让我们帮您找到正确的方向。",
     "backHome": "返回首页",
-    "browseCruises": "Compare cruises",
+    "browseCruises": "比较邮轮",
     "metaTitle": "页面未找到 | {brandName}",
     "metaDescription": "您正在寻找的页面不存在或已被移动。"
   },
@@ -784,8 +791,8 @@
     "goToImage": "前往第{number}张照片"
   },
   "legal": {
-    "privacyTitle": "Privacy Policy",
-    "termsTitle": "Terms of Service",
+    "privacyTitle": "隐私政策",
+    "termsTitle": "服务条款",
     "privacyBody": "最后更新：2026年4月\n\n我们非常重视您的隐私。本政策说明我们收集哪些信息、如何使用这些信息以及您对这些信息的权利。\n\n当您提交联系表单时，我们会收集您的姓名、电子邮件地址和电话号码（可选）。如果您使用收藏夹功能，我们会收集您提供的用于接收比较结果的电子邮件地址。我们不创建用户账户，也不在本网站上处理付款。\n\n我们使用您提供的信息来回复您的旅行咨询、发送您请求的收藏比较邮件以及改善我们的网站。我们绝不会将您的信息出售给第三方或发送未经请求的营销邮件。\n\n我们的网站使用以下服务的Cookie和类似技术：Google Analytics (GA4) 用于了解访客如何使用我们的网站，Vercel Analytics 和 Vercel Speed Insights 用于监控网站性能。这些服务可能会收集匿名使用数据，如访问的页面、停留时间和大致地理位置。您可以通过浏览器设置控制Cookie。\n\n您的咨询数据（姓名、电子邮件、消息）存储在我们的内容管理系统 (Sanity) 中，并通过我们的邮件发送服务 (Resend) 进行处理。我们保留咨询数据最长24个月，以便为您提供持续的旅行规划支持。收藏邮件属于事务性邮件，发送后不再存储。\n\n您有权访问、更正或删除我们持有的任何个人信息。您也可以要求获取数据副本或要求我们停止处理。如需行使任何权利，请通过 <email></email> 联系我们，我们将在30天内回复。\n\n我们可能会不时更新本政策。如有重大变更，我们将更新页面顶部的日期。如果您对隐私有任何疑问，请通过 <email></email> 联系我们。",
     "termsBody": "最后更新：2026年4月\n\n欢迎访问我们的网站。使用本网站即表示您同意以下条款，请仔细阅读。\n\n我们是一家旅行社，帮助旅行者发现和比较越南各地的游轮、旅游和旅行体验。我们的网站以信息展示和咨询为主——我们将您与值得信赖的游轮和旅游运营商联系起来，但我们不直接销售或运营旅行服务。当您提交咨询时，我们的团队将与您合作寻找合适的体验，并通过合作运营商协助预订流程。\n\n本网站不处理付款。与您旅行预订相关的任何财务交易均由您与游轮或旅游运营商直接处理。价格、可用性和预订条款由运营商设定，可能会在本网站上随时更改，恕不另行通知。\n\n我们仔细审查我们推荐的运营商和体验，并努力保持网站上所有信息的准确性和时效性。但运营商可能随时更新其产品、行程、价格或政策。我们不对运营商在您咨询后做出的变更负责，也不对第三方运营商提供的服务质量或交付负责。我们的角色是推荐和连接——运营商负责提供旅行体验。\n\n本网站上的所有内容——包括文字、照片、设计和图形——均为我们的知识产权或经授权使用。未经书面同意，您不得为商业目的复制、分发或使用我们的内容。\n\n我们保留随时修改或停止本网站任何部分的权利。我们不对因您使用本网站或依赖其内容而产生的任何间接、附带或后果性损害承担责任。\n\n本条款受新加坡法律管辖。任何争议将在新加坡法院解决。\n\n如果您对这些条款有疑问，请通过 <email></email> 联系我们。"
   },
@@ -1089,7 +1096,9 @@
     "railCta": "咨询这艘游船",
     "railFootnote": "咨询无需付款。",
     "railPolicyHeading": "取消政策",
-    "railPolicyBody": "出发前 7 天可免费更改。7 天以内的取消条款视船只而定——付款前我们团队会先告知确切条款。"
+    "railPolicyBody": "出发前 7 天可免费更改。7 天以内的取消条款视船只而定——付款前我们团队会先告知确切条款。",
+    "routeMap": "航线地图",
+    "importantInfo": "重要信息"
   },
   "tourV2": {
     "sectionNav": "行程页面导航",
@@ -1132,7 +1141,8 @@
     "railFootnote": "咨询无需付款。",
     "railPolicyHeading": "取消政策",
     "railPolicyBody": "出发前 7 天可免费更改。7 天以内的取消条款视已预留的酒店与交通而定——付款前我们团队会先告知确切条款。",
-    "railUnitLabel": "每位旅客"
+    "railUnitLabel": "每位旅客",
+    "importantInfo": "重要信息"
   },
   "search": {
     "metaTitle": "搜索",

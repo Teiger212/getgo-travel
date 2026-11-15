@@ -92,6 +92,28 @@
   body.site-shell {
     zoom: var(--page-zoom);
   }
+
+  /*
+    Radix positions popovers, selects, dropdowns and tooltips with a
+    `translate()` measured in screen pixels, on a wrapper portalled into the
+    zoomed body — so every one landed short of its trigger by the zoom factor.
+    An item-aligned select has the same problem on an unmarked wrapper, matched
+    here by its `select-content` child.
+    The wrapper is un-zoomed so the translate is true to the screen, and the
+    content is zoomed back so it stays the same scale as the page. Sizes Radix
+    hands the content as CSS variables are screen pixels too: divide them by
+    `--page-zoom` where they are used (see ui/select.tsx).
+  */
+  body.site-shell
+    > :is([data-radix-popper-content-wrapper], div:has(> [data-slot="select-content"])) {
+    zoom: calc(1 / var(--page-zoom));
+  }
+
+  body.site-shell
+    > :is([data-radix-popper-content-wrapper], div:has(> [data-slot="select-content"]))
+    > * {
+    zoom: var(--page-zoom);
+  }
 }
 
 @theme inline {
