@@ -10,13 +10,9 @@ export const departurePointsField = defineField({
   group: "details",
   description:
     "Thành phố nơi chuyến đi bắt đầu (ví dụ: Hà Nội cho cruise Ha Long có xe đưa đón). Chọn từ danh sách có sẵn; chọn nhiều nếu khách có thể được đón ở nhiều nơi (ví dụ: Hà Nội hoặc Sapa). Bỏ trống → ẩn. · City where the trip begins (e.g. Hanoi for a Ha Long Bay cruise reached by transfer). Pick from the known list; tick several when guests can be picked up in more than one (e.g. Hanoi or Sapa). Leave empty → hidden.",
-  of: [
-    defineArrayMember({
-      type: "string",
-      options: { list: DEPARTURE_POINTS.map(({ title, value }) => ({ title, value })) },
-    }),
-  ],
-  validation: (rule) => rule.unique(),
+  of: [defineArrayMember({ type: "string" })],
+  // The list sits on the array, not the member, so Studio renders checkboxes.
+  options: { list: DEPARTURE_POINTS.map(({ title, value }) => ({ title, value })) },
 })
 
 // Per-Translation fields shared by cruises and tours.

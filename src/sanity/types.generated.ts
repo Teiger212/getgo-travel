@@ -283,7 +283,7 @@ export type Tour = {
     | "mekong"
     | "northeast"
   >
-  departurePoints?: Array<"hanoi" | "ha-long" | "sapa" | "da-nang" | "ho-chi-minh-city">
+  departurePoints?: Array<string>
   durationDays: number
   rating?: number
   reviewCount?: number
@@ -667,7 +667,7 @@ export type Cruise = {
     | "mekong"
     | "northeast"
   >
-  departurePoints?: Array<"hanoi" | "ha-long" | "sapa" | "da-nang" | "ho-chi-minh-city">
+  departurePoints?: Array<string>
   durationDays: number
   rating?: number
   reviewCount?: number
@@ -1057,7 +1057,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         | "sapa"
         | "southCoast"
       > | null
-      departurePoints: Array<"da-nang" | "ha-long" | "hanoi" | "ho-chi-minh-city" | "sapa"> | null
+      departurePoints: Array<string> | null
       launchYear: number | null
       cabinCount: number | null
       durationDays: number
@@ -1179,7 +1179,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         | "sapa"
         | "southCoast"
       > | null
-      departurePoints: Array<"da-nang" | "ha-long" | "hanoi" | "ho-chi-minh-city" | "sapa"> | null
+      departurePoints: Array<string> | null
       launchYear: number | null
       cabinCount: number | null
       durationDays: number
@@ -2245,7 +2245,7 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         | "sapa"
         | "southCoast"
       > | null
-      departurePoints: Array<"da-nang" | "ha-long" | "hanoi" | "ho-chi-minh-city" | "sapa"> | null
+      departurePoints: Array<string> | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
       badge:
@@ -2339,7 +2339,7 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         | "sapa"
         | "southCoast"
       > | null
-      departurePoints: Array<"da-nang" | "ha-long" | "hanoi" | "ho-chi-minh-city" | "sapa"> | null
+      departurePoints: Array<string> | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
       badge:
