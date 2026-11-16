@@ -72,7 +72,7 @@ Production broken (smoke-failure issue, error reports, a traveler)? Roll back fi
 - "travelers" or "guests" — never "tourists" or "customers"
 - No "avoid scams" / "scam-free" framing — clean design + concrete proof instead
 - No claims founders personally answer inquiries — use "our team"
-- H1 on homepage uses "Lantern Route" as metaphor — any rebrand requires rewriting it
+- Homepage H1 is `hero.tagline` ("Discover Vietnam Your Way"), rendered once at every width — any rebrand requires rewriting it in all 5 locales
 
 ## Asset rules
 
@@ -97,9 +97,9 @@ Claude auto-routes to these based on their descriptions; invoke explicitly when 
 - **`getgo-review`** — project-specific review checklist. Run alongside `/review` / `/qa` / before `/ship`.
 - **`next-best-practices`**, **`sanity-best-practices`**, **`seo-aeo-best-practices`** — domain references, loaded progressively via description match.
 
-### Brand resolver
+### Brand and contact values
 
-`src/lib/brand.ts` resolves brand config (name, contact email, hero copy) at request time. Don't hardcode brand strings — read via `getBrandName()` / `getBrandEmail()`.
+Brand name and default email are constants in `src/lib/constants.ts` (`BRAND_NAME`, `BRAND_EMAIL`) — import them, don't retype the strings. Contact phone and email come from Sanity site settings (`contactPhone` / `contactEmail`), falling back to those defaults; see `src/components/layout/top-bar.tsx`.
 
 ### Staff routes + Auth.js
 
