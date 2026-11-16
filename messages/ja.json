@@ -76,7 +76,9 @@
     "howItWorksStep3Description": "細かな手配はお任せ、安心してご出発ください。",
     "createMyTrip": "旅を計画する",
     "ctaPlanTrip": "旅行を計画する",
-    "ctaWhatsApp": "WhatsAppで相談"
+    "ctaWhatsApp": "WhatsAppで相談",
+    "categoryTravelTips": "旅のヒント",
+    "categoriesLabel": "カテゴリーから探す"
   },
   "hero": {
     "tagline": "あなたらしいベトナムを見つけよう",

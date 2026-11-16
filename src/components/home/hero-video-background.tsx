@@ -12,8 +12,12 @@ const SOURCE_1440 = "/videos/hero-1440.mp4"
 const SOURCE_1080 = "/videos/hero-1080.mp4"
 const SOURCE_720 = "/videos/hero-720.mp4"
 
-/** First frame of the loop, painted while the video is still arriving. */
-const POSTER = "/images/hero-poster.webp"
+/*
+ * First frame of the loop (`/images/hero-poster.webp`), painted while the video
+ * is still arriving. It is the wrapper's background, set under `lg:` only,
+ * rather than the video's `poster` attribute: browsers fetch a poster even
+ * when the video is display:none, and phones never show the hero.
+ */
 
 /**
  * Device pixels of hero width at which each rendition stops resolving. The hero
@@ -42,11 +46,16 @@ function readNetwork(): NetworkInfo {
   return (navigator as Navigator & { connection?: NetworkInfo }).connection ?? {}
 }
 
+/** Below Tailwind `lg` the home page has no hero at all (see `HeroSection`). */
+const HERO_MIN_WIDTH_QUERY = "(min-width: 1024px)"
+
 /**
  * A background loop is the first thing worth dropping when bytes are scarce:
- * the poster alone still carries the hero.
+ * the poster alone still carries the hero. Phones never show the hero, so
+ * they never load the video — hiding it with CSS would not stop the download.
  */
 function shouldSkipVideo(): boolean {
+  if (!window.matchMedia(HERO_MIN_WIDTH_QUERY).matches) return true
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true
   const { saveData, effectiveType } = readNetwork()
   if (saveData) return true
@@ -148,14 +157,13 @@ export function HeroVideoBackground() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 hidden overflow-hidden bg-cover bg-center lg:block lg:bg-[url(/images/hero-poster.webp)]"
       aria-hidden="true"
       data-testid="hero-video-background"
     >
       <video
         ref={videoRef}
         src={source ?? undefined}
-        poster={POSTER}
         autoPlay
         muted
         loop

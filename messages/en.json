@@ -76,7 +76,9 @@
     "howItWorksStep3Description": "Travel with confidence while we take care of every detail.",
     "createMyTrip": "Plan Your Trip",
     "ctaPlanTrip": "Plan Your Trip",
-    "ctaWhatsApp": "Chat on WhatsApp"
+    "ctaWhatsApp": "Chat on WhatsApp",
+    "categoryTravelTips": "Travel Tips",
+    "categoriesLabel": "Browse by category"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",

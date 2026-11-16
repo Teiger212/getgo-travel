@@ -76,7 +76,9 @@
     "howItWorksStep3Description": "Lên đường an tâm, mọi chi tiết đã có chúng tôi lo.",
     "createMyTrip": "Lên Kế Hoạch Chuyến Đi",
     "ctaPlanTrip": "Lên kế hoạch chuyến đi",
-    "ctaWhatsApp": "Chat qua WhatsApp"
+    "ctaWhatsApp": "Chat qua WhatsApp",
+    "categoryTravelTips": "Cẩm nang",
+    "categoriesLabel": "Duyệt theo danh mục"
   },
   "hero": {
     "tagline": "Khám phá Việt Nam theo cách của bạn",

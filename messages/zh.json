@@ -76,7 +76,9 @@
     "howItWorksStep3Description": "细节交给我们，你只管安心出发。",
     "createMyTrip": "规划我的行程",
     "ctaPlanTrip": "规划我的行程",
-    "ctaWhatsApp": "通过 WhatsApp 联系"
+    "ctaWhatsApp": "通过 WhatsApp 联系",
+    "categoryTravelTips": "旅行贴士",
+    "categoriesLabel": "按类别浏览"
   },
   "hero": {
     "tagline": "以你的方式发现越南",

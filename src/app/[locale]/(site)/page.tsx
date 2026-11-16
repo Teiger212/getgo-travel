@@ -79,10 +79,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <Suspense
         fallback={
-          <section className="relative flex h-[calc(62svh/var(--page-zoom))] min-h-[420px] max-h-[640px] items-center bg-muted">
-            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-              <Skeleton className="h-12 w-80 max-w-full" />
-              <Skeleton className="mt-4 h-6 w-96 max-w-full" />
+          <section className="relative lg:flex lg:h-[calc(62svh/var(--page-zoom))] lg:min-h-[420px] lg:max-h-[640px] lg:items-center lg:bg-muted">
+            <div className="mx-auto w-full max-w-7xl px-4 pt-5 pb-8 sm:px-6 sm:pt-8 lg:px-8 lg:py-0">
+              <Skeleton className="h-8 w-72 max-w-full lg:h-12 lg:w-80" />
+              <Skeleton className="mt-4 hidden h-6 w-96 max-w-full lg:block" />
+              {/* Phone top: search field and the four category tiles. */}
+              <div className="mt-4 space-y-4 lg:hidden">
+                <Skeleton className="h-12 w-full rounded-full" />
+                <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                  {["a", "b", "c", "d"].map((key) => (
+                    <Skeleton key={key} className="h-[76px] rounded-xl" />
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
         }
