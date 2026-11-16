@@ -25,3 +25,11 @@ export function activeTab(pathname: string): MobileTab | null {
   if (pathname.replace(/\/$/, "") === "/explore") return "explore"
   return null
 }
+
+/**
+ * Whether the header carries the phone search field under its nav row. The
+ * home page places the field in the page itself, under the H1.
+ */
+export function showsHeaderSearch(pathname: string): boolean {
+  return activeTab(pathname) !== "home"
+}

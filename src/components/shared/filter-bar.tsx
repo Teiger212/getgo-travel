@@ -105,7 +105,7 @@ export function FilterBar({
         </div>
       )}
 
-      <div className="sticky top-16 z-10 -mx-4 bg-background/95 px-4 py-3 backdrop-blur-sm lg:hidden">
+      <div className="sticky top-30 z-10 -mx-4 bg-background/95 px-4 py-3 backdrop-blur-sm lg:hidden">
         <div className="flex gap-2">
           <Sheet>
             <SheetTrigger asChild>

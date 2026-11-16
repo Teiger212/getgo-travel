@@ -1188,7 +1188,8 @@
     "sortLabel": "결과 정렬",
     "sort_relevance": "관련도순",
     "sort_priceAsc": "가격: 낮은 순",
-    "sort_priceDesc": "가격: 높은 순"
+    "sort_priceDesc": "가격: 높은 순",
+    "fieldPlaceholder": "투어, 크루즈, 여행지 검색…"
   },
   "tabBar": {
     "label": "주요 메뉴",

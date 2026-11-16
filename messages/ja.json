@@ -1188,7 +1188,8 @@
     "sortLabel": "並べ替え",
     "sort_relevance": "おすすめ順",
     "sort_priceAsc": "価格：安い順",
-    "sort_priceDesc": "価格：高い順"
+    "sort_priceDesc": "価格：高い順",
+    "fieldPlaceholder": "ツアー、クルーズ、旅先を検索…"
   },
   "tabBar": {
     "label": "メインナビゲーション",

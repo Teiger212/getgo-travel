@@ -1194,7 +1194,8 @@
     "sortLabel": "Sắp xếp kết quả",
     "sort_relevance": "Phù hợp nhất",
     "sort_priceAsc": "Giá: thấp đến cao",
-    "sort_priceDesc": "Giá: cao đến thấp"
+    "sort_priceDesc": "Giá: cao đến thấp",
+    "fieldPlaceholder": "Tìm tour, du thuyền, điểm đến…"
   },
   "tabBar": {
     "label": "Điều hướng chính",

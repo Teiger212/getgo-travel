@@ -1188,7 +1188,8 @@
     "sortLabel": "结果排序",
     "sort_relevance": "最佳匹配",
     "sort_priceAsc": "价格：从低到高",
-    "sort_priceDesc": "价格：从高到低"
+    "sort_priceDesc": "价格：从高到低",
+    "fieldPlaceholder": "搜索线路、邮轮、目的地…"
   },
   "tabBar": {
     "label": "主导航",

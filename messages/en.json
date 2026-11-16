@@ -1194,7 +1194,8 @@
     "sortLabel": "Sort results",
     "sort_relevance": "Best match",
     "sort_priceAsc": "Price: low to high",
-    "sort_priceDesc": "Price: high to low"
+    "sort_priceDesc": "Price: high to low",
+    "fieldPlaceholder": "Search tours, cruises, destinations…"
   },
   "tabBar": {
     "label": "Main",

@@ -117,7 +117,7 @@ export function DetailView({
       <h3 className="mb-6 text-2xl font-semibold text-foreground">{t(sectionLabelKey[section])}</h3>
 
       <div className="flex flex-col gap-8 md:flex-row md:gap-10 lg:gap-12">
-        <div className="relative flex-shrink-0 md:sticky md:top-20 md:w-[280px] md:self-start lg:w-[380px]">
+        <div className="relative flex-shrink-0 md:sticky md:top-34 md:w-[280px] lg:top-20 md:self-start lg:w-[380px]">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox={sectionViewBox[section]}

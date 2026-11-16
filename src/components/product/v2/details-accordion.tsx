@@ -434,7 +434,7 @@ export function DetailsAccordion({
               itemRefs.current[index] = el
             }}
             className={cn(
-              "scroll-mt-[126px] border-t border-dashed pt-4",
+              "scroll-mt-[182px] border-t border-dashed pt-4 lg:scroll-mt-[126px]",
               index === 0 ? "border-t-0 pt-0" : "mt-4",
             )}
           >

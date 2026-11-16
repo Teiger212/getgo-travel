@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
 import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
+import { SearchField } from "@/components/search/search-field"
 import { SearchTrigger } from "@/components/search/search-trigger"
 import { ShortlistBadge } from "@/components/shortlist/shortlist-badge"
 import { Button } from "@/components/ui/button"
@@ -19,6 +20,7 @@ import { navLinks } from "@/data/navigation"
 import { useHomeLink } from "@/hooks/use-home-link"
 import { Link, usePathname } from "@/i18n/navigation"
 import { BRAND_NAME } from "@/lib/constants"
+import { showsHeaderSearch } from "@/lib/mobile-shell"
 import { cn } from "@/lib/utils"
 
 /** Breakpoint above which the burger is hidden and the drawer unreachable (Tailwind `xl`). */
@@ -92,7 +94,7 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
           href="/"
           onClick={onHomeClick}
           aria-label={`${brandName} — home`}
-          className="flex shrink-0 items-center transition-opacity duration-200 ease-out hover:opacity-80"
+          className="flex h-11 shrink-0 items-center transition-opacity duration-200 ease-out hover:opacity-80"
         >
           <Image
             src="/images/logo-full.png"
@@ -132,9 +134,10 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
         </NavigationMenu>
 
         <div className="flex items-center gap-2">
-          <SearchTrigger />
-          <ShortlistBadge />
-          <LanguageSwitcher />
+          {/* Below lg the search field and the tab bar's Saved tab take over. */}
+          <SearchTrigger className="hidden lg:inline-flex" />
+          <ShortlistBadge className="hidden lg:inline-flex" />
+          <LanguageSwitcher className="h-11 min-w-11 justify-center lg:h-9 lg:min-w-0" />
 
           <ContactCtaButton
             href="/contact"
@@ -161,6 +164,12 @@ export function Header({ topBar }: { topBar?: React.ReactNode }) {
           <MobileNav open={mobileNavOpen} onOpenChange={handleMobileNavChange} />
         )}
       </div>
+
+      {showsHeaderSearch(pathname) && (
+        <div className="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:hidden">
+          <SearchField />
+        </div>
+      )}
     </header>
   )
 }
