@@ -1195,5 +1195,15 @@
     "sort_relevance": "Best match",
     "sort_priceAsc": "Price: low to high",
     "sort_priceDesc": "Price: high to low"
+  },
+  "tabBar": {
+    "label": "Main",
+    "saved": "Saved",
+    "contactTitle": "Talk to our team",
+    "contactDescription": "Message, email or call — whichever suits you.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "call": "Call",
+    "close": "Close"
   }
 }

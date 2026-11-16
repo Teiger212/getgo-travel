@@ -1189,5 +1189,15 @@
     "sort_relevance": "관련도순",
     "sort_priceAsc": "가격: 낮은 순",
     "sort_priceDesc": "가격: 높은 순"
+  },
+  "tabBar": {
+    "label": "주요 메뉴",
+    "saved": "저장됨",
+    "contactTitle": "저희 팀에 문의하기",
+    "contactDescription": "메시지, 이메일, 전화 중 편한 방법을 선택하세요.",
+    "whatsapp": "WhatsApp",
+    "email": "이메일",
+    "call": "전화",
+    "close": "닫기"
   }
 }

@@ -99,7 +99,7 @@ Claude auto-routes to these based on their descriptions; invoke explicitly when 
 
 ### Brand and contact values
 
-Brand name and default email are constants in `src/lib/constants.ts` (`BRAND_NAME`, `BRAND_EMAIL`) — import them, don't retype the strings. Contact phone and email come from Sanity site settings (`contactPhone` / `contactEmail`), falling back to those defaults; see `src/components/layout/top-bar.tsx`.
+Brand name and default email are constants in `src/lib/constants.ts` (`BRAND_NAME`, `BRAND_EMAIL`) — import them, don't retype the strings. Contact phone and email come from Sanity site settings (`contactPhone` / `contactEmail`), falling back to those defaults via `resolveSiteContact()` in `src/lib/site-contact.ts` (top contact strip and phone tab bar).
 
 ### Staff routes + Auth.js
 

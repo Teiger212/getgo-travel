@@ -1195,5 +1195,15 @@
     "sort_relevance": "Phù hợp nhất",
     "sort_priceAsc": "Giá: thấp đến cao",
     "sort_priceDesc": "Giá: cao đến thấp"
+  },
+  "tabBar": {
+    "label": "Điều hướng chính",
+    "saved": "Đã lưu",
+    "contactTitle": "Trò chuyện với đội ngũ",
+    "contactDescription": "Nhắn tin, gửi email hoặc gọi điện — tùy bạn chọn.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "call": "Gọi điện",
+    "close": "Đóng"
   }
 }

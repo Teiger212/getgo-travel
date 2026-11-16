@@ -1189,5 +1189,15 @@
     "sort_relevance": "おすすめ順",
     "sort_priceAsc": "価格：安い順",
     "sort_priceDesc": "価格：高い順"
+  },
+  "tabBar": {
+    "label": "メインナビゲーション",
+    "saved": "保存済み",
+    "contactTitle": "チームに相談する",
+    "contactDescription": "メッセージ、メール、お電話、ご都合のよい方法でどうぞ。",
+    "whatsapp": "WhatsApp",
+    "email": "メール",
+    "call": "電話",
+    "close": "閉じる"
   }
 }
