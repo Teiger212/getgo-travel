@@ -94,7 +94,8 @@ export function ExperienceCarousel({
         </div>
       </div>
 
-      <div className="mt-5 flex justify-end gap-2">
+      {/* Phones swipe; the arrows are for pointers (lg and up). */}
+      <div className="mt-5 hidden justify-end gap-2 lg:flex">
         <Button
           type="button"
           variant="outline"

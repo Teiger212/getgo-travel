@@ -78,7 +78,10 @@
     "ctaPlanTrip": "Plan Your Trip",
     "ctaWhatsApp": "Chat on WhatsApp",
     "categoryTravelTips": "Travel Tips",
-    "categoriesLabel": "Browse by category"
+    "categoriesLabel": "Browse by category",
+    "railHanoiTitle": "Popular Tours from Hanoi",
+    "railHaLongLanHaTitle": "Ha Long & Lan Ha Cruises",
+    "railMultiDayTitle": "Featured Multi-day Tours"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",

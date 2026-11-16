@@ -78,7 +78,10 @@
     "ctaPlanTrip": "旅行を計画する",
     "ctaWhatsApp": "WhatsAppで相談",
     "categoryTravelTips": "旅のヒント",
-    "categoriesLabel": "カテゴリーから探す"
+    "categoriesLabel": "カテゴリーから探す",
+    "railHanoiTitle": "ハノイ発の人気ツアー",
+    "railHaLongLanHaTitle": "ハロン湾・ランハ湾クルーズ",
+    "railMultiDayTitle": "おすすめの複数日ツアー"
   },
   "hero": {
     "tagline": "あなたらしいベトナムを見つけよう",

@@ -78,7 +78,10 @@
     "ctaPlanTrip": "여행 계획하기",
     "ctaWhatsApp": "WhatsApp으로 문의",
     "categoryTravelTips": "여행 팁",
-    "categoriesLabel": "카테고리별 보기"
+    "categoriesLabel": "카테고리별 보기",
+    "railHanoiTitle": "하노이 출발 인기 투어",
+    "railHaLongLanHaTitle": "하롱베이 & 란하베이 크루즈",
+    "railMultiDayTitle": "추천 다일 투어"
   },
   "hero": {
     "tagline": "당신만의 방식으로 베트남을 발견하세요",

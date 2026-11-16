@@ -99,68 +99,84 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <HeroSection />
       </Suspense>
 
-      <div className="relative z-10 space-y-12 bg-background">
-        <Suspense fallback={<Skeleton className="h-28 w-full" />}>
-          <TrustStripeBand locale={locale} />
-        </Suspense>
+      {/* Phones (below lg) reorder the bands with flex `order`: rails, reviews,
+          about and support, then the rest in their desktop order. Each band
+          renders once; at lg the column is a plain block in source order. A
+          wrapper whose band renders nothing hides itself (`empty:hidden`). */}
+      <div className="relative z-10 flex flex-col gap-12 bg-background lg:block lg:space-y-12">
+        <div className="order-3 empty:hidden">
+          <Suspense fallback={<Skeleton className="h-28 w-full" />}>
+            <TrustStripeBand locale={locale} />
+          </Suspense>
+        </div>
 
-        <Suspense
-          fallback={
-            <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <Skeleton className="mx-auto h-9 w-96 max-w-full" />
-              <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {["a", "b", "c", "d"].map((key) => (
-                  <Skeleton key={key} className="h-80 w-full" />
-                ))}
-              </div>
-            </section>
-          }
-        >
-          <FavoriteExperiencesSection locale={locale} />
-        </Suspense>
+        <div className="order-1 empty:hidden">
+          <Suspense
+            fallback={
+              <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <Skeleton className="mx-auto h-9 w-96 max-w-full" />
+                <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  {["a", "b", "c", "d"].map((key) => (
+                    <Skeleton key={key} className="h-80 w-full" />
+                  ))}
+                </div>
+              </section>
+            }
+          >
+            <FavoriteExperiencesSection locale={locale} />
+          </Suspense>
+        </div>
 
-        <div className="defer-render">
+        <div className="defer-render order-5">
           <DestinationsSection />
         </div>
 
-        <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-7xl" />}>
-          <div className="defer-render">
-            <RecommendedByLocalsBand locale={locale} />
-          </div>
-        </Suspense>
+        <div className="order-6 empty:hidden">
+          <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-7xl" />}>
+            <div className="defer-render">
+              <RecommendedByLocalsBand locale={locale} />
+            </div>
+          </Suspense>
+        </div>
 
-        <div className="defer-render">
+        <div className="defer-render order-7">
           <HowItWorksSection />
         </div>
 
-        <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-7xl" />}>
-          <div className="defer-render">
-            <TestimonialsBand />
-          </div>
-        </Suspense>
+        <div className="order-2 empty:hidden">
+          <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-7xl" />}>
+            <div className="defer-render">
+              <TestimonialsBand />
+            </div>
+          </Suspense>
+        </div>
 
-        <Suspense
-          fallback={
-            <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <Skeleton className="mx-auto h-9 w-96 max-w-full" />
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((key) => (
-                  <Skeleton key={key} className="h-64 w-full" />
-                ))}
-              </div>
-            </section>
-          }
-        >
-          <div className="defer-render">
-            <TravelGuidesSection locale={locale} />
-          </div>
-        </Suspense>
+        <div className="order-8 empty:hidden">
+          <Suspense
+            fallback={
+              <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <Skeleton className="mx-auto h-9 w-96 max-w-full" />
+                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((key) => (
+                    <Skeleton key={key} className="h-64 w-full" />
+                  ))}
+                </div>
+              </section>
+            }
+          >
+            <div className="defer-render">
+              <TravelGuidesSection locale={locale} />
+            </div>
+          </Suspense>
+        </div>
 
-        <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-          <div className="defer-render">
-            <HomeCtaBand locale={locale} />
-          </div>
-        </Suspense>
+        <div className="order-4 empty:hidden">
+          <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+            <div className="defer-render">
+              <HomeCtaBand locale={locale} />
+            </div>
+          </Suspense>
+        </div>
       </div>
     </main>
   )
