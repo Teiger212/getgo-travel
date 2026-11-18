@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { activeTab, hidesTabBar, showsHeaderSearch } from "../mobile-shell"
+import { activeTab, hidesTabBar, showsHeaderIcons } from "../mobile-shell"
 
 describe("hidesTabBar", () => {
   it("hides the bar on cruise and tour detail pages, where the price bar sits", () => {
@@ -41,10 +41,17 @@ describe("activeTab", () => {
   })
 })
 
-describe("showsHeaderSearch", () => {
-  it("puts the search field in the header everywhere but the home page", () => {
-    expect(showsHeaderSearch("/")).toBe(false)
-    expect(showsHeaderSearch("/tours")).toBe(true)
-    expect(showsHeaderSearch("/contact")).toBe(true)
+describe("showsHeaderIcons", () => {
+  it("keeps the search and saved icons in the header where there is no tab bar", () => {
+    expect(showsHeaderIcons("/cruises/ha-long-day-cruise")).toBe(true)
+    expect(showsHeaderIcons("/tours/ninh-binh-day-tour")).toBe(true)
+    expect(showsHeaderIcons("/contact")).toBe(true)
+  })
+
+  it("leaves them to the search field and the Saved tab everywhere else", () => {
+    expect(showsHeaderIcons("/")).toBe(false)
+    expect(showsHeaderIcons("/tours")).toBe(false)
+    expect(showsHeaderIcons("/cruises/area/ha-long-bay")).toBe(false)
+    expect(showsHeaderIcons("/explore")).toBe(false)
   })
 })

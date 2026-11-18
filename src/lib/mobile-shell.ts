@@ -19,17 +19,18 @@ export function hidesTabBar(pathname: string): boolean {
   return DETAIL_PAGE.test(pathname) || pathname.replace(/\/$/, "") === "/contact"
 }
 
+/**
+ * Pages without the tab bar have no Saved tab, so their header keeps the search
+ * and saved icons (as in the detail-page mockup) in place of the full-width
+ * search field every other page carries.
+ */
+export function showsHeaderIcons(pathname: string): boolean {
+  return hidesTabBar(pathname)
+}
+
 /** The tab to highlight, or null on pages no tab stands for. */
 export function activeTab(pathname: string): MobileTab | null {
   if (pathname === "/" || pathname === "") return "home"
   if (pathname.replace(/\/$/, "") === "/explore") return "explore"
   return null
-}
-
-/**
- * Whether the header carries the phone search field under its nav row. The
- * home page places the field in the page itself, under the H1.
- */
-export function showsHeaderSearch(pathname: string): boolean {
-  return activeTab(pathname) !== "home"
 }

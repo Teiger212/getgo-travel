@@ -2,7 +2,6 @@ import { Suspense } from "react"
 import { MotionProvider } from "@/components/animations/motion-provider"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
-import { HeaderOffset } from "@/components/layout/header-offset"
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar"
 import { TopBar } from "@/components/layout/top-bar"
 import { SearchProvider } from "@/components/search/search-provider"
@@ -18,7 +17,8 @@ export default function SiteLayout({
       {/* One search palette for the header icon, the phone search fields and ⌘K. */}
       <SearchProvider>
         <Header topBar={<TopBar />} />
-        <HeaderOffset>{children}</HeaderOffset>
+        {/* The offset for the fixed header is a spacer rendered by `Header` itself. */}
+        {children}
         <Footer />
         <MobileTabBar />
       </SearchProvider>

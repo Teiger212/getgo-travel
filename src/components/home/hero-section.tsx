@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server"
 import { HeroVideoBackground } from "@/components/home/hero-video-background"
 import { HomeCategories } from "@/components/home/home-categories"
-import { SearchField } from "@/components/search/search-field"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 
@@ -9,9 +8,9 @@ import { Link } from "@/i18n/navigation"
  * Home page top. One section, one H1, two layouts:
  *
  * Phones (below `lg`): no hero. The H1 is plain text on the page ground,
- * followed by the search field and the four category tiles. The video, scrim,
- * sub-copy and buttons are not shown, and the video never loads (see
- * `shouldSkipVideo`).
+ * followed by the four category tiles; the search field is in the header above
+ * it, as on every page. The video, scrim, sub-copy and buttons are not shown,
+ * and the video never loads (see `shouldSkipVideo`).
  *
  * `lg` and up: the full-bleed hero. A looping muted video fills the section
  * edge to edge over its first frame and the flat Midnight Karst ground, which
@@ -53,8 +52,7 @@ export async function HeroSection() {
             {t("tagline")}
           </h1>
 
-          <div className="mt-4 space-y-4 lg:hidden">
-            <SearchField className="h-12" />
+          <div className="mt-4 lg:hidden">
             <HomeCategories />
           </div>
 

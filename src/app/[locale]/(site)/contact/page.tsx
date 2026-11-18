@@ -201,7 +201,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               form reads as the object the page exists for. */}
           <div
             id="contact-form-card"
-            className="scroll-mt-38 overflow-hidden lg:scroll-mt-24 rounded-[18px] border border-border/60 bg-card shadow-[0_24px_60px_-24px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.06)]"
+            className="scroll-mt-24 overflow-hidden rounded-[18px] border border-border/60 bg-card shadow-[0_24px_60px_-24px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.06)]"
           >
             <Suspense fallback={<FormSkeleton />}>
               <TripEnquiryForm />

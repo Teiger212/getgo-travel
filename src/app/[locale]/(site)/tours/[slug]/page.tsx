@@ -277,7 +277,7 @@ export default async function TourDetailPage({
                 separated by whitespace and h2, not by nested cards. */}
               <div className="rounded-2xl border bg-card shadow-sm">
                 <div className="p-6 sm:p-7">
-                  <section id="overview" className="scroll-mt-[182px] lg:scroll-mt-[126px]">
+                  <section id="overview" className="scroll-mt-[126px]">
                     <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                       <BadgeCheck
                         className="size-[18px] shrink-0 fill-primary text-white"
@@ -434,7 +434,7 @@ export default async function TourDetailPage({
                   </section>
 
                   {hasItinerary ? (
-                    <section id="details" className="mt-7 scroll-mt-[182px] lg:scroll-mt-[126px]">
+                    <section id="details" className="mt-7 scroll-mt-[126px]">
                       <DayByDay
                         days={itineraryDays}
                         labels={{
@@ -458,7 +458,7 @@ export default async function TourDetailPage({
                   ) : null}
 
                   {hasInclusions ? (
-                    <section id="included" className="mt-7 scroll-mt-[182px] lg:scroll-mt-[126px]">
+                    <section id="included" className="mt-7 scroll-mt-[126px]">
                       <FadeIn direction="up">
                         <InclusionsExclusions
                           includes={tour.includes ?? undefined}
@@ -475,7 +475,7 @@ export default async function TourDetailPage({
                   ) : null}
 
                   {hasReviews ? (
-                    <section id="reviews" className="mt-7 scroll-mt-[182px] lg:scroll-mt-[126px]">
+                    <section id="reviews" className="mt-7 scroll-mt-[126px]">
                       <ReviewCarousel
                         reviews={reviews}
                         rating={tour.rating}

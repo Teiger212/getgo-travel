@@ -10,17 +10,11 @@ export type ProductSectionTab = {
 }
 
 /**
- * Offset the sticky header plus the tab bar itself, so a section's heading
- * lands just under the bar instead of behind it. The header is the 64px nav
- * row at `lg` and up; below `lg` it also carries the 56px search row.
+ * Offset the sticky header (h-16) plus the tab bar itself, so a section's
+ * heading lands just under the bar instead of behind it.
  */
 const HEADER_OFFSET = 64
-const PHONE_HEADER_OFFSET = 120
 const TAB_BAR_HEIGHT = 52
-
-function headerOffset(): number {
-  return window.matchMedia("(min-width: 1024px)").matches ? HEADER_OFFSET : PHONE_HEADER_OFFSET
-}
 
 interface ProductSectionTabsProps {
   tabs: ProductSectionTab[]
@@ -53,7 +47,7 @@ export function ProductSectionTabs({
     const onScroll = () => {
       if (Date.now() < lockedUntil.current) return
 
-      const line = headerOffset() + TAB_BAR_HEIGHT + 8
+      const line = HEADER_OFFSET + TAB_BAR_HEIGHT + 8
       let current = sectionIds[0]
 
       for (const id of sectionIds) {
@@ -91,7 +85,7 @@ export function ProductSectionTabs({
     const el = document.getElementById(id)
     if (!el) return
 
-    const top = el.getBoundingClientRect().top + window.scrollY - headerOffset() - TAB_BAR_HEIGHT
+    const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET - TAB_BAR_HEIGHT
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     lockedUntil.current = Date.now() + (reduced ? 0 : 700)
@@ -107,7 +101,7 @@ export function ProductSectionTabs({
   return (
     <div
       className={cn(
-        "sticky top-30 z-30 rounded-md bg-card text-card-foreground shadow-sm lg:top-16",
+        "sticky top-16 z-30 rounded-md bg-card text-card-foreground shadow-sm",
         className,
       )}
     >
