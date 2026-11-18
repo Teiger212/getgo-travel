@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { cn } from "@/lib/utils"
 
 export interface SortOptionConfig {
   value: string
@@ -63,11 +64,27 @@ export function FilterBar({
   floatingToolbar,
   sortPrefix,
 }: FilterBarProps) {
-  const sortSelect = (
+  /**
+   * `compact` is the phone row: no "Sort by:" prefix (the arrows icon carries
+   * it) and a value that truncates, so the control shrinks to the space left
+   * beside the Filters button instead of widening the page. In Vietnamese the
+   * full label is ~300px — wider than the row on a 393px phone — and a page
+   * wider than the screen stretches the fixed header and pushes the tab bar
+   * off the bottom.
+   */
+  const renderSort = (compact = false) => (
     <Select value={sort} onValueChange={onSortChange}>
-      <SelectTrigger className="min-h-11 w-full">
+      <SelectTrigger
+        aria-label={compact ? sortPrefix : undefined}
+        className={cn(
+          "min-h-11 w-full",
+          // Radix drops `className` on the value, so it is styled from here.
+          compact &&
+            "min-w-0 *:data-[slot=select-value]:!block *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:truncate *:data-[slot=select-value]:text-left",
+        )}
+      >
         <ArrowUpDown className="mr-2 size-4 shrink-0" />
-        {sortPrefix && <span className="shrink-0">{sortPrefix}:</span>}
+        {sortPrefix && !compact && <span className="shrink-0">{sortPrefix}:</span>}
         <SelectValue />
       </SelectTrigger>
       <SelectContent position="popper" className="min-w-56">
@@ -85,7 +102,7 @@ export function FilterBar({
       {variant === "toolbar" ? (
         <FilterToolbar
           sections={sections}
-          sortControl={sortSelect}
+          sortControl={renderSort()}
           resultsText={resultsText}
           clearAllLabel={clearAllLabel}
           onClearAll={onClearAll}
@@ -95,7 +112,7 @@ export function FilterBar({
       ) : (
         <div className="hidden lg:block">
           <p className="mb-3 text-sm text-muted-foreground">{resultsText}</p>
-          <div className="mb-4">{sortSelect}</div>
+          <div className="mb-4">{renderSort()}</div>
           <FilterSidebar
             sections={sections}
             clearAllLabel={clearAllLabel}
@@ -109,7 +126,7 @@ export function FilterBar({
         <div className="flex gap-2">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" className="h-11 flex-1">
+              <Button variant="outline" className="h-11 shrink-0 px-4">
                 <SlidersHorizontal className="mr-2 size-4" />
                 {filtersLabel}
                 {activeCount > 0 && (
@@ -155,7 +172,7 @@ export function FilterBar({
             </SheetContent>
           </Sheet>
 
-          <div className="flex-1">{sortSelect}</div>
+          <div className="min-w-0 flex-1">{renderSort(true)}</div>
         </div>
       </div>
       <p className="my-3 text-sm text-muted-foreground lg:hidden">{resultsText}</p>

@@ -271,7 +271,7 @@ export default async function TourDetailPage({
         />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 pt-6 lg:grid-cols-[1fr_356px]">
+          <div className="grid grid-cols-1 gap-6 pt-6 lg:grid-cols-[1fr_356px]">
             <div className="min-w-0">
               {/* One card holds every editorial section — sections inside are
                 separated by whitespace and h2, not by nested cards. */}
