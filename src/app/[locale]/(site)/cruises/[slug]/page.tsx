@@ -15,6 +15,7 @@ import {
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
+import { cleanHighlights, HighlightsList } from "@/components/product/v2/highlights-list"
 import { type PlaceChip, PlaceChips } from "@/components/product/v2/place-chips"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
 import { TripMap } from "@/components/product/v2/trip-map"
@@ -160,6 +161,8 @@ export default async function CruiseDetailPage({
   const galleryImages = buildGalleryImages(cruise)
 
   const itinerary = cruise.itinerary ?? []
+  // Every highlight is listed in the Overview; the itinerary quotes the lead one.
+  const highlights = cleanHighlights(cruise.highlights)
   const cabinTypes = cruise.cabinTypes ?? []
   const hasItinerary = itinerary.length > 0
   const hasCabins = cabinTypes.length > 0
@@ -371,21 +374,30 @@ export default async function CruiseDetailPage({
                       </div>
                     )}
 
-                    <div className="mt-5 flex items-center justify-between gap-4">
-                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-                        {cruise.bestFor?.map((tag) => (
-                          <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
-                        ))}
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1">
+                    {/* Phones: the chips get the full row and wrap, with Save and
+                        Share as two equal buttons under them. Beside each other the
+                        chips were left ~120px and stacked one per line. */}
+                    <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      {cruise.bestFor?.length ? (
+                        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-1">
+                          {cruise.bestFor.map((tag) => (
+                            <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
+                          ))}
+                        </div>
+                      ) : null}
+                      <div className="flex items-center gap-2 sm:ml-auto sm:shrink-0 sm:gap-1">
                         <DetailSaveCta
                           id={cruise._id}
                           slug={cruise.slug}
                           productType="cruise"
                           name={cruise.name}
-                          className="border-transparent px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:px-2.5 md:py-2 md:text-sm"
+                          className="px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground max-sm:min-h-11 max-sm:flex-1 max-sm:justify-center max-sm:border-border max-sm:aria-pressed:border-primary sm:border-transparent aria-pressed:text-white aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-white md:px-2.5 md:py-2 md:text-sm"
                         />
-                        <ShareButton title={cruise.name} text={cruise.description ?? undefined} />
+                        <ShareButton
+                          title={cruise.name}
+                          text={cruise.description ?? undefined}
+                          className="max-sm:min-h-11 max-sm:flex-1 max-sm:justify-center max-sm:border max-sm:border-border"
+                        />
                       </div>
                     </div>
 
@@ -439,6 +451,8 @@ export default async function CruiseDetailPage({
                         {cruise.description}
                       </p>
                     )}
+
+                    <HighlightsList heading={tv("highlightsHeading")} highlights={highlights} />
                   </section>
 
                   {hasDetails ? (
@@ -461,7 +475,7 @@ export default async function CruiseDetailPage({
                                       label: area?.sanityValue ?? t("haLongBay"),
                                     },
                                   ],
-                                  highlight: cruise.highlights?.[0] ?? null,
+                                  highlight: highlights[0] ?? null,
                                   days: itinerary,
                                   thumbs: itineraryThumbs,
                                 }
