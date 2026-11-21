@@ -1158,6 +1158,7 @@
     "placeholder": "Search cruises, tours, guides…",
     "openLabel": "Open search",
     "clear": "Clear search",
+    "close": "Close search",
     "submit": "Search",
     "from": "From",
     "filterAll": "All results",

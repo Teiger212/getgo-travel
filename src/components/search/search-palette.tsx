@@ -1,7 +1,7 @@
 "use client"
 
 import { Command } from "cmdk"
-import { ArrowRight, Clock, Loader2, Search as SearchIcon, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, Clock, Loader2, Search as SearchIcon, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react"
 import { GROUP_LABEL_KEY } from "@/components/search/group-labels"
@@ -99,8 +99,19 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
           // widest result title and overflow the dialog on a narrow screen.
           className="flex h-full w-full min-w-0 flex-col"
         >
-          <div className="flex flex-none items-center gap-3 border-b px-4 py-3 sm:px-5">
-            <SearchIcon className="size-5 shrink-0 text-primary" aria-hidden />
+          <div className="flex flex-none items-center gap-3 border-b px-4 py-3 max-sm:gap-1 max-sm:pl-2 sm:px-5">
+            {/* Phones: the palette fills the screen, so there is no backdrop to
+                tap and no Esc key — the back arrow is the only way out. */}
+            <button
+              type="button"
+              onClick={() => onOpenChange(false)}
+              aria-label={t("close")}
+              data-testid="search-close"
+              className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors [-webkit-tap-highlight-color:transparent] active:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:hidden"
+            >
+              <ArrowLeft className="size-5" aria-hidden />
+            </button>
+            <SearchIcon className="size-5 shrink-0 text-primary max-sm:hidden" aria-hidden />
             <Command.Input
               value={query}
               onValueChange={setQuery}
@@ -296,7 +307,15 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
             )}
           </Command.List>
 
-          <div className="flex flex-none items-center justify-between gap-3 border-t bg-secondary/60 px-4 py-2.5 text-[11px] text-muted-foreground sm:px-5">
+          {/* Keyboard hints are for keyboards: the ⌘K tip shows at `lg` and up
+              only, and on the phone sheet the footer appears only once there
+              is a query, for its "see all results" link. */}
+          <div
+            className={cn(
+              "flex flex-none items-center justify-between gap-3 border-t bg-secondary/60 px-4 py-2.5 text-[11px] text-muted-foreground sm:px-5",
+              !hasQuery && "max-sm:hidden",
+            )}
+          >
             <ul className="hidden items-center gap-4 sm:flex">
               <li className="flex items-center gap-1.5">
                 <kbd className={KBD_CLASS}>↑</kbd>
@@ -321,7 +340,7 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
                 {t("seeAllResults", { query: query.trim() })}
               </button>
             ) : (
-              <span className="ml-auto">{t("hintTip")}</span>
+              <span className="ml-auto max-lg:hidden">{t("hintTip")}</span>
             )}
           </div>
         </Command>

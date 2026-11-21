@@ -1159,6 +1159,7 @@
     "placeholder": "크루즈, 투어, 가이드 검색…",
     "openLabel": "검색 열기",
     "clear": "검색어 지우기",
+    "close": "검색 닫기",
     "submit": "검색",
     "from": "최저",
     "filterAll": "전체 결과",
