@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronDown, Globe } from "lucide-react"
+import { Globe } from "lucide-react"
 import { useLocale } from "next-intl"
 import { useState } from "react"
 import { flagIcons } from "@/components/layout/flag-icons"
@@ -37,16 +37,11 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             className,
           )}
         >
-          {/* Phones (below lg): the locale code and a chevron, as in the mobile mockup. */}
-          <span className="text-[15px] uppercase lg:hidden">{locale}</span>
-          <ChevronDown
-            className="size-4 text-secondary-foreground lg:hidden"
-            strokeWidth={2}
-            aria-hidden="true"
-          />
-          <Globe className="size-4 max-lg:hidden" />
+          {/* Globe and flag at every width: phones look the same as desktop
+              (owner decision; the mobile mockup's "EN ⌄" is not used). */}
+          <Globe className="size-4" />
           {FlagComponent && (
-            <FlagComponent className="hidden h-4 w-6 shrink-0 overflow-hidden rounded-sm lg:inline-block" />
+            <FlagComponent className="h-4 w-6 shrink-0 overflow-hidden rounded-sm" />
           )}
         </button>
       </PopoverTrigger>
