@@ -8,8 +8,7 @@ import { Link } from "@/i18n/navigation"
 /**
  * Bento grid, two rows of three on desktop. Each row runs wide-narrow-narrow
  * with the wide card alternating sides (2-1-1, then 1-2-1), so the block reads
- * as an edited spread instead of a uniform tile grid. Same region data and
- * images as the explore-page carousel (src/components/explore/region-carousel.tsx).
+ * as an edited spread instead of a uniform tile grid.
  */
 /** Column spans on a 4-column grid, cycling every 6 cards. */
 const DESKTOP_SPANS = [

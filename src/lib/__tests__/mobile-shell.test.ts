@@ -21,7 +21,6 @@ describe("hidesTabBar", () => {
       "/cruises/area/ha-long-bay",
       "/cruises/area/ha-long-bay/2-days",
       "/guides",
-      "/explore",
       "/contact/confirm",
     ]) {
       expect(hidesTabBar(path), path).toBe(false)
@@ -30,9 +29,8 @@ describe("hidesTabBar", () => {
 })
 
 describe("activeTab", () => {
-  it("highlights Home on the home page and Explore on /explore", () => {
+  it("highlights Home on the home page", () => {
     expect(activeTab("/")).toBe("home")
-    expect(activeTab("/explore")).toBe("explore")
   })
 
   it("highlights nothing on pages no tab stands for", () => {
@@ -52,6 +50,5 @@ describe("showsHeaderIcons", () => {
     expect(showsHeaderIcons("/")).toBe(false)
     expect(showsHeaderIcons("/tours")).toBe(false)
     expect(showsHeaderIcons("/cruises/area/ha-long-bay")).toBe(false)
-    expect(showsHeaderIcons("/explore")).toBe(false)
   })
 })

@@ -54,7 +54,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       type: "boolean",
       group: "details",
       description:
-        "Đánh dấu sản phẩm nổi bật — sẽ lên đầu danh sách và mục featured. · Mark as an editorially featured pick — surfaces in /explore featured sections and sorts to the top of listing pages.",
+        "Đánh dấu sản phẩm nổi bật — sẽ lên đầu danh sách và mục featured. · Mark as an editorially featured pick — sorts to the top of listing pages.",
       initialValue: false,
     }),
     defineField({

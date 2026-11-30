@@ -76,7 +76,6 @@ jobs:
           check "/faq"
           check "/about"
           check "/contact"
-          check "/explore"
           check "/blog"
 
           # Legal + infra surfaces

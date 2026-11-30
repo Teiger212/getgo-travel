@@ -26,11 +26,11 @@ export async function generateMetadata({
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
   const brandName = BRAND_NAME
-  const title = t("homeTitle")
+  const title = t("homeMetaTitle", { brandName })
   const description = t("homeDescription", { brandName })
   const canonical = locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       languages: getAlternateLanguages("/"),
@@ -83,11 +83,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="mx-auto w-full max-w-7xl px-4 pt-5 pb-8 sm:px-6 sm:pt-8 lg:px-8 lg:py-0">
               <Skeleton className="h-8 w-72 max-w-full lg:h-12 lg:w-80" />
               <Skeleton className="mt-4 hidden h-6 w-96 max-w-full lg:block" />
-              {/* Phone top: search field and the four category tiles. */}
+              {/* Phone top: search field and the three category tiles. */}
               <div className="mt-4 space-y-4 lg:hidden">
                 <Skeleton className="h-12 w-full rounded-full" />
-                <div className="grid grid-cols-4 gap-2 sm:gap-3">
-                  {["a", "b", "c", "d"].map((key) => (
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                  {["a", "b", "c"].map((key) => (
                     <Skeleton key={key} className="h-[76px] rounded-xl" />
                   ))}
                 </div>

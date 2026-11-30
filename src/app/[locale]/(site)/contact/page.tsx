@@ -38,11 +38,11 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
-  const title = t("contactTitle")
+  const title = t("contactMetaTitle", { brandName: BRAND_NAME })
   const description = t("contactDescription", { brandName: BRAND_NAME })
   const canonical = buildCanonicalUrl("/contact", locale)
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       languages: getAlternateLanguages("/contact"),

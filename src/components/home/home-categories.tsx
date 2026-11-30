@@ -1,9 +1,9 @@
-import { BookOpenText, Compass, MapPinned, Ship } from "lucide-react"
+import { BookOpenText, MapPinned, Ship } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 
 /**
- * Phone home: one row of four category tiles, real product lines only. Light
+ * Phone home: one row of three category tiles, real product lines only. Light
  * tile, brand-red icon, label underneath.
  */
 export async function HomeCategories() {
@@ -13,12 +13,11 @@ export async function HomeCategories() {
     { href: "/tours", icon: MapPinned, label: tNav("tours") },
     { href: "/cruises", icon: Ship, label: tNav("cruises") },
     { href: "/guides", icon: BookOpenText, label: tHome("categoryTravelTips") },
-    { href: "/explore", icon: Compass, label: tNav("explore") },
   ] as const
 
   return (
     <nav aria-label={tHome("categoriesLabel")}>
-      <ul className="grid grid-cols-4 gap-2 sm:gap-3">
+      <ul className="grid grid-cols-3 gap-2 sm:gap-3">
         {categories.map(({ href, icon: Icon, label }) => (
           <li key={href}>
             <Link

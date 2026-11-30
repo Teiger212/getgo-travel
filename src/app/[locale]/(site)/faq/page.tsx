@@ -44,7 +44,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: "/faq",
     locale,
-    titleKey: "faqTitle",
+    titleKey: "faqMetaTitle",
     descriptionKey: "faqDescription",
   })
 }

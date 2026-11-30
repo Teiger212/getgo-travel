@@ -45,14 +45,6 @@ test.describe("Smoke Tests", () => {
     expect(title).toBeTruthy()
   })
 
-  test("explore page loads", async ({ page }) => {
-    await page.goto("/explore")
-    await expect(page.locator("main")).toBeVisible()
-    await expect(page.locator("h1")).toBeVisible()
-    const title = await page.title()
-    expect(title).toBeTruthy()
-  })
-
   test("about page loads", async ({ page }) => {
     await page.goto("/about")
     await expect(page.locator("main")).toBeVisible()

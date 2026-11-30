@@ -15,7 +15,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
   ])
   return renderOgImage({
     title: t("toursTitle"),
-    subtitle: t("toursDescription"),
+    subtitle: t("toursDescription", { brandName: BRAND_NAME }),
     brandName: BRAND_NAME,
     tagline: t("ogTagline"),
     locale,

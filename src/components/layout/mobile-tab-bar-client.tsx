@@ -1,6 +1,6 @@
 "use client"
 
-import { Compass, Heart, House, type LucideIcon, MessageCircle } from "lucide-react"
+import { Heart, House, type LucideIcon, MessageCircle } from "lucide-react"
 import dynamic from "next/dynamic"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
@@ -39,7 +39,7 @@ function TabContent({
 }
 
 /**
- * Phone-only bottom tab bar (below `lg`). Home and Explore are links; Saved
+ * Phone-only bottom tab bar (below `lg`). Home is a link; Saved
  * opens the shortlist drawer and Contact a sheet of direct channels, both
  * mounted on first tap. Hidden on pages that own the bottom of the screen
  * (see `hidesTabBar`). The spacer in normal flow reserves the bar's height
@@ -83,7 +83,7 @@ export function MobileTabBarClient({ contact }: { contact: SiteContact }) {
         data-testid="mobile-tab-bar"
         className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-safe lg:hidden"
       >
-        <ul className="mx-auto grid h-16 max-w-xl grid-cols-4">
+        <ul className="mx-auto grid h-16 max-w-xl grid-cols-3">
           <li>
             <Link
               href="/"
@@ -92,15 +92,6 @@ export function MobileTabBarClient({ contact }: { contact: SiteContact }) {
               className={cn(tabCls, tone(current === "home"))}
             >
               <TabContent icon={House} label={tNav("home")} active={current === "home"} />
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/explore"
-              aria-current={current === "explore" ? "page" : undefined}
-              className={cn(tabCls, tone(current === "explore"))}
-            >
-              <TabContent icon={Compass} label={tNav("explore")} active={current === "explore"} />
             </Link>
           </li>
           <li>

@@ -31,11 +31,11 @@ International travelers (Western, Asian) researching and booking Vietnam travel 
 ## Mobile
 "Phones" means below Tailwind `lg` (1024px) — where the sticky price bar, the contact form's sticky submit and the laptop page zoom already switch. Desktop (`lg` and up) is unaffected by everything here; the header's burger and desktop nav still switch at `xl`.
 
-- **App-style shell.** A bottom tab bar — Home, Explore, Saved, Contact — fixed to the bottom of every page, icon plus visible label, current tab in brand red. Saved opens the shortlist drawer with its count badge (there is no Saved page); Contact opens a bottom sheet with WhatsApp, email and call. Pages reserve room for the bar plus the iOS safe area, and sheets, drawers and the search palette open over it.
+- **App-style shell.** A bottom tab bar — Home, Saved, Contact — fixed to the bottom of every page, icon plus visible label, current tab in brand red. Saved opens the shortlist drawer with its count badge (there is no Saved page); Contact opens a bottom sheet with WhatsApp, email and call. Pages reserve room for the bar plus the iOS safe area, and sheets, drawers and the search palette open over it.
 - **Bar hidden where the page owns the bottom of the screen:** cruise and tour detail pages (the sticky price bar stays) and `/contact` (the form's sticky submit).
 - **Slim header.** Logo, language switcher and menu, with a full-width search field under them that opens the search palette, home included. The language switcher shows the locale code and a chevron ("EN ⌄"), not a globe; there is no currency selector. The header has no shadow until the page scrolls.
 - **Header where there is no tab bar.** Cruise and tour detail pages and `/contact` have no Saved tab, so their header keeps a search icon and the saved heart (with its count) between the logo and the language switcher, and drops the search field row. This is the detail-page mockup's header. The logo shrinks on narrow phones to make room.
-- **Search-first home, no hero.** No hero video on phones: the header's search field, then a text H1, then one row of four category icons (Tours, Cruises, Travel Tips, Explore), then swipeable product rails.
+- **Search-first home, no hero.** No hero video on phones: the header's search field, then a text H1, then one row of three category icons (Tours, Cruises, Travel Tips), then swipeable product rails.
 - **Category icons are real products only.** No tiles for services that don't exist yet, no "More" tile.
 - **Rails** show one full card plus a peek of the next, swipe by hand, and never auto-advance. Each has a title and a "See all" link; an empty rail is not rendered.
 
