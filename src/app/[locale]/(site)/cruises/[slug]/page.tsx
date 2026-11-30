@@ -161,10 +161,16 @@ export default async function CruiseDetailPage({
   const galleryImages = buildGalleryImages(cruise)
 
   const itinerary = cruise.itinerary ?? []
-  // Every highlight is listed in the Overview; the itinerary quotes the lead one.
   const highlights = cleanHighlights(cruise.highlights)
   const cabinTypes = cruise.cabinTypes ?? []
   const hasItinerary = itinerary.length > 0
+  // The itinerary quotes the lead highlight; the Overview lists the rest, so
+  // no line shows twice. Without an itinerary the Overview lists them all.
+  const overviewHighlights = hasItinerary ? highlights.slice(1) : highlights
+  // Named, priced options for the booking rail and the phone's sticky bar.
+  const cabinOptions = cabinTypes
+    .filter((cabin): cabin is typeof cabin & { name: string } => Boolean(cabin.name))
+    .map((cabin) => ({ name: cabin.name, price: cabin.price }))
   const hasCabins = cabinTypes.length > 0
   const hasInclusions = Boolean(
     cruise.includes?.length || cruise.excludes?.length || contentLines(cruise.importantInfo).length,
@@ -211,7 +217,6 @@ export default async function CruiseDetailPage({
         amenities: cabin.amenities?.filter(Boolean) ?? [],
         price: cabin.price ?? null,
         isPopular: Boolean(cabin.isPopular),
-        href: `${contactHref}&cabin=${encodeURIComponent(cabin.name)}`,
         thumbs: image
           ? [
               {
@@ -452,7 +457,10 @@ export default async function CruiseDetailPage({
                       </p>
                     )}
 
-                    <HighlightsList heading={tv("highlightsHeading")} highlights={highlights} />
+                    <HighlightsList
+                      heading={tv("highlightsHeading")}
+                      highlights={overviewHighlights}
+                    />
                   </section>
 
                   {hasDetails ? (
@@ -494,6 +502,7 @@ export default async function CruiseDetailPage({
                             perGuest: tc("perGuest"),
                             mostPopular: t("cabinMostPopular"),
                             select: t("cabinSelect"),
+                            selected: t("cabinSelected"),
                             morePhotos: tv("morePhotosOverlay"),
                           }}
                           lightboxLabels={{
@@ -552,9 +561,7 @@ export default async function CruiseDetailPage({
             <Suspense fallback={null}>
               <BookingRail
                 price={cruise.price ?? 0}
-                cabins={cabinTypes
-                  .filter((cabin): cabin is typeof cabin & { name: string } => Boolean(cabin.name))
-                  .map((cabin) => ({ name: cabin.name, price: cabin.price }))}
+                cabins={cabinOptions}
                 ctaHref={contactHref}
                 product={cruise.name}
                 wishlist={
@@ -622,6 +629,7 @@ export default async function CruiseDetailPage({
 
         <StickyMobileCTA
           price={cruise.price ?? 0}
+          cabins={cabinOptions}
           pricePrefix={tc("from")}
           priceNote={tc("perGuest")}
           priceOnRequest={tc("priceOnRequest")}

@@ -304,6 +304,7 @@
     "day": "第",
     "cabinTypesIntro": "选择最适合您行程的客舱。所有客舱均配备私人阳台和海湾景观。",
     "cabinSelect": "选择客舱",
+    "cabinSelected": "已选择",
     "cabinViewPhotos": "查看照片",
     "cabinPrivateBalcony": "私人阳台",
     "cabinGuests": "{count} 位客人",

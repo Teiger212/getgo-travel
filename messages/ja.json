@@ -304,6 +304,7 @@
     "day": "日目",
     "cabinTypesIntro": "ご旅行に最適なキャビンをお選びください。全キャビンにプライベートバルコニーと湾の眺めが付いています。",
     "cabinSelect": "キャビンを選ぶ",
+    "cabinSelected": "選択中",
     "cabinViewPhotos": "写真を見る",
     "cabinPrivateBalcony": "プライベートバルコニー",
     "cabinGuests": "大人 {count} 名",

@@ -304,6 +304,7 @@
     "day": "Day",
     "cabinTypesIntro": "Select the suite that best fits your stay. All cabins include a private balcony and bay view.",
     "cabinSelect": "Select Cabin",
+    "cabinSelected": "Selected",
     "cabinViewPhotos": "View Photos",
     "cabinPrivateBalcony": "Private balcony",
     "cabinGuests": "{count, plural, one {# adult} other {# adults}}",

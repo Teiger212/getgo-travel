@@ -304,6 +304,7 @@
     "day": "Ngày",
     "cabinTypesIntro": "Chọn hạng phòng phù hợp nhất với hành trình của bạn. Mọi cabin đều có ban công riêng và view vịnh.",
     "cabinSelect": "Chọn cabin",
+    "cabinSelected": "Đã chọn",
     "cabinViewPhotos": "Xem ảnh",
     "cabinPrivateBalcony": "Ban công riêng",
     "cabinGuests": "{count} khách",
