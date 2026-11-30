@@ -192,14 +192,17 @@ export function generateTouristTripJsonLd(
       availability: "https://schema.org/InStock",
       url,
     },
-    ...(item.rating && {
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: item.rating,
-        bestRating: 5,
-        ratingCount: item.reviewCount || 1,
-      },
-    }),
+    // Same condition as the visible rating on the page: no real review
+    // count, no rating in the markup (never an invented count).
+    ...(item.rating &&
+      item.reviewCount && {
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: item.rating,
+          bestRating: 5,
+          ratingCount: item.reviewCount,
+        },
+      }),
     itinerary: {
       "@type": "ItemList",
       numberOfItems: itineraryLength,
