@@ -1,5 +1,7 @@
 "use client"
 
+import heroPoster from "@public/images/hero-poster.webp"
+import { getImageProps } from "next/image"
 import { useEffect, useRef, useState } from "react"
 
 /**
@@ -12,12 +14,32 @@ const SOURCE_1440 = "/videos/hero-1440.mp4"
 const SOURCE_1080 = "/videos/hero-1080.mp4"
 const SOURCE_720 = "/videos/hero-720.mp4"
 
+/** Below Tailwind `lg` the home page has no hero at all (see `HeroSection`). */
+const HERO_MIN_WIDTH_QUERY = "(min-width: 1024px)"
+
 /*
- * First frame of the loop (`/images/hero-poster.webp`), painted while the video
- * is still arriving. It is the wrapper's background, set under `lg:` only,
- * rather than the video's `poster` attribute: browsers fetch a poster even
- * when the video is display:none, and phones never show the hero.
+ * First frame of the loop, painted while the video is still arriving. Three
+ * layers, each covering the one below as it lands:
+ *
+ *   1. its 8px blur (inlined in the HTML by the static import), so the first
+ *      paint is already the photograph, softly out of focus;
+ *   2. the poster itself, through next/image (AVIF/WebP at the viewport's
+ *      width) and preloaded at high priority from the <head>;
+ *   3. the video, faded in once it is actually playing.
+ *
+ * Phones never show the hero, so the poster is art-directed out for them: a
+ * <picture> whose only <source> is desktop-only, over a 1x1 transparent GIF, and
+ * a preload with the same media query. Neither the preload nor the <img> fetches
+ * a byte below `lg` (an <img> under display:none still downloads its src).
  */
+const { props: poster } = getImageProps({
+  src: heroPoster,
+  alt: "",
+  sizes: "100vw",
+  quality: 65,
+})
+const TRANSPARENT_PIXEL =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 
 /**
  * Device pixels of hero width at which each rendition stops resolving. The hero
@@ -40,14 +62,22 @@ const IDLE_TIMEOUT = 1500
 interface NetworkInfo {
   saveData?: boolean
   effectiveType?: string
+  /** Estimated Mbps, rounded and capped at 10 by the spec (Chromium only). */
+  downlink?: number
 }
+
+/*
+ * Average bitrate of each rendition (bytes x 8 / the 20 s loop). A loop that
+ * needs more than the connection delivers stalls on its frozen frame every few
+ * seconds, which reads worse than a smaller, steady one. The 1440 file needs
+ * the full reported 10 Mbps; the others want ~40% headroom.
+ */
+const MIN_MBPS_1440 = 10
+const MIN_MBPS_1080 = 9
 
 function readNetwork(): NetworkInfo {
   return (navigator as Navigator & { connection?: NetworkInfo }).connection ?? {}
 }
-
-/** Below Tailwind `lg` the home page has no hero at all (see `HeroSection`). */
-const HERO_MIN_WIDTH_QUERY = "(min-width: 1024px)"
 
 /**
  * A background loop is the first thing worth dropping when bytes are scarce:
@@ -67,15 +97,22 @@ function shouldSkipVideo(): boolean {
  * actually painting — CSS width alone would starve a 2x laptop and overfeed a
  * 1x ultrawide, and DPR alone knows nothing about the crop. A phone crops so
  * hard that the extra lines are thrown away, so it lands on 720 either way.
+ * Then capped by the connection's estimated speed, so the loop never needs
+ * more bandwidth than it gets.
  */
 function pickSource(): string {
-  const { effectiveType } = readNetwork()
+  const { effectiveType, downlink } = readNetwork()
   if (effectiveType === "3g") return SOURCE_720
 
   const heroPx = window.innerWidth * Math.min(window.devicePixelRatio || 1, MAX_DPR)
-  if (heroPx < SMALL_HERO_PX) return SOURCE_720
-  if (heroPx >= LARGE_HERO_PX) return SOURCE_1440
-  return SOURCE_1080
+  const bySize =
+    heroPx < SMALL_HERO_PX ? SOURCE_720 : heroPx >= LARGE_HERO_PX ? SOURCE_1440 : SOURCE_1080
+
+  // Without an estimate (Safari, Firefox) the panel size decides alone.
+  if (downlink === undefined) return bySize
+  if (bySize === SOURCE_1440 && downlink >= MIN_MBPS_1440) return SOURCE_1440
+  if (bySize !== SOURCE_720 && downlink >= MIN_MBPS_1080) return SOURCE_1080
+  return SOURCE_720
 }
 
 /**
@@ -105,6 +142,7 @@ function pickSource(): string {
  */
 export function HeroVideoBackground() {
   const [source, setSource] = useState<string | null>(null)
+  const [playing, setPlaying] = useState(false)
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
   useEffect(() => {
@@ -157,10 +195,35 @@ export function HeroVideoBackground() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 hidden overflow-hidden bg-cover bg-center lg:block lg:bg-[url(/images/hero-poster.webp)]"
+      className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
       aria-hidden="true"
       data-testid="hero-video-background"
     >
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={poster.srcSet}
+        imageSizes="100vw"
+        media={HERO_MIN_WIDTH_QUERY}
+        fetchPriority="high"
+      />
+      {/* The 8px blur, scaled past the edges so the blur has no soft border. */}
+      <div
+        className="absolute inset-0 scale-110 bg-cover bg-center blur-2xl"
+        style={{ backgroundImage: `url(${heroPoster.blurDataURL})` }}
+      />
+      <picture>
+        <source media={HERO_MIN_WIDTH_QUERY} srcSet={poster.srcSet} sizes="100vw" />
+        <img
+          src={TRANSPARENT_PIXEL}
+          alt=""
+          width={poster.width}
+          height={poster.height}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
       <video
         ref={videoRef}
         src={source ?? undefined}
@@ -172,7 +235,10 @@ export function HeroVideoBackground() {
         // like the video does; the video itself has no src until then.
         preload="none"
         tabIndex={-1}
-        className="absolute inset-0 h-full w-full object-cover"
+        onPlaying={() => setPlaying(true)}
+        // Invisible until frames are actually moving, then a crossfade over the
+        // poster (its first frame), so the hand-off has no cut.
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${playing ? "opacity-100" : "opacity-0"}`}
       />
     </div>
   )

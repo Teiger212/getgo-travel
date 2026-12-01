@@ -52,6 +52,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Public files get `max-age=0` by default, so every visit re-checks the
+        // hero loop. Rename the file when re-encoding: caches keep it 30 days.
+        source: "/videos/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
+      {
         source: "/((?!studio).*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
