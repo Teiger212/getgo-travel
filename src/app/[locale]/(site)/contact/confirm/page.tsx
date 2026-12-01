@@ -13,10 +13,10 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("enquiry.confirm")
-  const title = t("metaTitle", { brandName: BRAND_NAME })
+  const title = t("metaTitle")
   const description = t("metaDescription")
   return {
-    title: { absolute: title },
+    title,
     description,
     // A receipt with no content of its own to index, reachable only by sending
     // an enquiry — keeping it out of search also keeps it out of Search

@@ -51,7 +51,7 @@ export async function generateMetadata({
   const ogImage = buildOgImageUrl(post?.featuredImage, `${BASE_URL}/images/og-blog.jpg`)
 
   const brandName = BRAND_NAME
-  const title = post?.seo?.metaTitle || (post ? post.title : `Travel Journal — ${brandName}`)
+  const title = post?.seo?.metaTitle || (post ? post.title : "Travel Journal")
   const description = post?.seo?.metaDescription || post?.excerpt || ""
 
   return {
