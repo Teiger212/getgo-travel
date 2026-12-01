@@ -1,4 +1,5 @@
 import { defineField } from "sanity"
+import { BRAND_NAME } from "../../../lib/constants"
 
 export const seoFields = defineField({
   name: "seo",
@@ -12,8 +13,15 @@ export const seoFields = defineField({
       name: "metaTitle",
       title: "Meta Title",
       type: "string",
-      description:
-        "Tiêu đề hiển thị trên Google (~60 ký tự). Để trống sẽ dùng name. · Title shown on Google (~60 chars). Leave empty to use name.",
+      description: `Tiêu đề hiển thị trên Google (~60 ký tự). Để trống sẽ dùng name. Không ghi tên thương hiệu: website tự thêm " | ${BRAND_NAME}". · Title shown on Google (~60 chars). Leave empty to use name. Don't add the brand: the site appends " | ${BRAND_NAME}".`,
+      validation: (rule) =>
+        rule
+          .custom((value?: string) =>
+            value?.includes(BRAND_NAME)
+              ? `Remove "${BRAND_NAME}": the site adds it to every title. · Xoá "${BRAND_NAME}": website tự thêm vào mọi tiêu đề.`
+              : true,
+          )
+          .warning(),
     }),
     defineField({
       name: "metaDescription",

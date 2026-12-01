@@ -32,7 +32,7 @@ export async function generateMetadata({
   const t = await getTranslations("search")
 
   return {
-    title: { absolute: t("metaTitle", { brandName: BRAND_NAME }) },
+    title: t("metaTitle"),
     description: t("metaDescription", { brandName: BRAND_NAME }),
     alternates: { canonical: buildCanonicalUrl("/search", locale) },
     // Result pages are infinite and thin — useful to travelers, worthless to

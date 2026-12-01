@@ -71,9 +71,7 @@ export async function generateMetadata({
   const tour = await getCachedTourMeta(slug, locale)
   if (!tour) return { title: "Tour Not Found", robots: { index: false, follow: false } }
 
-  const rawTitle = tour.seo?.metaTitle ?? tour.name
-  const brandSuffix = ` | ${BRAND_NAME}`
-  const title = rawTitle.endsWith(brandSuffix) ? rawTitle.slice(0, -brandSuffix.length) : rawTitle
+  const title = tour.seo?.metaTitle ?? tour.name
   const description = tour.seo?.metaDescription || tour.description
   const canonical = buildCanonicalUrl(`/tours/${slug}`, locale)
 
@@ -212,7 +210,7 @@ export default async function TourDetailPage({
         />
 
         <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
-          <FadeIn>
+          <FadeIn eager>
             <GalleryMosaic
               images={galleryImages}
               labels={{
@@ -548,25 +546,29 @@ export default async function TourDetailPage({
 
         <RelatedGuidesSection relatedGuides={tour.relatedGuides} />
 
-        <StickyMobileCTA
-          price={tour.price ?? 0}
-          pricePrefix={tc("from")}
-          priceNote={tour.priceNote || t("perPerson")}
-          priceOnRequest={tc("priceOnRequest")}
-          ctaLabel={tour.price ? tv("railCta") : tc("inquireNow")}
-          ctaHref={`/contact?product=${tour.slug}&type=tour`}
-          inquiryType="tour"
-          product={tour.slug}
-          showPickers
-          pickerLabels={{
-            checkInDate: tb("checkInDate"),
-            selectDate: tb("selectDate"),
-            guests: tb("guests"),
-            decrease: tb("decreaseGuests"),
-            increase: tb("increaseGuests"),
-            continueLabel: tb("continueToInquiry"),
-          }}
-        />
+        {/* Reads ?cabin=/?checkin= (useSearchParams): without its own boundary
+            the whole page renders client-side, leaving crawlers an empty shell. */}
+        <Suspense fallback={null}>
+          <StickyMobileCTA
+            price={tour.price ?? 0}
+            pricePrefix={tc("from")}
+            priceNote={tour.priceNote || t("perPerson")}
+            priceOnRequest={tc("priceOnRequest")}
+            ctaLabel={tour.price ? tv("railCta") : tc("inquireNow")}
+            ctaHref={`/contact?product=${tour.slug}&type=tour`}
+            inquiryType="tour"
+            product={tour.slug}
+            showPickers
+            pickerLabels={{
+              checkInDate: tb("checkInDate"),
+              selectDate: tb("selectDate"),
+              guests: tb("guests"),
+              decrease: tb("decreaseGuests"),
+              increase: tb("increaseGuests"),
+              continueLabel: tb("continueToInquiry"),
+            }}
+          />
+        </Suspense>
       </main>
     </EnquiryProvider>
   )
