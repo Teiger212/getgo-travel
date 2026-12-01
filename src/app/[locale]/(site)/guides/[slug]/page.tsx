@@ -88,7 +88,7 @@ export async function generateMetadata({
   )
 
   const brandName = BRAND_NAME
-  const title = guide?.seo?.metaTitle || guide?.title || `Guide — ${brandName}`
+  const title = guide?.seo?.metaTitle || guide?.title || "Guide"
   const description = guide?.seo?.metaDescription || guide?.excerpt || ""
 
   return {
