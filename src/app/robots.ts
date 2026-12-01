@@ -11,22 +11,9 @@ export default function robots(): MetadataRoute.Robots {
         // page also sends robots: noindex; this keeps crawlers off the URLs
         // in the first place.
         disallow: ["/studio/", "/api/", "/_next/", "/search"],
-      },
-      {
-        userAgent: "GPTBot",
-        allow: "/",
-      },
-      {
-        userAgent: "ClaudeBot",
-        allow: "/",
-      },
-      {
-        userAgent: "PerplexityBot",
-        allow: "/",
-      },
-      {
-        userAgent: "Google-Extended",
-        allow: "/",
+        // AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) fall
+        // under this group. Don't give them their own group: a named group
+        // replaces this one, dropping the disallows above for that bot.
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

@@ -230,6 +230,11 @@ describe("generateTouristTripJsonLd()", () => {
     expect(result.aggregateRating?.["@type"]).toBe("AggregateRating")
   })
 
+  it("omits aggregateRating when there is no review count", () => {
+    const result = generateTouristTripJsonLd({ ...mockCruise, reviewCount: null }, "en", "cruise")
+    expect(result.aggregateRating).toBeUndefined()
+  })
+
   it("itinerary has correct number of items for cruise", () => {
     const result = generateTouristTripJsonLd(mockCruise, "en", "cruise")
     expect(result.itinerary.numberOfItems).toBe(2)
