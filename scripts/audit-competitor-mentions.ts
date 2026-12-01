@@ -18,6 +18,17 @@ const COMPETITORS = [
   /vietnamescapetours/i,
 ]
 
+/**
+ * Products we resell that a competitor operates. Their own docs may name the
+ * operator and its boat as plain facts; links are still flagged. Matched
+ * against the Sanity document ID (parent and every translation).
+ */
+const OPERATED_BY_COMPETITOR = [
+  "vietnamescape-halong-bay-luxury-cruise", // Escape Sails, Vietnam Escape Tours
+  "vietnamescape-luxury-lan-ha-bay-day-cruise", // Escape Sails, Vietnam Escape Tours
+  "indochina-halong-bay-luxury-cruise", // Escape Sails (staging copy)
+]
+
 /** Any outbound link that is not ours is suspect in product copy. */
 const EXTERNAL_LINK = /https?:\/\/(?!(?:www\.)?getgotravel\.com\.vn)(?!cdn\.sanity\.io)[^\s)"'\]]+/i
 
@@ -37,7 +48,9 @@ type Hit = { id: string; path: string; match: string; text: string }
 
 function walk(value: unknown, path: string, id: string, hits: Hit[]) {
   if (typeof value === "string") {
-    for (const pattern of [...COMPETITORS, EXTERNAL_LINK]) {
+    const operatedByCompetitor = OPERATED_BY_COMPETITOR.some((product) => id.includes(product))
+    const patterns = operatedByCompetitor ? [EXTERNAL_LINK] : [...COMPETITORS, EXTERNAL_LINK]
+    for (const pattern of patterns) {
       const match = value.match(pattern)
       if (match) {
         hits.push({ id, path, match: match[0], text: value.slice(0, 120).replace(/\s+/g, " ") })

@@ -22,7 +22,7 @@ You are the content style guardian for GetGo Travel. You apply the rules from `.
 
 **Copy framing (P1)**
 - No "avoid scams", "don't get scammed", "scam-free" phrasing in customer-facing copy. Clean design + concrete proof instead.
-- No competitor mentions: no other agency, tour operator, OTA or cruise-booking site by name, brand or URL (e.g. vietnamescapetours.com). Run `pnpm exec tsx scripts/audit-competitor-mentions.ts` for Sanity content; any hit is a blocker.
+- No competitor mentions: no other agency, tour operator, OTA or cruise-booking site by name, brand or URL (e.g. vietnamescapetours.com). Exception: a product we resell that a competitor operates may name that operator and boat as plain facts on that product only, with no link or praise (listed in `OPERATED_BY_COMPETITOR`). Run `pnpm exec tsx scripts/audit-competitor-mentions.ts` for Sanity content; any hit is a blocker.
 - No claims that founders personally answer inquiries. Use "our team".
 - No fake urgency ("only 2 left", "24hrs only") unless the Sanity field actually backs it.
 
