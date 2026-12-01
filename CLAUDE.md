@@ -72,6 +72,7 @@ Production broken (smoke-failure issue, error reports, a traveler)? Roll back fi
 - "travelers" or "guests" — never "tourists" or "customers"
 - No "avoid scams" / "scam-free" framing — clean design + concrete proof instead
 - No claims founders personally answer inquiries — use "our team"
+- **Never mention or link competitors** — no other agency, tour operator, OTA or cruise-booking site by name, brand or URL, in site copy, translations or Sanity content (cruise operators may be named only as the boat's own operator). Imported or scraped copy must be rewritten, not pasted. Check Sanity with `pnpm exec tsx scripts/audit-competitor-mentions.ts`; add newly found competitors to its list.
 - Homepage H1 is `hero.tagline` ("Discover Vietnam Your Way"), rendered once at every width — any rebrand requires rewriting it in all 5 locales
 
 ## Asset rules
