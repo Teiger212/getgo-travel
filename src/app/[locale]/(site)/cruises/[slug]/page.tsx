@@ -261,7 +261,7 @@ export default async function CruiseDetailPage({
         />
 
         <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
-          <FadeIn>
+          <FadeIn eager>
             <GalleryMosaic
               images={galleryImages}
               labels={{
@@ -606,25 +606,29 @@ export default async function CruiseDetailPage({
           />
         </div>
 
-        <StickyMobileCTA
-          price={cruise.price ?? 0}
-          pricePrefix={tc("from")}
-          priceNote={tc("perGuest")}
-          priceOnRequest={tc("priceOnRequest")}
-          ctaLabel={cruise.price ? tv("railCta") : tc("inquireNow")}
-          ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
-          inquiryType="cruise"
-          product={cruise.slug}
-          showPickers
-          pickerLabels={{
-            checkInDate: tb("checkInDate"),
-            selectDate: tb("selectDate"),
-            guests: tb("guests"),
-            decrease: tb("decreaseGuests"),
-            increase: tb("increaseGuests"),
-            continueLabel: tb("continueToInquiry"),
-          }}
-        />
+        {/* Reads ?cabin=/?checkin= (useSearchParams): without its own boundary
+            the whole page renders client-side, leaving crawlers an empty shell. */}
+        <Suspense fallback={null}>
+          <StickyMobileCTA
+            price={cruise.price ?? 0}
+            pricePrefix={tc("from")}
+            priceNote={tc("perGuest")}
+            priceOnRequest={tc("priceOnRequest")}
+            ctaLabel={cruise.price ? tv("railCta") : tc("inquireNow")}
+            ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
+            inquiryType="cruise"
+            product={cruise.slug}
+            showPickers
+            pickerLabels={{
+              checkInDate: tb("checkInDate"),
+              selectDate: tb("selectDate"),
+              guests: tb("guests"),
+              decrease: tb("decreaseGuests"),
+              increase: tb("increaseGuests"),
+              continueLabel: tb("continueToInquiry"),
+            }}
+          />
+        </Suspense>
       </main>
     </EnquiryProvider>
   )
