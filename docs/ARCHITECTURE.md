@@ -43,7 +43,7 @@ Page routes live under `src/app/[locale]/(site)/`:
 - `/tours`, `/tours/[slug]`, `/tours/region/[region]`
 - `/guides`, `/guides/[slug]`
 - `/blog`, `/blog/[slug]`
-- `/explore` — interactive map
+- `/explore` — retired, 404. Code kept unrouted in `(site)/_explore/` (see its header)
 - `/about`, `/contact`, `/faq`, `/privacy`, `/terms`
 - `/shortlist`, `/shortlist/unsubscribe`
 - `/[...slug]` — locale-aware 404 catch-all
@@ -77,7 +77,7 @@ src/app/[locale]/layout.tsx
 ```
 
 Component directories (15 dirs, ~95 files):
-- `about/`, `analytics/`, `animations/`, `blog/`, `cruise/`, `explore/`, `hero/`, `home/`, `layout/`, `shared/`, `shortlist/`, `tour/`, `ui/`
+- `about/`, `analytics/`, `animations/`, `blog/`, `cruise/`, `hero/`, `home/`, `layout/`, `shared/`, `shortlist/`, `tour/`, `ui/`
 
 Server vs. client:
 - Server (default): all `page.tsx` — fetch Sanity, render HTML

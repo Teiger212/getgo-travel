@@ -16,7 +16,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: "/privacy",
     locale,
-    titleKey: "privacyTitle",
+    titleKey: "privacyMetaTitle",
     descriptionKey: "privacyDescription",
     brandName: BRAND_NAME,
   })

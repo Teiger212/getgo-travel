@@ -1,3 +1,16 @@
+/**
+ * RETIRED 2026-11-30 — kept for a possible return, not served.
+ *
+ * The `_` prefix makes this a private folder, so Next.js does not route it and
+ * /explore returns 404. To bring the page back:
+ * 1. Rename `_explore/` to `explore/`.
+ * 2. Re-add its links: footer (`footer.tsx`), the phone tab bar
+ *    (`mobile-tab-bar-client.tsx`, `mobile-shell.ts`), the phone home tile
+ *    (`home-categories.tsx`), the sitemap (`sitemap.ts`), the analytics page
+ *    type (`events.ts`) and the post-deploy smoke check.
+ * 3. Re-add the `nav.explore` and `footer.destinations` translation keys.
+ * The page's own translation keys (`explore.*`, `metadata.explore*`) were kept.
+ */
 import { Compass, Ship } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -31,7 +44,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: "/explore",
     locale,
-    titleKey: "exploreTitle",
+    titleKey: "exploreMetaTitle",
     descriptionKey: "exploreDescription",
   })
 }

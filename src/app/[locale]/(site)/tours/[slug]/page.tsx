@@ -1,14 +1,4 @@
-import {
-  BadgeCheck,
-  Check,
-  Clock,
-  Globe,
-  MapPin,
-  ShieldCheck,
-  Signpost,
-  Star,
-  Users,
-} from "lucide-react"
+import { BadgeCheck, Clock, Globe, MapPin, ShieldCheck, Signpost, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -21,6 +11,7 @@ import { DayByDay, type DayByDayDay } from "@/components/product/v2/day-by-day"
 import { EnquiryProvider } from "@/components/product/v2/enquiry-dialog"
 import { ENQUIRY_MIN_LEAD_DAYS, getEnquiryLabels } from "@/components/product/v2/enquiry-labels"
 import { GalleryMosaic } from "@/components/product/v2/gallery-mosaic"
+import { cleanHighlights, HighlightsList } from "@/components/product/v2/highlights-list"
 import { ReviewCarousel } from "@/components/product/v2/review-carousel"
 import { TripMap } from "@/components/product/v2/trip-map"
 import { TrustBar } from "@/components/product/v2/trust-bar"
@@ -199,9 +190,7 @@ export default async function TourDetailPage({
   // never fall back to the country here or the same word prints twice.
   const regionLabel = primaryRegion ? t(`region_${primaryRegion}` as Parameters<typeof t>[0]) : null
 
-  // The lead highlight doubles as the editorial callout; the rest stay a list.
-  // Blank CMS rows are dropped — they render empty bullets and collide as keys.
-  const highlights = (tour.highlights ?? []).filter((highlight) => highlight?.trim())
+  const highlights = cleanHighlights(tour.highlights)
 
   // Hairline borders: v2 leans on whitespace, so the site-wide --border (L 0.8)
   // reads as a hard box here. Both vars are overridden — utilities inline
@@ -271,7 +260,7 @@ export default async function TourDetailPage({
         />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 pt-6 lg:grid-cols-[1fr_356px]">
+          <div className="grid grid-cols-1 gap-6 pt-6 lg:grid-cols-[1fr_356px]">
             <div className="min-w-0">
               {/* One card holds every editorial section — sections inside are
                 separated by whitespace and h2, not by nested cards. */}
@@ -346,21 +335,30 @@ export default async function TourDetailPage({
                       </div>
                     )}
 
-                    <div className="mt-5 flex items-center justify-between gap-4">
-                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-                        {tour.bestFor?.map((tag) => (
-                          <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
-                        ))}
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1">
+                    {/* Phones: the chips get the full row and wrap, with Save and
+                        Share as two equal buttons under them. Beside each other the
+                        chips were left ~120px and stacked one per line. */}
+                    <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      {tour.bestFor?.length ? (
+                        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-1">
+                          {tour.bestFor.map((tag) => (
+                            <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
+                          ))}
+                        </div>
+                      ) : null}
+                      <div className="flex items-center gap-2 sm:ml-auto sm:shrink-0 sm:gap-1">
                         <DetailSaveCta
                           id={tour._id}
                           slug={tour.slug}
                           productType="tour"
                           name={tour.name}
-                          className="border-transparent px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:px-2.5 md:py-2 md:text-sm"
+                          className="px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground max-sm:min-h-11 max-sm:flex-1 max-sm:justify-center max-sm:border-border max-sm:aria-pressed:border-primary sm:border-transparent aria-pressed:text-white aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-white md:px-2.5 md:py-2 md:text-sm"
                         />
-                        <ShareButton title={tour.name} text={tour.description ?? undefined} />
+                        <ShareButton
+                          title={tour.name}
+                          text={tour.description ?? undefined}
+                          className="max-sm:min-h-11 max-sm:flex-1 max-sm:justify-center max-sm:border max-sm:border-border"
+                        />
                       </div>
                     </div>
 
@@ -410,27 +408,7 @@ export default async function TourDetailPage({
                       </p>
                     )}
 
-                    {highlights.length > 0 ? (
-                      <>
-                        <h2 className="mt-8 font-serif text-2xl font-semibold tracking-tight text-foreground">
-                          {tv("highlightsHeading")}
-                        </h2>
-                        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                          {highlights.map((highlight) => (
-                            <li
-                              key={highlight}
-                              className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-muted-foreground"
-                            >
-                              <Check
-                                className="mt-1 size-4 shrink-0 text-primary"
-                                aria-hidden="true"
-                              />
-                              <span>{highlight}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : null}
+                    <HighlightsList heading={tv("highlightsHeading")} highlights={highlights} />
                   </section>
 
                   {hasItinerary ? (

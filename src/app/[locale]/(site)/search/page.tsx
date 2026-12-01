@@ -7,6 +7,7 @@ import { SearchSortSelect } from "@/components/search/search-sort-select"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import type { ProductCardData } from "@/components/shared/product-card"
 import { Link } from "@/i18n/navigation"
+import { BRAND_NAME } from "@/lib/constants"
 import { buildCanonicalUrl } from "@/lib/i18n-metadata"
 import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
 import { groupHits, MIN_QUERY_LENGTH, SEARCH_KINDS, searchIndex } from "@/lib/search"
@@ -31,8 +32,8 @@ export async function generateMetadata({
   const t = await getTranslations("search")
 
   return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
+    title: { absolute: t("metaTitle", { brandName: BRAND_NAME }) },
+    description: t("metaDescription", { brandName: BRAND_NAME }),
     alternates: { canonical: buildCanonicalUrl("/search", locale) },
     // Result pages are infinite and thin — useful to travelers, worthless to
     // an index, and a classic source of duplicate-content penalties.

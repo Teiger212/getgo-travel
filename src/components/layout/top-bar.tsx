@@ -2,10 +2,8 @@ import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/r
 import { Mail, Phone } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { WhatsAppIcon, ZaloIcon } from "@/components/layout/contact-icons"
-import { BRAND_EMAIL } from "@/lib/constants"
+import { resolveSiteContact } from "@/lib/site-contact"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
-
-const fallbackPhone = "+84 862 522 029"
 
 const fallbackSocialLinks = [
   { platform: "Facebook", url: "https://www.facebook.com/GetGoTravel/" },
@@ -34,10 +32,7 @@ export async function TopBar() {
   const locale = await getLocale()
   const settings = await getCachedSiteSettings(locale)
 
-  const contactEmail = settings?.contactEmail || BRAND_EMAIL
-  const contactPhone = settings?.contactPhone || fallbackPhone
-  const phoneDigits = contactPhone.replace(/[^\d+]/g, "")
-  const waDigits = phoneDigits.replace(/\D/g, "")
+  const contact = resolveSiteContact(settings)
 
   const socialLinks = (
     settings?.socialLinks?.length ? settings.socialLinks : fallbackSocialLinks
@@ -51,11 +46,11 @@ export async function TopBar() {
       <p className="hidden truncate font-medium md:block">{t("tagline")}</p>
 
       <div className="flex items-center gap-2 sm:gap-3">
-        <a href={`tel:${phoneDigits}`} className={iconLinkCls} aria-label={contactPhone}>
+        <a href={contact.telHref} className={iconLinkCls} aria-label={contact.phone}>
           <Phone className="size-[18px]" aria-hidden="true" />
         </a>
         <a
-          href={`https://wa.me/${waDigits}`}
+          href={contact.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
           className={iconLinkCls}
@@ -64,7 +59,7 @@ export async function TopBar() {
           <WhatsAppIcon className="size-[18px]" />
         </a>
         <a
-          href={`https://zalo.me/${waDigits}`}
+          href={contact.zaloHref}
           target="_blank"
           rel="noopener noreferrer"
           className={iconLinkCls}
@@ -73,11 +68,11 @@ export async function TopBar() {
           <ZaloIcon className="size-[18px]" />
         </a>
         <a
-          href={`mailto:${contactEmail}`}
+          href={contact.mailtoHref}
           className="inline-flex items-center gap-2 rounded-full px-2 py-1 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           <Mail className="size-[18px] shrink-0" aria-hidden="true" />
-          <span className="hidden truncate sm:inline">{contactEmail}</span>
+          <span className="hidden truncate sm:inline">{contact.email}</span>
         </a>
       </div>
 

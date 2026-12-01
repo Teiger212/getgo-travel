@@ -337,7 +337,12 @@ export function BookingRail({
               adults: guests,
             }}
             fallbackHref={ctaQuery ? `${ctaHref}${ctaSep}${ctaQuery}` : ctaHref}
-            buttonProps={{ className: "h-12 flex-1 text-sm font-bold" }}
+            // `min-w-0` + wrapping: a long label (Japanese) must shrink or wrap
+            // rather than push the save button out of the card on a 360px phone.
+            buttonProps={{
+              className:
+                "h-12 min-w-0 flex-1 px-3 text-sm leading-tight font-bold whitespace-normal",
+            }}
           />
           {wishlist}
         </div>

@@ -14,7 +14,7 @@ function buildComponents(idByKey?: Record<string, string>): PortableTextComponen
       h2: ({ children, value }) => (
         <h2
           id={value?._key ? idByKey?.[value._key] : undefined}
-          className="font-serif text-2xl font-bold text-foreground mt-10 mb-4 leading-snug tracking-tight scroll-mt-24"
+          className="font-serif text-2xl font-bold text-foreground mt-10 mb-4 leading-snug tracking-tight scroll-mt-38 lg:scroll-mt-24"
         >
           {children}
         </h2>
@@ -22,7 +22,7 @@ function buildComponents(idByKey?: Record<string, string>): PortableTextComponen
       h3: ({ children, value }) => (
         <h3
           id={value?._key ? idByKey?.[value._key] : undefined}
-          className="font-serif text-xl font-bold text-foreground mt-8 mb-3 leading-snug scroll-mt-24"
+          className="font-serif text-xl font-bold text-foreground mt-8 mb-3 leading-snug scroll-mt-38 lg:scroll-mt-24"
         >
           {children}
         </h3>

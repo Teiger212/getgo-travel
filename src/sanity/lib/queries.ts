@@ -225,14 +225,16 @@ export const FEATURED_TOURS_QUERY =
 }`)
 
 // Homepage "favorite experiences" rails. Grouped into north/central/south by
-// `groupToursByMacroRegion` (src/lib/macro-regions.ts), which takes the first N
-// of each band — so the sort order here IS the per-rail ranking: editorial
-// picks first, then rating. The [0...60] cap bounds the homepage payload
-// (3 bands x 12 cards, with overlap between bands).
+// `groupToursByMacroRegion` (src/lib/macro-regions.ts), and on phones into the
+// rails of src/lib/home-rails.ts, which take the first N of each — so the sort
+// order here IS the per-rail ranking: editorial picks first, then rating. The
+// [0...60] cap bounds the homepage payload (3 bands x 12 cards, with overlap
+// between bands). `departurePoints` feeds the phone Hanoi rail, `isFeatured`
+// the phone multi-day rail.
 export const HOME_FEATURED_TOURS_QUERY =
   defineQuery(`*[_type == "tour"] | order(isFeatured desc, rating desc, internalName asc) [0...60] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  durationDays, durationNights, price, rating, reviewCount, regions, countries, tourType, badge, bestFor,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, departurePoints, countries, tourType, badge, bestFor,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
@@ -242,10 +244,12 @@ export const HOME_FEATURED_TOURS_QUERY =
 
 // Cruise rail of the homepage "favorite experiences" section. Same ranking rule
 // as HOME_FEATURED_TOURS_QUERY (editorial picks first, then rating), but cruises
-// sit outside the region bands as one fixed rail — hence the [0...8] cap
-// straight in the query instead of bucketing client-side.
+// sit outside the region bands as one rail of 8. The cap here is wider than 8
+// because the phone rail keeps only Ha Long and Lan Ha Bay cruises
+// (src/lib/home-rails.ts) and still needs 8 after filtering; the desktop rail
+// takes the first 8 as before.
 export const HOME_FEATURED_CRUISES_QUERY =
-  defineQuery(`*[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...8] {
+  defineQuery(`*[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...24] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,
   ...coalesce(

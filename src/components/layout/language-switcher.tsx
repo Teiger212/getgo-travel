@@ -37,9 +37,11 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             className,
           )}
         >
+          {/* Globe and flag at every width: phones look the same as desktop
+              (owner decision; the mobile mockup's "EN ⌄" is not used). */}
           <Globe className="size-4" />
           {FlagComponent && (
-            <FlagComponent className="hidden h-4 w-6 shrink-0 overflow-hidden rounded-sm sm:inline-block" />
+            <FlagComponent className="h-4 w-6 shrink-0 overflow-hidden rounded-sm" />
           )}
         </button>
       </PopoverTrigger>

@@ -121,9 +121,6 @@ export async function Footer() {
 
           <div>
             <h3 className={headingCls}>{t("explore")}</h3>
-            <Link href="/explore" className={linkCls}>
-              {t("destinations")}
-            </Link>
             <Link href="/tours" className={linkCls}>
               {t("tours")}
             </Link>

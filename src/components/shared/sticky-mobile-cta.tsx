@@ -23,6 +23,8 @@ import { trackContactCtaClick } from "@/lib/analytics/events"
 
 interface StickyMobileCTAProps {
   price: number
+  /** Priced variants (cruise cabins): the one in `?cabin=` replaces `price`. */
+  cabins?: { name: string; price?: number | null }[]
   pricePrefix: string
   priceNote: string
   /** Shown instead of the price when the product has no public price. */
@@ -44,7 +46,8 @@ interface StickyMobileCTAProps {
 }
 
 export function StickyMobileCTA({
-  price,
+  price: basePrice,
+  cabins,
   pricePrefix,
   priceNote,
   priceOnRequest,
@@ -67,6 +70,7 @@ export function StickyMobileCTA({
   const cabinParam = searchParams.get("cabin") ?? ""
   const guestsParam = searchParams.get("guests")
   const guests = guestsParam ? Number(guestsParam) : 2
+  const price = cabins?.find((cabin) => cabin.name === cabinParam)?.price || basePrice
   const checkIn = checkinParam ? new Date(checkinParam) : undefined
 
   const setParam = useCallback(

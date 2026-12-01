@@ -2,6 +2,7 @@
 
 import {
   BedDouble,
+  Check,
   ChevronDown,
   Clock,
   DoorOpen,
@@ -16,11 +17,11 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import { useSearchParams } from "next/navigation"
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { ImageLightbox, type ImageLightboxLabels } from "@/components/shared/image-lightbox"
 import type { ProductItineraryDay } from "@/components/shared/product-itinerary"
 import { Button } from "@/components/ui/button"
-import { Link } from "@/i18n/navigation"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import type { GalleryImage } from "@/lib/sanity-mappers"
 import { cn } from "@/lib/utils"
 
@@ -66,8 +67,6 @@ export type DetailsCabin = {
   amenities: string[]
   price?: number | null
   isPopular?: boolean
-  /** Inquiry link with the cabin name already appended. */
-  href: string
   thumbs: DetailsThumb[]
 }
 
@@ -84,6 +83,8 @@ export type DetailsLabels = {
   perGuest?: string
   mostPopular?: string
   select?: string
+  /** The Select button once this cabin is the chosen one. */
+  selected?: string
   /** "+{count} photos" style overlay on the last thumbnail. */
   morePhotos: string
 }
@@ -290,10 +291,14 @@ function CabinBody({
   cabin,
   labels,
   onOpen,
+  isSelected,
+  onSelect,
 }: {
   cabin: DetailsCabin
   labels: DetailsLabels
   onOpen: (images: GalleryImage[], index: number) => void
+  isSelected: boolean
+  onSelect: () => void
 }) {
   return (
     <>
@@ -340,8 +345,18 @@ function CabinBody({
             <span className="text-xs text-muted-foreground">{labels.perGuest}</span>
           </p>
         )}
-        <Button asChild size="sm">
-          <Link href={cabin.href}>{labels.select}</Link>
+        <Button
+          size="sm"
+          variant={isSelected ? "outline" : "default"}
+          aria-pressed={isSelected}
+          onClick={onSelect}
+          className={cn(
+            isSelected &&
+              "border-primary bg-primary/5 text-primary-strong hover:bg-primary/10 hover:text-primary-strong",
+          )}
+        >
+          {isSelected && <Check aria-hidden="true" />}
+          {isSelected ? labels.selected : labels.select}
         </Button>
       </div>
     </>
@@ -369,26 +384,20 @@ export function DetailsAccordion({
   const [openItems, setOpenItems] = useState<number[]>(items.length > 0 ? [0] : [])
   const [lightboxImages, setLightboxImages] = useState<GalleryImage[]>([])
   const [lightboxIndex, setLightboxIndex] = useState(0)
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  // The rail's cabin picker writes `?cabin=` to the URL on selection. Picking
-  // that up here — instead of a prop — keeps the two components decoupled;
-  // neither needs to know the other exists. Skip the first render so a
-  // shared link with `?cabin=` preselected doesn't yank the page on load.
-  const cabinParam = useSearchParams().get("cabin")
-  const hasMounted = useRef(false)
-  // biome-ignore lint/correctness/useExhaustiveDependencies: items is derived fresh each render from stable props
-  useEffect(() => {
-    if (!hasMounted.current) {
-      hasMounted.current = true
-      return
-    }
-    if (!cabinParam) return
-    const index = items.findIndex((item) => item.kind === "cabin" && item.cabin.name === cabinParam)
-    if (index === -1) return
-    setOpenItems((prev) => (prev.includes(index) ? prev : [...prev, index]))
-    itemRefs.current[index]?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }, [cabinParam])
+  // The chosen cabin lives in `?cabin=`, shared with the booking rail and the
+  // phone's sticky bar, which price it and carry it into the enquiry. Choosing
+  // stays in place: the guest has just read the cabin, so the page never
+  // scrolls to it or away from it.
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
+  const cabinParam = searchParams.get("cabin")
+  const selectCabin = (name: string) => {
+    const params = new URLSearchParams(searchParams.toString())
+    params.set("cabin", name)
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+  }
 
   if (items.length === 0) return null
 
@@ -430,9 +439,6 @@ export function DetailsAccordion({
           <div
             // biome-ignore lint/suspicious/noArrayIndexKey: open state is tracked by index, and titles can repeat
             key={`${item.kind}-${item.title}-${index}`}
-            ref={(el) => {
-              itemRefs.current[index] = el
-            }}
             className={cn(
               "scroll-mt-[126px] border-t border-dashed pt-4",
               index === 0 ? "border-t-0 pt-0" : "mt-4",
@@ -480,7 +486,13 @@ export function DetailsAccordion({
                 {item.kind === "itinerary" ? (
                   <ItineraryBody itinerary={item.itinerary} labels={labels} onOpen={openLightbox} />
                 ) : (
-                  <CabinBody cabin={item.cabin} labels={labels} onOpen={openLightbox} />
+                  <CabinBody
+                    cabin={item.cabin}
+                    labels={labels}
+                    onOpen={openLightbox}
+                    isSelected={item.cabin.name === cabinParam}
+                    onSelect={() => selectCabin(item.cabin.name)}
+                  />
                 )}
               </div>
             )}

@@ -27,7 +27,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: "/tours",
     locale,
-    titleKey: "toursTitle",
+    titleKey: "toursMetaTitle",
     descriptionKey: "toursDescription",
   })
 }

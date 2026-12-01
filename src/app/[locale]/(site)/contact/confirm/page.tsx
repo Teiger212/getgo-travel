@@ -13,17 +13,19 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("enquiry.confirm")
+  const title = t("metaTitle", { brandName: BRAND_NAME })
+  const description = t("metaDescription")
   return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
+    title: { absolute: title },
+    description,
     // A receipt with no content of its own to index, reachable only by sending
     // an enquiry — keeping it out of search also keeps it out of Search
     // Console's "crawled, no content" pile.
     robots: { index: false, follow: false },
     alternates: { canonical: buildCanonicalUrl("/contact/confirm", locale) },
     openGraph: {
-      title: t("metaTitle"),
-      description: t("metaDescription"),
+      title,
+      description,
       siteName: BRAND_NAME,
       type: "website",
     },

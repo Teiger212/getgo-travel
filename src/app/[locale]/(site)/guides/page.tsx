@@ -22,7 +22,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: "/guides",
     locale,
-    titleKey: "guidesTitle",
+    titleKey: "guidesMetaTitle",
     descriptionKey: "guidesDescription",
   })
 }
